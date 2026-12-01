@@ -313,9 +313,8 @@ async function doSignOut(){
 /* =========================================================
    讀資料（即時監聽）
    ========================================================= */
-function stopListening(){ unsubs.forEach(u => { try { u(); } catch (e) { /* 忽略 */ } }); unsubs = []; clearTimeout(firstTimer); setPhotos({}); }
-/* T117 追加：成員照片只在卓倫登入後從 dash/photos 讀（規則只給卓倫）；登出、被拒絕、停止監聽時清掉，退回插畫頭像。照片不存進 localStorage。 */
-function setPhotos(map){ try { window.TeamDashboard && typeof TeamDashboard.setPhotos === "function" && TeamDashboard.setPhotos(map || {}); } catch (e) { console.warn("照片顯示失敗，改用插畫頭像", e); } }
+function stopListening(){ unsubs.forEach(u => { try { u(); } catch (e) { /* 忽略 */ } }); unsubs = []; clearTimeout(firstTimer); }
+/* T117d：照片改成網站裡的檔案（build.py 產生 photos/），不再從 Firebase 讀。 */
 function onDenied(err){
   console.error("讀取被拒絕：", err);
   stopListening();
@@ -337,7 +336,6 @@ function startListening(){
     sheets = next; sheetsReady = true;
     scheduleRender();
   }, deniedOr(err => { if (!hasData) showFailPage(String((err && err.message) || err)); })));
-  unsubs.push(onValue(R("photos"), snap => setPhotos(snap.val() || {}), () => setPhotos({})));   // 照片讀不到不影響其他資料
   unsubs.push(onValue(R("decisions_in"), snap => { pending = snap.val() || {}; scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(R("results"), snap => { results = snap.val() || {}; announceResults(); scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(ref(db, ".info/connected"), snap => {

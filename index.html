@@ -2,7 +2,7 @@
 <!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 github版/src/dashboard.html，登入與資料改 github版/src/fb-loader.js。 -->
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-kgBOel/0UTjMrSEhrhBsrm2AOJJ0niwEdeIIahMBsTQ=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-7jaZHp9lyEI4TMvjAVojgVYEWDMKI+jFxNil3mj/mWg=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -864,6 +864,15 @@ body.ghl-open{overflow:hidden}
 .gh-who{display:inline-block;margin-top:6px}
 .gh-signout{font:inherit;font-size:12px;background:none;border:0;padding:8px 4px;min-height:36px;color:var(--ink-2,#4A3D66);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
+<link rel="preload" as="image" href="photos/art-director.9ca54a9a86.webp">
+<link rel="preload" as="image" href="photos/auditor.732e9831ee.webp">
+<link rel="preload" as="image" href="photos/creative-director.496e514c66.webp">
+<link rel="preload" as="image" href="photos/data-analyst.e2dc3d72ea.webp">
+<link rel="preload" as="image" href="photos/game-designer.566772af4f.webp">
+<link rel="preload" as="image" href="photos/people-culture.07e5c43838.webp">
+<link rel="preload" as="image" href="photos/programmer.40d5552db5.webp">
+<link rel="preload" as="image" href="photos/service-manager.74198210e5.webp">
+<link rel="preload" as="image" href="photos/xiaochen.da19be36c1.webp">
 </head>
 <body data-view="overview">
 
@@ -1102,7 +1111,7 @@ const sVars = key => `--fg:var(--s-${key});--bgc:var(--s-${key}-bg)`;
 const AV_URI = {}, AV_FACE = {};
 const SRC = (typeof AVATAR_SVG !== "undefined") ? AVATAR_SVG : {};
 const URL_OVERRIDE = (typeof AVATAR_URL !== "undefined") ? AVATAR_URL : {};
-const PHOTO = (typeof AVATAR_PHOTO !== "undefined") ? AVATAR_PHOTO : {};
+const PHOTO = {"art-director": "photos/art-director.9ca54a9a86.webp", "auditor": "photos/auditor.732e9831ee.webp", "creative-director": "photos/creative-director.496e514c66.webp", "data-analyst": "photos/data-analyst.e2dc3d72ea.webp", "game-designer": "photos/game-designer.566772af4f.webp", "people-culture": "photos/people-culture.07e5c43838.webp", "programmer": "photos/programmer.40d5552db5.webp", "service-manager": "photos/service-manager.74198210e5.webp", "xiaochen": "photos/xiaochen.da19be36c1.webp"};   // T117d：build.py 產生的照片檔（photos/）
 function avatarSrc(id, face){
   if (PHOTO[id]) return PHOTO[id];   // 照片本身已是 256x256 的臉部構圖，大小圖共用
   if (URL_OVERRIDE[id]) return URL_OVERRIDE[id];
@@ -2047,26 +2056,16 @@ function updatePresence(xc){
   renderHero();
   lastRender = Date.now(); syncText();
 }
-/* T117 追加：GitHub 版的照片頭像。只收 base64 的 WebP／JPEG／PNG；沒照片或圖壞掉的成員用插畫 */
-const PHOTO_URL_RE = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/;
+/* T117d（卓倫 2026-12-01：照片是 Gemini 生成、可以公開）：照片是網站裡的 photos/<代號>.<雜湊>.webp，
+   build.py 建置時把網址寫進 PHOTO，第一次畫面就用照片；沒照片的成員用插畫。 */
 function photoStore(){ return typeof PHOTO !== "undefined" ? PHOTO : null; }
-function setPhotos(map){
-  const P = photoStore(); if (!P) return false;
-  const next = {};
-  Object.entries(map || {}).forEach(([k, v]) => { if (/^[a-z][a-z0-9-]{1,39}$/.test(k) && typeof v === "string" && v.length <= 200000 && PHOTO_URL_RE.test(v)) next[k] = v; });
-  const same = Object.keys(next).length === Object.keys(P).length && Object.keys(next).every(k => P[k] === next[k]);
-  if (same) return false;
-  Object.keys(P).forEach(k => delete P[k]); Object.assign(P, next);
-  if (M) { renderTop(); renderDecision(); renderMembers(); renderFlow(); renderProjects(); renderActivity(); }
-  return true;
-}
 document.addEventListener("error", e => {   // 照片解不開：拿掉那一張，改用插畫
   const P = photoStore(), img = e.target;
   if (!P || !img || img.tagName !== "IMG") return;
   const k = Object.keys(P).find(id => P[id] === img.getAttribute("src"));
   if (k) { delete P[k]; if (M) { renderTop(); renderDecision(); renderMembers(); renderFlow(); renderProjects(); renderActivity(); } }
 }, true);
-window.TeamDashboard = {render, isBusy, updatePresence, setPhotos, openMember: id => openMember(id), openTask: id => openTask(id), setView,
+window.TeamDashboard = {render, isBusy, updatePresence, openMember: id => openMember(id), openTask: id => openTask(id), setView,
   openDecision: id => { if (DX[id]) { DX[id].open = true; renderDecision(); } }};
 
 // 正式版：資料由 loader 向伺服器讀取後呼叫 TeamDashboard.render(data)
