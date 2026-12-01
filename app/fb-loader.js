@@ -98,9 +98,10 @@ function showSkeleton(){
   $("#projects").innerHTML = `<div class="sk sk-proj" aria-hidden="true"></div>`.repeat(3);
   $("#members-meta").textContent = "";
   $("#members").innerHTML = `<div class="sk sk-member"></div>`.repeat(4);
-  $("#filters").innerHTML = `<div class="sk-chips" aria-hidden="true">${'<div class="sk sk-chip"></div>'.repeat(4)}</div>`;
-  $("#tasks-meta").textContent = "";
-  $("#tasks").innerHTML = `<div class="sk-wrap" aria-hidden="true">${'<div class="sk sk-task"></div>'.repeat(3)}</div>`;
+  // T117：任務分頁併進專案，沒有 #filters／#tasks 了（舊版畫面有的話照樣放骨架）
+  if ($("#filters")) $("#filters").innerHTML = `<div class="sk-chips" aria-hidden="true">${'<div class="sk sk-chip"></div>'.repeat(4)}</div>`;
+  if ($("#tasks-meta")) $("#tasks-meta").textContent = "";
+  if ($("#tasks")) $("#tasks").innerHTML = `<div class="sk-wrap" aria-hidden="true">${'<div class="sk sk-task"></div>'.repeat(3)}</div>`;
   $("#activity-meta").textContent = "";
   $("#activity").innerHTML = tl() + tl() + tl();
   $("#recent").innerHTML = tl() + tl();
@@ -312,7 +313,9 @@ async function doSignOut(){
 /* =========================================================
    讀資料（即時監聽）
    ========================================================= */
-function stopListening(){ unsubs.forEach(u => { try { u(); } catch (e) { /* 忽略 */ } }); unsubs = []; clearTimeout(firstTimer); }
+function stopListening(){ unsubs.forEach(u => { try { u(); } catch (e) { /* 忽略 */ } }); unsubs = []; clearTimeout(firstTimer); setPhotos({}); }
+/* T117 追加：成員照片只在卓倫登入後從 dash/photos 讀（規則只給卓倫）；登出、被拒絕、停止監聽時清掉，退回插畫頭像。照片不存進 localStorage。 */
+function setPhotos(map){ try { window.TeamDashboard && typeof TeamDashboard.setPhotos === "function" && TeamDashboard.setPhotos(map || {}); } catch (e) { console.warn("照片顯示失敗，改用插畫頭像", e); } }
 function onDenied(err){
   console.error("讀取被拒絕：", err);
   stopListening();
@@ -334,6 +337,7 @@ function startListening(){
     sheets = next; sheetsReady = true;
     scheduleRender();
   }, deniedOr(err => { if (!hasData) showFailPage(String((err && err.message) || err)); })));
+  unsubs.push(onValue(R("photos"), snap => setPhotos(snap.val() || {}), () => setPhotos({})));   // 照片讀不到不影響其他資料
   unsubs.push(onValue(R("decisions_in"), snap => { pending = snap.val() || {}; scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(R("results"), snap => { results = snap.val() || {}; announceResults(); scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(ref(db, ".info/connected"), snap => {

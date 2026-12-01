@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 design/dashboard.html，登入與資料改 github版/src/。 -->
+<!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 github版/src/dashboard.html，登入與資料改 github版/src/fb-loader.js。 -->
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-gY6+iZTZPa4UqcvAD9K8otY47kLwMAAHqHCKBTqgL8k=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-kgBOel/0UTjMrSEhrhBsrm2AOJJ0niwEdeIIahMBsTQ=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -92,11 +92,10 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .sec-h .meta{font-size:13px;color:var(--ink-3)}
 .card{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--sh-1);border:1px solid rgba(29,27,46,.04)}
 
-/* 手機與平板：依分頁顯示（總覽／任務） */
+/* 手機與平板：依分頁顯示（團隊／專案） */
 @media (max-width:1023px){
   body[data-view="overview"] [data-view-of]:not([data-view-of~="overview"]),
-  body[data-view="projects"] [data-view-of]:not([data-view-of~="projects"]),
-  body[data-view="tasks"] [data-view-of]:not([data-view-of~="tasks"]){display:none}
+  body[data-view="projects"] [data-view-of]:not([data-view-of~="projects"]){display:none}
   body:not([data-view="overview"]) .layout{padding-top:12px}
 }
 /* T064 A4：手機（小於 600）的「團隊」分頁，小陳改成 96px 的小拱門和名字並排，
@@ -647,6 +646,65 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .pg-more:hover{background:var(--surface)}
 .pg-more svg.i{width:16px;height:16px;transition:transform .2s var(--ease)}
 .pg-more[aria-expanded="true"] svg.i{transform:rotate(180deg)}
+/* ---------- T117（GitHub 版）：專案列可以點開，底下是這個專案的任務 ---------- */
+.pg-list .pg-row{grid-template-areas:"lt due" "nm nm" "pr pr" "lat lat" "tg tg"}
+.pg-row.can{cursor:pointer;transition:box-shadow .2s var(--ease)}
+.pg-row.can:hover{box-shadow:var(--sh-2),inset 4px 0 0 var(--fg)}
+.pg-hit{position:absolute;inset:0;z-index:1;width:100%;border-radius:inherit;background:transparent;border:0;cursor:pointer}
+.pg-hit:focus-visible{outline:3px solid var(--night-2);outline-offset:-3px}
+.pg-row > :not(.pg-hit){position:relative;z-index:0}
+.pg-nm .pg-ask{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:1px 8px;border-radius:99px;vertical-align:2px;
+  font-size:12px;font-weight:700;color:var(--gold-ink,#8A5A00);background:var(--s-wait-bg);white-space:nowrap}
+.pg-nm .pg-ask svg.i{width:13px;height:13px}
+.pg-tg{grid-area:tg;display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2);font-size:12.5px;color:var(--ink-3)}
+.pg-tg > svg.i{width:14px;height:14px;flex:none}
+.pg-tg > span:not(.pg-chev){min-width:0}
+.pg-tg .pg-chev{margin-left:auto;flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--ink-2)}
+.pg-tg .pg-chev svg.i{width:16px;height:16px;transition:transform .2s var(--ease)}
+.pg-row.open .pg-chev svg.i{transform:rotate(180deg)}
+.pg-tg .pg-risk{flex:none;display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:99px;font-weight:700;color:var(--danger);background:var(--danger-bg);white-space:nowrap}
+.pg-tg .pg-risk svg.i{width:13px;height:13px}
+.pg-row.other{background:var(--surface-2)}
+/* T117c：等你回覆（等卓倫、但沒有待決定任務卡）：同金色系、淡一點，和真正的「待你決定」分開 */
+.pg-row.reply .pg-lt .pill{background:transparent;box-shadow:inset 0 0 0 1.5px var(--s-wait-bg);color:var(--s-wait)}
+.pg-row.reply{--fg:#D9B76A}
+.pg-pr.empty{display:none}
+.pg-row.other .pg-nm{color:var(--ink-2)}
+.pg-tasks{margin:-4px 0 4px 10px;padding:10px 0 2px 12px;border-left:3px solid var(--line-2)}
+.pt-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pt-list.done{margin-top:8px}
+.pt{display:grid;gap:6px;width:100%;text-align:left;padding:11px 12px 11px 14px;border-radius:var(--r-md);background:var(--surface);
+  border:1px solid rgba(29,27,46,.06);box-shadow:var(--sh-1);position:relative}
+.pt::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--fg)}
+.pt:hover{box-shadow:var(--sh-2)}
+.pt:focus-visible{outline:3px solid var(--night-2);outline-offset:2px}
+.pt.done{background:var(--surface-2);box-shadow:none}
+.pt.done .pt-tt{color:var(--ink-2)}
+.pt.overdue{border-color:rgba(200,30,30,.35)}
+.pt.overdue::before{background:var(--danger)}
+.pt.stale{background:var(--surface-2);border:1px dashed #B9B4C2;box-shadow:none}
+.pt.stale::before{background:#B9B4C2}
+.pt.stale .pill,.pt.stale .pt-who img{filter:grayscale(.85);opacity:.75}
+.pt-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pt-top .pill{height:24px;font-size:12px}
+.pt-top .id{margin-left:auto;font-size:12px;color:var(--ink-3);font-weight:500}
+.pt-tt{font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.pt-lat{font-size:13px;line-height:1.55;color:var(--ink-2)}
+.pt-who{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
+.pt-who img,.pt-who .mono{width:22px;height:22px;border-radius:50%;flex:none}
+.pt-ago{margin-left:auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;color:var(--ink-3)}
+.pt-ago svg.i{width:13px;height:13px}
+.pt.stale .pt-ago{color:var(--ink);font-weight:700}
+.pt-none{margin:2px 0 6px;font-size:13px;color:var(--ink-3)}
+.pg-tasks .pg-done{margin-top:8px;min-height:44px}
+@media (min-width:768px){
+  .pg-list .pg-row{grid-template-areas:"nm lt pr due" "lat lt pr due" "tg tg tg tg"}   /* 美術檢查：任務數那一行橫跨整列，窄欄不再擠成三行 */
+  .pg-tg{margin-top:6px;padding-top:0;border-top:0}
+  .pg-row.can:hover{background:var(--surface-2);box-shadow:inset 4px 0 0 var(--fg)}
+  .pg-tasks{margin:0;padding:4px 18px 14px 34px;border-left:0;border-top:1px dashed var(--line);background:var(--surface-2);box-shadow:inset 4px 0 0 var(--line-2)}
+  .pt-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding-top:10px}
+  .pg-list .pg-tasks .pg-done{border:1px dashed var(--line-2);border-radius:14px;min-height:44px}
+}
 #projects .sk-proj{height:118px;border-radius:var(--r-lg)}
 #projects{display:grid;gap:10px}
 /* 平板以上：表格列 */
@@ -792,7 +850,7 @@ body.ghl-open{overflow:hidden}
 .ghl-form label{font-size:13px;font-weight:700;color:var(--ink-2,#4A3D66)}
 .ghl-form input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid #D9CFE8;background:#FDFBF7;color:inherit;min-height:48px}
 .ghl-form input:focus{outline:3px solid rgba(107,79,168,.35);outline-offset:1px;border-color:#6B4FA8}
-.ghl-btn{font:inherit;font-size:16px;font-weight:800;min-height:48px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#3B2A6B,#6B4FA8);margin-top:4px}
+.ghl-btn{font:inherit;font-size:16px;font-weight:800;min-height:48px;text-align:center;padding:0 16px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#3B2A6B,#6B4FA8);margin-top:4px}
 .ghl-btn:disabled{opacity:.6;cursor:default}
 .ghl-btn:focus-visible,.ghl-link:focus-visible,.gh-signout:focus-visible{outline:3px solid rgba(107,79,168,.45);outline-offset:2px}
 .ghl-msg{min-height:1.4em;margin:10px 0 0;font-size:14px;color:var(--ink-2,#4A3D66)}
@@ -816,11 +874,10 @@ body.ghl-open{overflow:hidden}
       <h1>團隊儀表板</h1>
       <div class="sub" id="team-sub">卓倫的 AI 團隊</div>
     </div>
-    <!-- T064 B7：順序和手機的底部分頁一致（團隊／專案／任務）。T110（2026-11-16）拿掉「對話」 -->
+    <!-- T064 B7：順序和手機的底部分頁一致（團隊／專案）。T110（2026-11-16）拿掉「對話」。T117（2026-12-01，GitHub 版）：「任務」併進「專案」 -->
     <nav class="topnav" aria-label="分區">
       <button type="button" data-tab="overview"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0121.5 19"/></svg>團隊</button>
       <button type="button" data-tab="projects"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>專案</button>
-      <button type="button" data-tab="tasks"><svg class="i" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>任務</button>
     </nav>
     <div class="date" id="today"></div>
     <button class="refresh" id="refresh" type="button" aria-label="重新整理資料" title="重新整理"></button>
@@ -855,7 +912,7 @@ body.ghl-open{overflow:hidden}
     </section>
   </div>
 
-  <!-- 3. 側欄：溝通動線＋任務 -->
+  <!-- 3. 側欄：溝通動線（T117：任務改在專案底下展開） -->
   <div class="col side">
     <section data-view-of="overview" aria-labelledby="h-flow">
       <div class="sec-h"><h3 id="h-flow">溝通動線</h3><span class="meta" id="flow-meta"></span></div>
@@ -863,11 +920,6 @@ body.ghl-open{overflow:hidden}
         <div class="graph" id="recent" role="img" aria-label="最近的溝通"></div>
         <div class="legend" id="legend"></div>
       </div>
-    </section>
-    <section data-view-of="tasks" aria-labelledby="h-tasks">
-      <div class="sec-h"><h3 id="h-tasks">任務</h3><span class="meta" id="tasks-meta"></span></div>
-      <div class="filters" id="filters"></div>
-      <div class="task-list" id="tasks" aria-live="polite"></div>
     </section>
   </div>
 
@@ -888,7 +940,6 @@ body.ghl-open{overflow:hidden}
   <div class="tabbar-in">
     <button class="tab" data-tab="overview" aria-current="page"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0121.5 19"/></svg>團隊<span class="badge num" id="badge-overview" hidden></span></button>
     <button class="tab" data-tab="projects"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>專案</button>
-    <button class="tab" data-tab="tasks"><svg class="i" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>任務</button>
   </div>
 </nav>
 
@@ -1145,7 +1196,7 @@ function normalize(raw, today){
   const memberById = {}, memberByName = {};
   members.forEach(m => { memberById[m.id] = m; memberByName[m.name] = m; });
 
-  const tasks = (raw["任務"]||[]).map(r => {
+  const tasks = (raw["任務"]||[]).filter(r => !HIDDEN_PROJECTS.includes(String(r["專案"]||"").trim())).map(r => {
     const status = STATUS[r["狀態"]] ? r["狀態"] : "未開始";
     const due = parseDate(r["預計完成"]);
     const done = status === "已完成";
@@ -1156,7 +1207,7 @@ function normalize(raw, today){
     const rec = String(r.recommendation ?? r["小陳建議"] ?? "").trim();
     return {
       id: String(r["任務ID"]||""), project: r["專案"]||"", title: r["任務"]||"（未命名任務）",
-      owner: String(r["負責人"]||"").trim(), status, s: STATUS[status], pct,
+      owner: String(r["負責人"]||"").trim(), executor: String(r["執行者"]||"").trim(), status, s: STATUS[status], pct,
       start: parseDate(r["開始日"]), due, left, overdue: !done && left !== null && left < 0,
       latest: r["最新進度"]||"", updated: parseDate(r["更新時間"]),
       ...staleInfo(status, parseDate(r["更新時間"]), today),
@@ -1196,13 +1247,18 @@ function normalize(raw, today){
   const xc = raw.xiaochen || raw["小陳"] || null;
   const presence = xc && typeof xc === "object" ? {online: parseBool(xc.online ?? xc["上線"]), lastSeen: parseDate(xc.lastSeen ?? xc["最後上線"])} : null;
   const projects = (Array.isArray(raw.projects) ? raw.projects : Array.isArray(raw["專案"]) ? raw["專案"] : [])
-    .filter(r => r && typeof r === "object").map((r, i) => normProject(r, i, tasks, today)).sort(comparePj);
+    .filter(r => r && typeof r === "object" && looseKey(r.name ?? r["專案名稱"]) !== looseKey(OTHER_PROJECT))
+    .map((r, i) => normProject(r, i, tasks, today)).sort(comparePj);
+  // T117：沒有掛到任何專案的任務（專案空白、寫「其他」、或專案分頁沒有這個名稱）→「其他」
+  const claimed = new Set(); projects.forEach(p => p.tasks.forEach(t => claimed.add(t)));
+  const orphans = tasks.filter(t => !claimed.has(t));
+  if (orphans.length) { projects.push(otherProject(orphans, projects.length)); projects.sort(comparePj); }
 
   return {members, memberById, memberByName, tasks, taskById, logs, presence, projects, updated: parseDate(raw["更新時間"]), today};
 }
 
 /* ---------- 狀態 ---------- */
-const UI = {status:"全部", owner:"全部", showDone:false, logLimit:LOG_PAGE, lastFocus:null, view:"overview", showClosed:false};
+const UI = {logLimit:LOG_PAGE, lastFocus:null, view:"overview", showClosed:false, openPj:new Set(), openDone:new Set()};   // T117：openPj＝展開中的專案、openDone＝展開已完成任務的專案
 
 /* ---------- 共用片段 ---------- */
 function pill(status){
@@ -1391,7 +1447,7 @@ function renderDecision(focusSel){
   const pending = list.filter(t => !isDecided(t)).length;
   setHTML(el, `<div class="dx-h">${ic("crown")}待你決定<span class="n">${pending ? `${pending} 件待決定` : "都已決定"}${list.length - pending ? `・${list.length - pending} 件已決定` : ""}</span></div>
     <div class="dx-list">${shown.map(dItem).join("")}
-    ${list.length > DECISION_SHOW ? `<button class="dx-more" data-goto="tasks" data-filter-status="等待卓倫">還有 ${list.length - DECISION_SHOW} 件，查看全部<span class="go">${ic("chev")}</span></button>` : ""}</div>`);
+    ${list.length > DECISION_SHOW ? `<button class="dx-more" data-goto="projects" data-filter-status="等待卓倫">還有 ${list.length - DECISION_SHOW} 件，查看全部<span class="go">${ic("chev")}</span></button>` : ""}</div>`);
   renderAlerts();
   if (focusSel) { const f = el.querySelector(focusSel); if (f) f.focus({preventScroll:true}); }
 }
@@ -1428,8 +1484,8 @@ function jumpToDecision(id){
 function renderAlerts(){
   const T = M.tasks, late = T.filter(t => t.overdue).length, back = T.filter(t => t.status === "退回修改").length;
   setHTML($("#alerts"),
-    (late ? `<button class="notice red" data-goto="tasks" data-filter-status="逾期">${ic("alert")}逾期 ${late} 項${ic("chev")}</button>` : "") +
-    (back ? `<button class="notice" data-goto="tasks" data-filter-status="退回修改">${ic("undo")}退回修改 ${back} 項${ic("chev")}</button>` : ""));
+    (late ? `<button class="notice red" data-goto="projects" data-filter-status="逾期">${ic("alert")}逾期 ${late} 項${ic("chev")}</button>` : "") +
+    (back ? `<button class="notice" data-goto="projects" data-filter-status="退回修改">${ic("undo")}退回修改 ${back} 項${ic("chev")}</button>` : ""));
 }
 
 /* ---------- 任務總覽（主視覺右側／下方） ---------- */
@@ -1446,7 +1502,7 @@ function renderStats(){
   const dist = STATUS_LIST.filter(s => n(s)).map(s => `<span style="width:${n(s)/total*100}%;background:${DARK[STATUS[s].key]}" title="${statusLabel(s)} ${n(s)}"></span>`).join("");
   const legend = STATUS_LIST.filter(s => n(s)).map(s => `<span><i style="background:${DARK[STATUS[s].key]}"></i>${statusLabel(s)} <b class="num">${n(s)}</b></span>`).join("");
   setHTML($("#stats"), `<div class="stats">
-    <div class="stat-row">${tiles.map(t => `<button class="stat" style="--c:${t.c}" data-goto="tasks" data-filter-status="${t.f}"><span class="n num">${t.n}</span><span class="l"><i></i>${t.l}</span></button>`).join("")}</div>
+    <div class="stat-row">${tiles.map(t => `<button class="stat" style="--c:${t.c}" data-goto="projects" data-filter-status="${t.f}"><span class="n num">${t.n}</span><span class="l"><i></i>${t.l}</span></button>`).join("")}</div>
     ${T.length ? `<div class="dist" role="img" aria-label="任務狀態分布：${STATUS_LIST.filter(s => n(s)).map(s => `${statusLabel(s)} ${n(s)} 項`).join("、")}">${dist}</div><div class="dist-legend">${legend}</div>` : `<p class="none">還沒有任務。小陳交辦後會出現在這裡。</p>`}
   </div>`);
 }
@@ -1478,8 +1534,11 @@ function renderMembers(){
     let body = "", label = "";
     if (m.display === "工作中") {
       const name = m.current || (cur ? cur.title : "");
+      // T117c：進度條要和「正在做」是同一張卡；有寫目前任務但找不到同名的卡，就不顯示進度條
+      const same = t => String(t.title || "").trim() === String(m.current || "").trim();
+      const bar = !m.current ? cur : (act.find(same) || M.tasks.find(t => (t.owner === m.id || t.owner === m.name) && same(t) && t.status !== "已完成") || null);
       label = name;
-      body = `<span class="now"><small>正在做</small><span class="clamp-2 wrap" style="display:-webkit-box">${esc(name || "（未填任務）")}</span></span>${cur ? prog(cur) : ""}`;
+      body = `<span class="now"><small>正在做</small><span class="clamp-2 wrap" style="display:-webkit-box">${esc(name || "（未填任務）")}</span></span>${bar ? prog(bar) : ""}`;
     } else if (m.display === "有任務進行中") {
       label = cur ? cur.title : "";
       body = `<span class="now"><small>手上 ${m.nOpen} 項・最優先</small><span class="clamp-2 wrap" style="display:-webkit-box">${esc(cur ? cur.title : m.current || "")}</span></span>${cur ? prog(cur) : ""}`;
@@ -1609,7 +1668,7 @@ const PJ_STATUS_ALIAS = {"等待卓倫":"等卓倫","等你決定":"等卓倫","
 const LIGHT_WORDS = {"紅":"red","紅燈":"red","卡住":"red","red":"red","黃":"yellow","黃燈":"yellow","注意":"yellow","yellow":"yellow","綠":"green","綠燈":"green","順利":"green","green":"green"};
 const LIGHT = {
   red:    {icon:"alert", label: p => p.overdue && !p.manualLight ? "逾期" : "卡住了"},
-  yellow: {icon:"crown", label: p => p.waiting ? "待你決定" : "要注意"},
+  yellow: {icon:"crown", label: p => p.waitingCount ? "待你決定" : p.reply ? "等你回覆" : "要注意"},   // T117c：沒有待決定任務卡的「等卓倫」專案＝等你回覆
   green:  {icon:"play",  label: () => "進行中"},
   paused: {icon:"pause", label: () => "暫停"},
   done:   {icon:"flag",  label: () => "已結案"}
@@ -1624,28 +1683,51 @@ function normProject(r, i, tasks, today){
   const st = String(r.status ?? r["狀態"] ?? "").trim();
   const status = PJ_STATUS_LIST.includes(st) ? st : (PJ_STATUS_ALIAS[st] || "進行中");
   const closed = status === "已結案";
-  const key = name.replace(/\s+/g, " ").toLowerCase();
-  const mine = tasks.filter(t => String(t.project).trim().replace(/\s+/g, " ").toLowerCase() === key);
+  const key = looseKey(name);
+  const mine = sortProjectTasks(tasks.filter(t => looseKey(t.project) === key && key !== looseKey(OTHER_PROJECT)));
   const due = parseDate(r.due ?? r["期限"]);
-  const waitingCount = closed ? 0 : (Number.isFinite(+r.waitingCount) && r.waitingCount !== "" && r.waitingCount !== undefined ? +r.waitingCount : mine.filter(t => t.status === "等待卓倫").length);
-  const waiting = !closed && (r.waiting !== undefined ? !!r.waiting : (status === "等卓倫" || waitingCount > 0));
+  // T117：任務數、待你決定數一律用畫面這邊的比對重算（舊任務的專案名稱可能多一個空白，例如「Empowerment 決策樹」）
+  const waitingCount = closed ? 0 : mine.filter(t => t.status === "等待卓倫").length;
+  const waiting = !closed && (status === "等卓倫" || waitingCount > 0);
+  const reply = waiting && waitingCount === 0;   // T117c：專案狀態「等卓倫」但底下沒有待決定任務卡
   const overdue = !closed && (r.overdue !== undefined ? !!r.overdue : !!(due && dayDiff(due, today) < 0));
-  let progress = toPct(r.progress ?? r["進度"]);
+  let progress = r.progressSource === "tasks" ? "" : toPct(r.progress ?? r["進度"]);
   let source = progress === "" ? "" : String(r.progressSource || "manual");
   if (progress === "" && closed) { progress = 100; source = "manual"; }
-  if (progress === "" && mine.length) { progress = Math.round(mine.reduce((s, t) => s + t.pct, 0) / mine.length); source = "tasks"; }
+  if (progress === "" && mine.length && status !== "暫停") { progress = Math.round(mine.reduce((s, t) => s + t.pct, 0) / mine.length); source = "tasks"; }
   const manual = LIGHT_WORDS[String(r["燈號"] ?? "").trim().toLowerCase()] || "";
   const manualLight = r.manualLight !== undefined ? !!r.manualLight : !!manual || (!!r.light && LIGHT[r.light] && !["paused","done"].includes(r.light));
-  let light = LIGHT[r.light] ? r.light : closed ? "done" : manual ? manual : status === "暫停" ? "paused" : waiting ? "yellow" : overdue ? "red" : "green";
+  // T117：燈號用畫面重算的 waiting（後端 Transform 的比對不認多一個空白的舊專案名稱）
+  let light = closed ? "done" : manual ? manual : status === "暫停" ? "paused" : waiting ? "yellow" : overdue ? "red" : "green";
   if (closed) light = "done";
-  return {i, name, status, progress, source, light, manualLight, waiting, waitingCount, overdue, due,
+  return {i, name, status, progress, source, light, manualLight, waiting, reply, waitingCount, overdue, due,
     latest: String(r.latest ?? r["最新進度"] ?? "").trim(), updated: parseDate(r.updatedAt ?? r["更新時間"]),
-    taskCount: Math.max(0, +(r.taskCount ?? mine.length) || 0), doneCount: Math.max(0, +(r.doneCount ?? mine.filter(t => t.status === "已完成").length) || 0)};
+    taskCount: mine.length, doneCount: mine.filter(t => t.status === "已完成").length, tasks: mine};
+}
+/* ---------- T117：專案底下的任務 ---------- */
+const OTHER_PROJECT = "其他";
+const HIDDEN_PROJECTS = ["隱藏", "（隱藏）", "(隱藏)"];        // 任務的「專案」填這個＝不顯示（例如測試卡）
+const looseKey = v => String(v ?? "").replace(/\s+/g, "").toLowerCase();
+const ACTIVE_ORDER = ["等待卓倫","退回修改","進行中","審核中","未開始"];
+function sortProjectTasks(list){
+  const k = t => t.status === "已完成" ? 9 : ACTIVE_ORDER.indexOf(t.status);
+  return list.slice().sort((a, b) => k(a) - k(b) || (b.updated ? +b.updated : 0) - (a.updated ? +a.updated : 0) || a.id.localeCompare(b.id));
+}
+/* 「其他」排在同一群組的最後（有待你決定的事時，跟著待你決定排在最前面那一群） */
+function otherProject(list, i){
+  const mine = sortProjectTasks(list), open = mine.filter(t => t.status !== "已完成");
+  const upd = mine.reduce((m, t) => t.updated && (!m || t.updated > m) ? t.updated : m, null);
+  const waitingCount = open.filter(t => t.status === "等待卓倫").length;
+  return {i, name: OTHER_PROJECT, other: true, status: open.length ? "進行中" : "已結案", progress: "", source: "", light: open.length ? (waitingCount ? "yellow" : "green") : "done",
+    manualLight: false, waiting: waitingCount > 0, waitingCount, overdue: false, due: null, latest: "", updated: upd,
+    taskCount: mine.length, doneCount: mine.length - open.length, tasks: mine};
 }
 function pjGroup(p){ return p.status === "已結案" ? 4 : p.waiting ? 0 : p.light === "red" ? 1 : p.status === "暫停" ? 3 : 2; }
 function comparePj(a, b){
   const ga = pjGroup(a), gb = pjGroup(b);
   if (ga !== gb) return ga - gb;
+  if (!!a.other !== !!b.other) return a.other ? 1 : -1;   // T117：「其他」排在同群組最後
+  if (ga === 0 && a.waitingCount !== b.waitingCount) return b.waitingCount - a.waitingCount;   // T117 美術檢查：有任務真的在等卓倫決定的專案排最前
   const pa = a.progress === "" ? -1 : a.progress, pb = b.progress === "" ? -1 : b.progress;
   if (ga !== 4 && pa !== pb) return pa - pb;
   const da = a.due ? +a.due : Infinity, db = b.due ? +b.due : Infinity;
@@ -1662,94 +1744,98 @@ function pgDue(p){
   if (left === 0) return {cls:"late", html:`${ic("clock")}今天到期`};
   return {cls:"", html:`${ic("cal")}<span class="pre">期限 </span>${md}`};
 }
+function pgWhen(p){
+  if (!p.updated) return "";
+  const n = Math.max(0, dayDiff(M.today, p.updated));
+  const txt = n === 0 ? `今天 ${fmtHM(p.updated)} 更新` : `${agoText(n)}更新`;
+  return `<span class="when num" title="${esc(fmtWhen(p.updated))}">${esc(txt)}</span>`;
+}
+function pgCounts(p){
+  const open = p.tasks.filter(t => t.status !== "已完成" && t.status !== "未開始").length;
+  const todo = p.tasks.filter(t => t.status === "未開始").length;
+  if (!p.tasks.length) return "還沒有任務卡";
+  return [open ? `進行中 ${open} 項` : todo ? "" : "沒有進行中的任務", todo ? `未開始 ${todo}` : "", p.doneCount ? `已完成 ${p.doneCount}` : ""].filter(Boolean).join("・");
+}
+/* T117 美術檢查：底下有逾期或退回修改的任務時，在專案列標紅字（專案燈號仍看專案本身） */
+function pgRisk(p){
+  const late = p.tasks.filter(t => t.overdue && t.status !== "已完成").length, back = p.tasks.filter(t => t.status === "退回修改").length;
+  const parts = [late ? `逾期 ${late}` : "", back ? `退回 ${back}` : ""].filter(Boolean);
+  return parts.length ? `<span class="pg-risk">${ic("alert")}${parts.join("・")}</span>` : "";
+}
 function pgRow(p){
-  const L = LIGHT[p.light], label = L.label(p), closed = p.status === "已結案";
+  const L = LIGHT[p.light], closed = p.status === "已結案" && !p.other;
+  const label = p.other ? (p.tasks.some(t => t.status !== "已完成") ? (p.waiting ? "待你決定" : "進行中") : "都完成了") : L.label(p);
   const has = p.progress !== "";
   const due = pgDue(p);
   const est = p.source === "tasks";
-  const latest = p.latest ? esc(p.latest)
+  const open = UI.openPj.has(p.name);
+  const can = p.tasks.length > 0;
+  const pid = `pgt-${p.i}-${p.other ? "o" : "p"}`;
+  const latest = p.other ? "沒有掛到專案的任務。"
+    : p.latest ? esc(p.latest)
     : p.waitingCount ? `有 ${p.waitingCount} 件事待你決定。`
     : est ? "還沒有進度說明（進度依任務推算）。" : "還沒有進度說明。";
-  const when = p.updated ? `<span class="when num">${esc(fmtWhen(p.updated))} 更新</span>` : "";
-  return `<div class="pg-row${closed ? " closed" : ""}" role="listitem" data-light="${p.light}" data-pg="${esc(p.name)}">
-    <h4 class="pg-nm wrap">${esc(p.name)}</h4>
-    <span class="pg-lt"><span class="pill">${ic(L.icon)}${esc(label)}</span></span>
-    <div class="pg-pr">
-      <div class="bar" role="progressbar" aria-label="${esc(p.name)}的進度" aria-valuemin="0" aria-valuemax="100" ${has ? `aria-valuenow="${p.progress}"${est ? ` aria-valuetext="約 ${p.progress}%，依任務進度推算"` : ""}` : `aria-valuetext="還沒填進度"`}>${has ? `<span style="width:${p.progress}%"></span>` : ""}</div>
-      <span class="pct num${has ? "" : " none"}" aria-hidden="true">${has ? `${p.progress}%${est ? `<small title="依任務進度推算">估</small>` : ""}` : "未填"}</span>
+  const ask = p.waitingCount ? `<span class="pg-ask">${ic("crown")}待你決定 ${p.waitingCount} 件</span>` : "";
+  const icon = p.reply && p.light === "yellow" ? "msg" : L.icon;
+  return `<div class="pg-row${closed ? " closed" : ""}${p.other ? " other" : ""}${open ? " open" : ""}${can ? " can" : ""}${p.reply && p.light === "yellow" ? " reply" : ""}" role="listitem" data-light="${p.light}" data-pg="${esc(p.name)}">
+    ${can ? `<button type="button" class="pg-hit" data-pg-toggle="${esc(p.name)}" aria-expanded="${open}" aria-controls="${pid}" aria-label="${esc(p.name)}，${esc(label)}，${esc(pgCounts(p))}${pgRisk(p) ? "，有任務" + esc(pgRisk(p).replace(/<[^>]+>/g, "")) : ""}，${open ? "收合" : "展開"}任務"></button>` : ""}
+    <h4 class="pg-nm wrap">${esc(p.name)}${ask}</h4>
+    <span class="pg-lt"><span class="pill">${ic(icon)}${esc(label)}</span></span>
+    <div class="pg-pr${has && !p.other ? "" : " empty"}">
+      ${p.other || !has ? "" : `<div class="bar" role="progressbar" aria-label="${esc(p.name)}的進度" aria-valuemin="0" aria-valuemax="100" ${has ? `aria-valuenow="${p.progress}"${est ? ` aria-valuetext="約 ${p.progress}%，依任務進度推算"` : ""}` : `aria-valuetext="還沒填進度"`}>${has ? `<span style="width:${p.progress}%"></span>` : ""}</div>
+      <span class="pct num${has ? "" : " none"}" aria-hidden="true">${has ? `${p.progress}%${est ? `<small title="依任務進度推算">估</small>` : ""}` : "未填"}</span>`}
     </div>
-    <div class="pg-lat${p.latest ? "" : " empty-note"}"><p class="wrap clamp-2">${latest}</p>${when}</div>
-    <span class="pg-due num ${due.cls}">${due.html}</span>
+    <div class="pg-lat${p.latest || p.other ? "" : " empty-note"}"><p class="wrap clamp-2">${latest}</p>${pgWhen(p)}</div>
+    <span class="pg-due num ${due.cls}">${p.other ? "" : due.html}</span>
+    <span class="pg-tg">${ic("brief")}<span>${esc(pgCounts(p))}</span>${pgRisk(p)}${can ? `<span class="pg-chev" aria-hidden="true">${open ? "收合" : "看任務"}${ic("down")}</span>` : ""}</span>
+  </div>${open && can ? pgTasks(p, pid) : ""}`;
+}
+/* 展開的任務：進行中的全部列出，已完成的收合 */
+function pgTasks(p, pid){
+  const open = p.tasks.filter(t => t.status !== "已完成"), done = p.tasks.filter(t => t.status === "已完成");
+  const showDone = UI.openDone.has(p.name);
+  const doneBtn = done.length ? `<button type="button" class="pg-more pg-done" data-pg-done="${esc(p.name)}" aria-expanded="${showDone}">${showDone ? `收合已完成的 ${done.length} 項` : `已完成 ${done.length} 項，展開查看`}${ic("down")}</button>` : "";
+  return `<div class="pg-tasks" role="listitem" id="${pid}" aria-label="${esc(p.name)}的任務" data-light="${p.light}">
+    ${open.length ? `<ul class="pt-list">${open.map(ptItem).join("")}</ul>` : `<p class="pt-none">沒有進行中的任務。</p>`}
+    ${doneBtn}${showDone ? `<ul class="pt-list done">${done.map(ptItem).join("")}</ul>` : ""}
   </div>`;
+}
+function whoLabel(t){ return t.executor || person(t.owner).name; }
+function ptItem(t){
+  const ago = t.status === "已完成" ? (t.updated ? `${fmtMD(t.updated)} 完成` : "已完成") : `${agoText(t.updDays)}更新`;
+  return `<li><button type="button" class="pt${t.stale ? " stale" : ""}${t.overdue ? " overdue" : ""}${t.status === "已完成" ? " done" : ""}" style="${sVars(t.s.key)}" data-task="${esc(t.id)}">
+    <span class="pt-top">${pill(t.status)}${t.overdue ? `<span class="tag solid-red">逾期 ${-t.left} 天</span>` : ""}${staleTag(t)}<span class="id num">${esc(t.id)}</span></span>
+    <span class="pt-tt wrap clamp-2">${esc(t.title)}</span>
+    ${t.latest && t.status !== "已完成" ? `<span class="pt-lat wrap clamp-2">${esc(t.latest)}</span>` : ""}
+    <span class="pt-who">${personImg(t.owner, 22)}<span class="clamp-1">${esc(whoLabel(t))}</span><span class="pt-ago num">${ic("clock")}${esc(ago)}</span></span>
+  </button></li>`;
 }
 function renderProjects(){
   const all = M.projects, el = $("#projects");
   const open = all.filter(p => p.status !== "已結案"), closed = all.filter(p => p.status === "已結案");
   const n = f => all.filter(f).length;
-  const parts = [[n(p => p.waiting), "待你決定"], [n(p => !p.waiting && p.light === "red"), "卡住"],
-    [n(p => pjGroup(p) === 2), "進行中"], [n(p => pjGroup(p) === 3), "暫停"], [closed.length, "已結案"]].filter(x => x[0]);
+  const parts = [[n(p => p.waitingCount > 0), "待你決定"], [n(p => p.reply), "等你回覆"], [n(p => !p.waiting && p.light === "red"), "卡住"],
+    [n(p => !p.other && !p.waiting && pjGroup(p) === 2), "進行中"], [n(p => pjGroup(p) === 3), "暫停"], [closed.filter(p => !p.other).length, "已結案"]].filter(x => x[0]);
   $("#projects-meta").textContent = parts.map(([c, t]) => `${t} ${c}`).join("・");
   if (!all.length) {
     setHTML(el, `<div class="empty"><div class="ill">${ic("inbox")}</div><b>還沒有專案進度</b><p>小陳建立專案、填上進度後，會出現在這裡。</p></div>`);
     return;
   }
-  const tog = closed.length ? `<div role="listitem" class="pg-tog"><button type="button" class="pg-more" data-pg-closed aria-expanded="${UI.showClosed}">${UI.showClosed ? `收合已結案的 ${closed.length} 個專案` : `已結案 ${closed.length} 個，展開查看`}${ic("down")}</button></div>` : "";
-  setHTML(el, `<div class="pg-list" role="list" aria-label="專案進度表">
+  const tog = closed.length ? `<div role="listitem" class="pg-tog"><button type="button" class="pg-more" data-pg-closed aria-expanded="${UI.showClosed}">${UI.showClosed ? `收合已結案的 ${closed.length} 個` : `已結案 ${closed.length} 個，展開查看`}${ic("down")}</button></div>` : "";
+  setHTML(el, `<div class="pg-list" role="list" aria-label="專案進度表，點專案看底下的任務">
     <div class="pg-head" aria-hidden="true"><span>專案</span><span>狀態</span><span>進度</span><span>期限</span></div>
     ${open.map(pgRow).join("")}${tog}${UI.showClosed ? closed.map(pgRow).join("") : ""}</div>`);
 }
-
-/* ---------- 任務 ---------- */
-function statusMatch(t, f){
-  if (f === "全部") return true;
-  if (f === "進行中類") return ["進行中","審核中","退回修改"].includes(t.status);
-  if (f === "逾期") return t.overdue;
-  return t.status === f;
-}
-function renderFilters(){
-  const T = M.tasks;
-  const byOwner = T.filter(t => UI.owner === "全部" || t.owner === UI.owner);
-  const cnt = f => byOwner.filter(t => statusMatch(t, f)).length;
-  const late = T.filter(t => t.overdue).length;
-  const sf = ["全部", ...(late ? ["逾期"] : []), ...STATUS_LIST];
-  const extra = UI.status === "進行中類" ? [["進行中類","推進中"]] : [];
-  const chipS = [...extra, ...sf.map(s => [s, statusLabel(s)])].map(([f,label]) => {
-    const key = f === "逾期" ? null : STATUS[f]?.key;
-    const sw = f === "逾期" ? `<i class="sw" style="--fg:var(--danger)"></i>` : key ? `<i class="sw" style="--fg:var(--s-${key})"></i>` : "";
-    const c = cnt(f);
-    return `<button class="chip" aria-pressed="${UI.status===f}" data-fs="${esc(f)}" ${c===0 && f!=="全部" && UI.status!==f ? "disabled" : ""}>${sw}${esc(label)}<span class="c num">${c}</span></button>`;
-  }).join("");
-  const chipP = [`<button class="chip" aria-pressed="${UI.owner==="全部"}" data-fo="全部">所有人</button>`,
-    ...M.members.map(m => `<button class="chip person" aria-pressed="${UI.owner===m.id}" data-fo="${esc(m.id)}">${personImg(m.id, 28)}${esc(m.name)}<span class="c num">${T.filter(t=>t.owner===m.id).length}</span></button>`)].join("");
-  setHTML($("#filters"), T.length ? `<div class="chips" role="group" aria-label="依狀態篩選">${chipS}</div><div class="chips" role="group" aria-label="依負責人篩選">${chipP}</div>` : "");
-}
-function taskCard(t){
-  const p = person(t.owner), d = dueText(t);
-  return `<button class="task ${t.overdue?"overdue":""} ${t.status==="已完成"?"done":""} ${t.stale?"stale":""}" style="${sVars(t.s.key)}" data-task="${esc(t.id)}">
-    <div class="task-top">${staleTag(t)}${pill(t.status)}${t.overdue ? `<span class="tag solid-red">逾期</span>` : ""}<span class="tag">${esc(t.project||"未分類")}</span><span class="id num">${esc(t.id)}</span></div>
-    <p class="tt wrap clamp-2">${esc(t.title)}</p>
-    <div class="prog"><div class="bar" role="progressbar" aria-valuenow="${t.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="進度"><span style="width:${t.pct}%"></span></div><span class="pct num">${t.pct}%</span></div>
-    <div class="task-who">${personImg(t.owner, 24)}<span class="clamp-1">${esc(p.name)}</span><span class="due ${d.cls} num">${d.html}</span></div>
-    ${t.latest ? `<div class="latest">${ic("note")}<span class="clamp-2 wrap">${esc(t.latest)}</span></div>` : ""}
-    ${t.status !== "已完成" ? `<div class="upd num">${ic("clock")}最後更新：${agoText(t.updDays)}</div>` : ""}
-  </button>`;
-}
-function renderTasks(){
-  renderFilters();
-  const T = M.tasks;
-  const list = T.filter(t => (UI.owner === "全部" || t.owner === UI.owner) && statusMatch(t, UI.status));
-  $("#tasks-meta").textContent = T.length ? `${T.length} 項・已完成 ${T.filter(t=>t.status==="已完成").length}` : "";
-  const el = $("#tasks");
-  if (!T.length){
-    el.innerHTML = `<div class="empty"><div class="ill">${ic("inbox")}</div><b>還沒有任務</b><p>小陳交辦新工作後，會在這裡看到進度。</p></div>`; return;
-  }
-  if (!list.length){
-    el.innerHTML = `<div class="empty"><div class="ill">${ic("search")}</div><b>這個條件下沒有任務</b><p>換個篩選條件看看。</p><button class="btn ghost" data-reset>清除篩選</button></div>`; return;
-  }
-  const active = list.filter(t => t.status !== "已完成"), done = list.filter(t => t.status === "已完成");
-  const collapse = UI.status === "全部" && done.length > COMPLETED_COLLAPSE_OVER && !UI.showDone;
-  setHTML(el, active.map(taskCard).join("") +
-    (collapse ? `<button class="group-toggle" data-showdone>${ic("down")}顯示已完成的 ${done.length} 項</button>` : done.map(taskCard).join("")));
+/* 從首頁的數字或提醒跳過來：展開有符合條件任務的專案，回傳第一個專案名稱 */
+const FILTERS = {
+  "逾期": t => t.overdue, "退回修改": t => t.status === "退回修改", "等待卓倫": t => t.status === "等待卓倫",
+  "進行中類": t => ["進行中","審核中","退回修改"].includes(t.status), "未開始": t => t.status === "未開始"
+};   // 「已完成」不自動展開（會一次打開幾乎所有專案）
+function expandWhere(f){
+  const hit = M.projects.filter(p => p.tasks.some(f));
+  hit.forEach(p => { UI.openPj.add(p.name); if (p.status === "已結案") UI.showClosed = true; if (p.tasks.some(t => t.status === "已完成" && f(t))) UI.openDone.add(p.name); });
+  renderProjects();
+  return hit[0] ? hit[0].name : null;
 }
 
 /* ---------- 溝通紀錄（備查） ---------- */
@@ -1835,11 +1921,11 @@ function openTask(id){
   const st = DX[id], sent = st ? st.sent : t.decision;
   const decidedNote = sent ? `<div class="quote" style="background:var(--s-done-bg);color:var(--s-done);box-shadow:none;font-size:14px">${ic("check")} 你已決定：${esc(sent.choice)}。${sent.handled ? "小陳已經處理好了。" : "小陳下次上線時處理。"}</div>` : "";
   openSheet(`
-    <div class="task-sheet-h"><div class="task-top">${staleTag(t)}${pill(t.status)}${t.overdue?`<span class="tag solid-red">逾期</span>`:""}<span class="tag">${esc(t.project)}</span><span class="id num">${esc(t.id)}</span></div>
+    <div class="task-sheet-h"><div class="task-top">${staleTag(t)}${pill(t.status)}${t.overdue?`<span class="tag solid-red">逾期</span>`:""}<span class="tag">${esc(t.project || OTHER_PROJECT)}</span><span class="id num">${esc(t.id)}</span></div>
       <h2 id="sheet-title" class="wrap">${esc(t.title)}</h2></div>
     <div class="prog" style="margin-top:14px;${sVars(t.s.key)}"><div class="bar" style="height:10px"><span style="width:${t.pct}%"></span></div><span class="pct num" style="font-size:16px">${t.pct}%</span></div>
     <dl class="kv">
-      <div><dt>負責人</dt><dd style="display:flex;align-items:center;gap:8px">${personImg(t.owner, 24)}${esc(p.name)}</dd></div>
+      <div><dt>負責人</dt><dd style="display:flex;align-items:center;gap:8px">${personImg(t.owner, 24)}${esc(whoLabel(t))}</dd></div>
       <div><dt>預計完成</dt><dd class="num" style="${d.cls==="late"?"color:var(--danger)":""}">${t.due ? fmtMDW(t.due) : "未定"}</dd></div>
       <div><dt>開始日</dt><dd class="num">${t.start ? fmtMDW(t.start) : "—"}</dd></div>
       <div><dt>剩餘時間</dt><dd class="num" style="${d.cls==="late"?"color:var(--danger)":d.cls==="soon"?"color:var(--s-wait)":""}">${remainText(t)}</dd></div>
@@ -1851,9 +1937,13 @@ function openTask(id){
   `, `任務 ${t.id}`);
 }
 
+/* 專案表重畫後，焦點留在剛剛按的按鈕上 */
+function pgRerender(sel){ renderProjects(); const t = document.querySelector(sel); t && t.focus({preventScroll:true}); }
+
 /* ---------- 分頁與事件 ---------- */
 function setView(v, scroll=true){
-  if (!["overview","projects","tasks","activity"].includes(v)) v = "overview";   // 舊網址 ?view=chat（對話已取消）等：回到首頁
+  if (v === "tasks") v = "projects";   // T117：任務分頁併進專案（舊網址 ?view=tasks）
+  if (!["overview","projects","activity"].includes(v)) v = "overview";   // 舊網址 ?view=chat（對話已取消）等：回到首頁
   if (v === "activity") {          // 舊網址 ?view=activity：打開備查區
     setView("overview", false);
     const a = $("#archive"); a.open = true;
@@ -1863,7 +1953,7 @@ function setView(v, scroll=true){
   const wide = window.matchMedia("(min-width:1024px)").matches;
   if (wide) {
     // 桌機：所有區塊都在同一頁，分區導覽只負責捲動
-    const target = {overview:null, projects:"#h-projects", tasks:"#h-tasks"}[v];
+    const target = {overview:null, projects:"#h-projects"}[v];
     if (target) $(target).scrollIntoView({behavior: scroll ? "smooth" : "auto", block:"start"}); else if (scroll) window.scrollTo({top:0, behavior:"smooth"});
     return;
   }
@@ -1886,17 +1976,19 @@ document.addEventListener("click", e => {
   if (D.dxWithdraw) { DX[D.dxWithdraw].phase = "wconfirm"; return dxRerender(D.dxWithdraw); }
   if (D.dxWgo) return dxSend(D.dxWgo, {withdraw:true, decisionId: (DX[D.dxWgo].sent || {}).id});
   // 專案進度表：已結案展開／收合
-  if (b.hasAttribute("data-pg-closed")) { UI.showClosed = !UI.showClosed; renderProjects(); const t = $("[data-pg-closed]"); t && t.focus({preventScroll:true}); return; }
+  if (b.hasAttribute("data-pg-closed")) { UI.showClosed = !UI.showClosed; return pgRerender("[data-pg-closed]"); }
   if (b.hasAttribute("data-sheet-close")) return closeSheet();
   if (b.dataset.task) { if (sheet.classList.contains("open")) { sheet.classList.remove("open"); } return openTask(b.dataset.task); }
-  if (b.dataset.fs !== undefined) { UI.status = b.dataset.fs; return renderTasks(); }
-  if (b.dataset.fo !== undefined) { UI.owner = b.dataset.fo; if (UI.status !== "全部" && !M.tasks.some(t => (UI.owner==="全部"||t.owner===UI.owner) && statusMatch(t, UI.status))) UI.status = "全部"; return renderTasks(); }
-  if (b.hasAttribute("data-reset")) { UI.status = "全部"; UI.owner = "全部"; return renderTasks(); }
-  if (b.hasAttribute("data-showdone")) { UI.showDone = true; return renderTasks(); }
+  // T117：專案列展開／收合底下的任務、展開已完成的任務
+  if (b.dataset.pgToggle !== undefined) { const k = b.dataset.pgToggle; UI.openPj.has(k) ? UI.openPj.delete(k) : UI.openPj.add(k); return pgRerender(`[data-pg-toggle="${CSS.escape(k)}"]`); }
+  if (b.dataset.pgDone !== undefined) { const k = b.dataset.pgDone; UI.openDone.has(k) ? UI.openDone.delete(k) : UI.openDone.add(k); return pgRerender(`[data-pg-done="${CSS.escape(k)}"]`); }
   if (b.hasAttribute("data-morelogs")) { UI.logLimit += LOG_PAGE; return renderActivity(); }
   if (b.dataset.goto) {
-    if (b.dataset.filterStatus) { UI.status = b.dataset.filterStatus; UI.owner = "全部"; renderTasks(); }
-    return setView(b.dataset.goto);
+    const f = FILTERS[b.dataset.filterStatus];
+    const first = f ? expandWhere(f) : null;
+    setView(b.dataset.goto, !first);
+    if (first) { const row = document.querySelector(`[data-pg="${CSS.escape(first)}"]`); row && setTimeout(() => row.scrollIntoView({block:"start", behavior: reduceMotion() ? "auto" : "smooth"}), 30); }
+    return;
   }
 });
 document.addEventListener("change", e => {
@@ -1937,7 +2029,7 @@ function render(raw){
   // 自動更新時保留焦點與游標位置（例如卓倫正在打決定的留言）
   const a = document.activeElement, fid = a && a.id, sel = a && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : null;
   M = normalize(raw, dayStart(today));
-  renderTop(); renderDecision(); renderStats(); renderProjects(); renderMembers(); renderFlow(); renderTasks(); renderActivity(); renderFoot();
+  renderTop(); renderDecision(); renderStats(); renderProjects(); renderMembers(); renderFlow(); renderActivity(); renderFoot();
   if (fid && document.activeElement !== a) {
     const n = document.getElementById(fid);
     if (n) { n.focus({preventScroll:true}); if (sel) try { n.setSelectionRange(sel[0], sel[1]); } catch (e) { /* radio 等不支援選取範圍 */ } }
@@ -1955,7 +2047,26 @@ function updatePresence(xc){
   renderHero();
   lastRender = Date.now(); syncText();
 }
-window.TeamDashboard = {render, isBusy, updatePresence, openMember: id => openMember(id), openTask: id => openTask(id), setView,
+/* T117 追加：GitHub 版的照片頭像。只收 base64 的 WebP／JPEG／PNG；沒照片或圖壞掉的成員用插畫 */
+const PHOTO_URL_RE = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/;
+function photoStore(){ return typeof PHOTO !== "undefined" ? PHOTO : null; }
+function setPhotos(map){
+  const P = photoStore(); if (!P) return false;
+  const next = {};
+  Object.entries(map || {}).forEach(([k, v]) => { if (/^[a-z][a-z0-9-]{1,39}$/.test(k) && typeof v === "string" && v.length <= 200000 && PHOTO_URL_RE.test(v)) next[k] = v; });
+  const same = Object.keys(next).length === Object.keys(P).length && Object.keys(next).every(k => P[k] === next[k]);
+  if (same) return false;
+  Object.keys(P).forEach(k => delete P[k]); Object.assign(P, next);
+  if (M) { renderTop(); renderDecision(); renderMembers(); renderFlow(); renderProjects(); renderActivity(); }
+  return true;
+}
+document.addEventListener("error", e => {   // 照片解不開：拿掉那一張，改用插畫
+  const P = photoStore(), img = e.target;
+  if (!P || !img || img.tagName !== "IMG") return;
+  const k = Object.keys(P).find(id => P[id] === img.getAttribute("src"));
+  if (k) { delete P[k]; if (M) { renderTop(); renderDecision(); renderMembers(); renderFlow(); renderProjects(); renderActivity(); } }
+}, true);
+window.TeamDashboard = {render, isBusy, updatePresence, setPhotos, openMember: id => openMember(id), openTask: id => openTask(id), setView,
   openDecision: id => { if (DX[id]) { DX[id].open = true; renderDecision(); } }};
 
 // 正式版：資料由 loader 向伺服器讀取後呼叫 TeamDashboard.render(data)
