@@ -4,6 +4,7 @@
    - 資料：dash/sheets/<分頁>（同步程式寫入的過濾後快照）→ TeamTransform.buildTeamData → render。
      「現在時間」在手機上算（台灣時間），小陳是否上線每分鐘重算一次。
    - 決定：寫 dash/decisions_in/<自動編號>（只能新增或刪除；規則逐欄驗證），小陳的電腦同步時匯入試算表後刪掉。
+     T118（2026-12-03）：專案列的「決定」按鈕送 k:"project"（專案名稱＋選項＋留言），和任務決定共用撤回與結果通道。
      還沒匯入前，畫面把它當成「新決定」顯示；被拒絕時 dash/results 會寫原因，畫面跳出提示。
    - 安全：網址公開，但資料只有卓倫的登入身分讀得到（Firebase 規則）。這個檔案沒有任何資料或金鑰。
    ========================================================= */
@@ -346,8 +347,18 @@ function startListening(){
 }
 
 /* ---------- 組資料：快照 ＋ 還沒匯入的決定 ---------- */
+const DECISION_KIND_COLUMNS = ["類型", "專案"];   // T118：專案決定的列（舊試算表沒有這兩欄時，畫面這邊先補上）
+const PROJECT_KIND = "專案", OTHER_CHOICE = "其他";
+// T118：專案列可以按的固定選項（依專案目前狀態）。和 scripts/dashboard.py PROJECT_FIXED_CHOICES 一致。
+const PROJECT_FIXED = { "進行中": ["結案", "暫停", "繼續進行", OTHER_CHOICE], "等卓倫": ["結案", "暫停", "繼續進行", OTHER_CHOICE],
+  "暫停": ["恢復進行", "結案", OTHER_CHOICE], "已結案": ["重新開啟", OTHER_CHOICE] };
+const PJ_ALIAS = { "等待卓倫": "等卓倫", "等你決定": "等卓倫", "待你決定": "等卓倫", "結案": "已結案" };
+const pjStatus = s => { const t = String(s ?? "").trim(); return PROJECT_FIXED[t] ? t : (PJ_ALIAS[t] || "進行中"); };
+const splitOpts = v => String(v ?? "").split(/[｜|]/).map(x => x.trim()).filter(Boolean);
 function decisionsWithPending(){
   const base = sheets.decisions ? sheets.decisions.raw.map(r => r.slice()) : [T.DECISION_COLUMNS.slice()];
+  if (!base.length) base.push(T.DECISION_COLUMNS.slice());
+  for (const c of DECISION_KIND_COLUMNS) if (!base[0].map(h => String(h).trim()).includes(c)) base[0] = [...base[0], c];
   const header = (base[0] || []).map(h => String(h).trim());
   const col = name => header.indexOf(name);
   const table = T.toTable(base, T.DECISION_SHEET);
@@ -360,6 +371,16 @@ function decisionsWithPending(){
       const row = []; header.forEach(() => row.push(""));
       const set = (h, v) => { const i = col(h); if (i >= 0) row[i] = v; };
       set("決定ID", id); set("任務ID", e.task || ""); set("選擇", e.choice || ""); set("留言", e.comment || "");
+      set("送出時間", e.at ? formatTpe(new Date(e.at), "yyyy-MM-dd HH:mm") : nowTpe()); set("狀態", T.DECISION_STATUS.NEW);
+      set("處理備註", "已送出，小陳的電腦同步時會收到");
+      base.push(row);
+      table.rows.push({ row: base.length, rec: { "決定ID": id } });
+      virtualIds[id] = key;
+    } else if (e.k === "project") {   // T118
+      const id = T.nextId(table, "決定ID", "D");
+      const row = []; header.forEach(() => row.push(""));
+      const set = (h, v) => { const i = col(h); if (i >= 0) row[i] = v; };
+      set("決定ID", id); set("選擇", e.choice || ""); set("留言", e.comment || ""); set("類型", PROJECT_KIND); set("專案", e.project || "");
       set("送出時間", e.at ? formatTpe(new Date(e.at), "yyyy-MM-dd HH:mm") : nowTpe()); set("狀態", T.DECISION_STATUS.NEW);
       set("處理備註", "已送出，小陳的電腦同步時會收到");
       base.push(row);
@@ -384,9 +405,42 @@ function sheetInputs(){
   return out;
 }
 function buildData(){
-  const data = T.buildTeamData(sheetInputs(), { formatDate: (d, p) => formatTpe(d, p), now: nowTpe() });
+  const inputs = sheetInputs();
+  const data = T.buildTeamData(inputs, { formatDate: (d, p) => formatTpe(d, p), now: nowTpe() });
   data.version = "firebase";
+  // T118：專案的待決定事項、專案決定（Transform 不認這些欄位，這裡另外整理給畫面）
+  data.projectAsk = projectAsks();
+  data.projectDecisions = projectDecisions(inputs[SHEET_KEYS.decisions].values);
   return data;
+}
+function rowsOf(values, sheetName){
+  try { return T.sheetToRows(values, { sheetName, formatDate: (d, p) => formatTpe(d, p) }).rows; } catch (e) { return []; }
+}
+/* 專案名稱 → {question, options, rec, detail, status}（沒有待決定事項的專案只有 status） */
+function projectAsks(){
+  const out = {};
+  if (!sheets.projects) return out;
+  for (const r of rowsOf(sheets.projects.raw, SHEET_KEYS.projects)) {
+    const name = String(r["專案名稱"] ?? "").trim();
+    if (!name || out[name]) continue;
+    const q = String(r["決定問題"] ?? "").trim();
+    out[name] = { status: pjStatus(r["狀態"]), question: q, options: q ? splitOpts(r["決定選項"]) : [],
+                  rec: q ? String(r["決定建議"] ?? "").trim() : "", detail: q ? String(r["決定說明"] ?? "").trim() : "" };
+  }
+  return out;
+}
+function projectDecisions(values){
+  return rowsOf(values, T.DECISION_SHEET).filter(r => String(r["類型"] ?? "").trim() === PROJECT_KIND).map(r => ({
+    id: String(r["決定ID"] ?? "").trim(), project: String(r["專案"] ?? "").trim(), choice: unesc(r["選擇"]), comment: unesc(r["留言"]),
+    at: String(r["送出時間"] ?? ""), status: String(r["狀態"] ?? "").trim(), handledAt: String(r["處理時間"] ?? ""), note: unesc(r["處理備註"]),
+  }));
+}
+const unesc = v => { const s = String(v ?? ""); return /^'[=+\-@\t\r\n]/.test(s) ? s.slice(1) : s; };
+/* 這個專案現在可以選的選項：待決定事項的選項＋依狀態的固定選項（和 scripts/dashboard_fbsync.py project_choices 一致） */
+function projectChoices(info){
+  const out = [...(info.question ? info.options : [])];
+  for (const c of PROJECT_FIXED[info.status] || PROJECT_FIXED["進行中"]) if (!out.includes(c)) out.push(c);
+  return out;
 }
 
 /* ---------- 畫面更新：卓倫正在輸入或送出時先不重畫 ---------- */
@@ -453,7 +507,8 @@ function announceResults(){
   const fresh = Object.entries(results).filter(([k, r]) => r && !r.ok && (r.at || 0) > day && !seen[k]);
   if (!fresh.length) return;
   const [k, r] = fresh[fresh.length - 1];
-  toast("err", `${r.k === "withdraw" ? "撤回" : "決定"}${r.task ? `（${esc(r.task)}）` : ""}沒有送進去：${esc(String(r.msg || "").slice(0, 120))}`);
+  const what = r.k === "withdraw" ? "撤回" : r.k === "project" ? "專案決定" : "決定", who = r.task || r.project || "";
+  toast("err", `${what}${who ? `（${esc(who)}）` : ""}沒有送進去：${esc(String(r.msg || "").slice(0, 120))}`);
   for (const [kk] of fresh) seen[kk] = Date.now();
   for (const kk of Object.keys(seen)) if (seen[kk] < day - 6 * 86400000) delete seen[kk];
   lsSet(SEEN_KEY, JSON.stringify(seen));
@@ -504,6 +559,34 @@ function submitDecision(taskId, choice, comment = ""){
     return { ok: true, duplicate: false, id: vid, decisionId: vid, decision, at: new Date() };
   });
 }
+/* T118：專案決定（結案、暫停、繼續進行…）。回傳 {ok, id, decision:{id, project, choice, comment, at, status}} */
+function submitProjectDecision(project, choice, comment = ""){
+  return once(`project:${project}`, async () => {
+    if (!auth.currentUser) throw writeError("NO_AUTH", "登入已經過期，請重新整理後再登入。");
+    const name = String(project ?? "").trim(), pick = String(choice ?? "").trim();
+    const note = String(comment ?? "").replace(/\r\n?/g, "\n").trim();
+    const info = projectAsks()[name];
+    if (!info) throw writeError("PROJECT_NOT_FOUND", `找不到專案「${name.slice(0, 30)}」，可能剛改名，請重新整理。`);
+    if (!projectChoices(info).includes(pick)) throw writeError("INVALID_CHOICE", "這個選項目前不能選（專案狀態可能剛更新），請重新整理後再選。");
+    if (pick === OTHER_CHOICE && !note) throw writeError("COMMENT_REQUIRED", "選「其他」要寫一句話給小陳。");
+    if (note.length > 500) throw writeError("COMMENT_TOO_LONG", "留言最多 500 字。");
+    const mine = projectDecisions(decisionsWithPending()).filter(d => d.project === name && d.status === T.DECISION_STATUS.NEW);
+    if (mine.length) {
+      const last = mine[mine.length - 1];
+      if (last.choice === pick && last.comment === note) return { ok: true, duplicate: true, id: last.id, decision: last };
+      throw writeError("ALREADY_DECIDED", "這個專案已經有一個小陳還沒處理的決定，要改請先撤回再送。");
+    }
+    const body = { k: "project", project: name, choice: pick, at: serverTimestamp() };
+    if (note) body.comment = note;
+    const node = push(R("decisions_in"));
+    try { await withTimeout(update(node, body)); } catch (e) { throw writeFailure(e); }
+    pending = { ...pending, [node.key]: { ...body, at: Date.now() } };
+    renderNow(true);
+    const vid = Object.keys(virtualIds).find(id => virtualIds[id] === node.key) || "";
+    return { ok: true, duplicate: false, id: vid, at: new Date(),
+             decision: { id: vid, project: name, choice: pick, comment: note, at: nowTpe(), status: T.DECISION_STATUS.NEW } };
+  });
+}
 function withdrawDecision(decisionId){
   return once(`withdraw:${decisionId}`, async () => {
     if (!auth.currentUser) throw writeError("NO_AUTH", "登入已經過期，請重新整理後再登入。");
@@ -535,6 +618,7 @@ window.TeamDashboardLoader = {
   reload: () => manualRefresh(),
   refresh: () => renderNow(),
   submitDecision,
+  submitProjectDecision,
   withdrawDecision,
   pollDelay: () => 0,          // 即時監聽，不用輪詢
 };
