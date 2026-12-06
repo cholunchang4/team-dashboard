@@ -2,7 +2,7 @@
 <!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 github版/src/dashboard.html，登入與資料改 github版/src/fb-loader.js。 -->
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-H9RggHqg89EiwQGJ10lYYTtEG9qx3t56Ks0W8VJurDs=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-QJ59qgATwKJZGu7LHhnVUxshtaLyR32PvmBRQKLHBss=' 'sha256-g4u/amwHKNxf5P5jrBoDS8oUoHPscgMAY8jkGl2J/Yk=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -814,6 +814,526 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 /* 建議 3：桌機成員卡空間不夠時，交辦標籤不顯示時間（不要只剩半個時間） */
 @media (min-width:1024px) and (max-width:1439px){ .member .cm span em{display:none} }
 
+/* =========================================================
+   T139「倫居・藍灣」擬人世界（第二輪：T137 設計稿）
+   ========================================================= */
+/* 由 github版/tools/scope_world_css.py 從 design/擬人世界/index.html 轉出（T137 設計稿 CSS 第 1～19 節；數值照抄，只加 w- 前綴與 #wv 範圍） */
+/* ================= 1. 設計 token ================= */
+#wv{
+  
+  --paper:#F7F3EC; --surface:#FFFFFF; --ivory:#FFFCF6; --ivory-2:#FBF3E4;
+  --ink:#1D1B2E; --ink-2:#4F4C63; --ink-3:#66637A; --line:#E7DFD3; --line-2:#DCD3C5;
+  
+  --terrace:#1E1B3A; --terrace-2:#2B2650; --terrace-ink:#F5F2FF; --terrace-ink-2:#C9C3E6;
+  
+  --gold:#F4C76B; --gold-hi:#FFDF94; --gold-deep:#C9962E; --gold-ink:#3D2A00;
+  --urgent:#D7263D; --urgent-hi:#FF5468; --urgent-ink:#FFFFFF;
+  
+  --bay:#0B6F78; --bay-2:#2FB4B8; --bay-3:#9FE3DF; --sand:#F1E4CC;
+  
+  --live:#22A05B; --s-doing:#1F5FBF; --s-back:#B0245A; --s-wait:#8A5A00; --s-done:#13784A;
+  --ok:#13784A; --warn:#B36B00; --bad:#C81E1E;
+  
+  --m-xiaochen:#D9567A; --m-programmer:#3A5FC4; --m-creative-director:#D97A0F; --m-art-director:#8656D1;
+  --m-game-designer:#B02E8F; --m-data-analyst:#0A7480; --m-people-culture:#3B7838; --m-service-manager:#7A2533;
+  --m-auditor:#7F5F00; --m-field-engineer:#4A5868; --m-product-specialist:#0C8470;
+  
+  --r-sm:10px; --r-md:16px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(29,27,46,.06),0 2px 8px rgba(29,27,46,.05);
+  --sh-2:0 2px 6px rgba(29,27,46,.08),0 14px 34px rgba(29,27,46,.12);
+  --sh-3:0 24px 64px rgba(20,16,40,.32);
+  --font:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif Display","Noto Serif",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-env:cubic-bezier(.45,0,.2,1);
+  --terrace-h:60px; --tabbar-h:64px;
+  --scrim:linear-gradient(180deg,rgba(14,11,30,0) 0%,rgba(14,11,30,.18) 45%,rgba(14,11,30,.84) 100%);
+}
+#wv[data-mode="resort"]{ --paper:#F5EEE2; --line:#E6DAC4; }
+#wv[data-mode="night"]{
+  --paper:#100F22; --surface:#1A1832; --ivory:#1F1C3A; --ivory-2:#2A2649;
+  --ink:#F3F0FF; --ink-2:#CBC6E2; --ink-3:#A8A3C6; --line:#2C2950; --line-2:#3A3666;
+  --terrace:#0B0A1A; --terrace-2:#1C1A36;
+  --sh-1:0 1px 2px rgba(0,0,0,.4); --sh-2:0 10px 30px rgba(0,0,0,.45);
+  --lamp:#FFC977;
+}
+/* ================= 2. 基本 ================= */
+#wv *{box-sizing:border-box}
+#wv{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+#wv img{display:block;max-width:100%}
+#wv button{font:inherit;color:inherit;cursor:pointer}
+#wv :focus-visible{outline:3px solid var(--bay-2);outline-offset:2px;border-radius:8px}
+#wv .w-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#wv .w-num{font-variant-numeric:tabular-nums}
+#wv .w-wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+#wv .w-eyebrow{font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.02em;color:var(--ink-3)}
+#wv .w-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 14px}
+#wv .w-sec-h h2{margin:0;font-size:20px;line-height:1.3;font-weight:700;letter-spacing:.01em}
+#wv .w-sec-h h2 small{font-size:14px;font-weight:500;color:var(--ink-3);margin-left:6px}
+#wv .w-sec-h a,#wv .w-sec-h button.w-link{font-size:14px;color:var(--bay);text-decoration:none;background:none;border:0;padding:10px 0;min-height:44px}
+#wv[data-mode="night"] .w-sec-h a,#wv[data-mode="night"] .w-sec-h button.w-link{color:var(--bay-3)}
+/* ================= 3. 主人露台（頂端固定） ================= */
+#wv .w-terrace{position:sticky;top:0;z-index:40;background:var(--terrace);color:var(--terrace-ink);box-shadow:0 6px 20px rgba(14,11,30,.25)}
+#wv .w-terrace::before{ 
+  content:"";display:block;height:5px;
+  background:linear-gradient(90deg,#0B6F78 0%,#2FB4B8 30%,#9FE3DF 52%,#FFD9A0 72%,#F4A261 100%)}
+#wv[data-mode="night"] .w-terrace::before{background:linear-gradient(90deg,#0A2A3A,#103E55 40%,#1E3D6B 70%,#3A2C63)}
+#wv .w-terrace .w-wrap{height:var(--terrace-h);display:flex;align-items:center;gap:8px}
+#wv .w-brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;min-width:0}
+#wv .w-brand b{font-size:17px;letter-spacing:.08em;font-weight:700;white-space:nowrap}
+#wv .w-brand i{font-family:var(--serif);font-size:11px;color:var(--terrace-ink-2);letter-spacing:.04em;white-space:nowrap}
+#wv .w-tabs-top{display:none}
+#wv .w-mailbox{ 
+  position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 10px;border:0;border-radius:var(--r-pill);
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--gold-ink);font-weight:800;font-size:14px;
+  box-shadow:0 0 0 2px rgba(255,223,148,.35),0 6px 18px rgba(244,199,107,.35)}
+#wv .w-mailbox svg{width:22px;height:22px;flex:none}
+#wv .w-mailbox,#wv .w-urgent{white-space:nowrap}
+#wv .w-mailbox .w-n{font-size:20px;line-height:1;font-weight:900}
+#wv .w-mailbox.w-has::after{ 
+  content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--gold);opacity:0;animation:wv-ring 2.4s var(--ease) infinite}
+#wv .w-mailbox.w-empty{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px rgba(244,199,107,.75)}
+#wv .w-mailbox.w-bump{animation:wv-bump .6s var(--ease)}
+@keyframes wv-ring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.22)}}
+@keyframes wv-bump{0%{transform:translateY(0)}30%{transform:translateY(-6px) scale(1.06)}60%{transform:translateY(0)}80%{transform:translateY(-2px)}100%{transform:none}}
+#wv .w-urgent{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:var(--r-pill);background:var(--urgent);color:var(--urgent-ink);font-weight:800;font-size:14px;box-shadow:0 0 0 2px rgba(255,84,104,.35)}
+#wv .w-urgent svg{width:18px;height:18px}
+#wv .w-urgent .w-n{font-size:20px;line-height:1;font-weight:900}
+#wv .w-urgent.w-zero{background:transparent;color:var(--terrace-ink-2);box-shadow:inset 0 0 0 1.5px rgba(201,195,230,.45);font-weight:600}
+#wv .w-icon-btn{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--terrace-ink);border-radius:12px}
+#wv .w-icon-btn svg{width:22px;height:22px}
+#wv .w-meeting-chip{display:none}
+#wv.w-meeting .w-meeting-chip{display:flex;align-items:center;gap:8px;background:#3A2C63;color:#fff;font-size:13px;padding:6px 16px}
+#wv.w-meeting .w-meeting-chip button{margin-left:auto;background:#fff;color:#3A2C63;border:0;border-radius:999px;padding:6px 14px;font-weight:700;min-height:36px}
+/* ================= 4. 頭像圈（限動入口） ================= */
+#wv .w-ring-row{display:flex;gap:14px;overflow-x:auto;padding:16px 16px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+#wv .w-ring-row::-webkit-scrollbar{display:none}
+#wv .w-ring{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;width:68px;scroll-snap-align:start}
+#wv .w-ring .w-o{position:relative;width:64px;height:64px;border-radius:50%;padding:3px;background:var(--line-2)}
+#wv .w-ring.w-new .w-o{background:conic-gradient(from 210deg,#2FB4B8,#7B61FF,#D9567A,#F4A261,#2FB4B8)}
+#wv .w-ring.w-gold .w-o{background:conic-gradient(from 0deg,#FFDF94,#C9962E,#FFE9B8,#E0A93E,#FFDF94);box-shadow:0 0 0 3px rgba(244,199,107,.28)}
+#wv .w-ring .w-o img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid var(--paper);background:var(--surface)}
+#wv .w-ring .w-badge{position:absolute;right:-4px;bottom:-2px;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:900;display:grid;place-items:center;border:2px solid var(--paper);padding:0 5px}
+#wv .w-ring .w-dot{position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--paper)}
+#wv .w-dot.w-live{background:var(--live)}
+#wv .w-dot.w-dpool{background:var(--bay-2)}
+#wv .w-dot.w-off{background:#A29FB5}
+#wv .w-ring span{font-size:12px;color:var(--ink-2);white-space:nowrap;max-width:72px;overflow:hidden;text-overflow:ellipsis}
+#wv .w-ring.w-lead{width:80px}
+#wv .w-ring.w-lead .w-o{width:76px;height:76px}
+#wv .w-ring.w-lead span{font-weight:700;color:var(--ink)}
+/* ================= 5. 客廳：小陳迎接卡 ================= */
+#wv .w-welcome{position:relative;margin-top:10px}
+#wv .w-welcome .w-photo{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sh-2);background:#2a2440}
+#wv .w-welcome .w-photo img.w-scene{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#wv .w-welcome .w-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,30,.35) 0%,rgba(14,11,30,0) 22%,rgba(14,11,30,0) 62%,rgba(14,11,30,.55) 100%);pointer-events:none}
+#wv .w-loc{position:absolute;left:16px;top:14px;z-index:2;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+#wv .w-loc i{font-family:var(--serif);font-weight:400;opacity:.9}
+#wv .w-state-pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-pill);font-size:13px;font-weight:700;background:rgba(255,255,255,.94);color:#1D1B2E;box-shadow:var(--sh-1);white-space:nowrap}
+#wv .w-state-pill .w-d{width:8px;height:8px;border-radius:50%;background:var(--live)}
+#wv .w-state-pill.w-gold{background:var(--gold);color:var(--gold-ink)}
+#wv .w-state-pill.w-pool{background:#E3F7F6;color:#0B5C63}
+#wv .w-state-pill.w-back{background:#FCE8F0;color:var(--s-back)}
+#wv .w-state-pill.w-bg{background:#E7F0FD;color:#174C99}
+#wv .w-welcome .w-tag{position:absolute;right:18px;top:14px;z-index:2}
+#wv .w-say{position:relative;z-index:3;margin:-56px 12px 0;background:var(--ivory);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--sh-2);border:1px solid rgba(231,223,211,.7)}
+#wv .w-say .w-who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3);margin-bottom:6px}
+#wv .w-say .w-who b{color:var(--m-xiaochen);font-weight:800}
+#wv .w-say q{display:block;quotes:none;font-size:20px;line-height:1.5;font-weight:700;color:var(--ink);letter-spacing:.01em}
+#wv .w-say q em{font-style:normal;background:linear-gradient(transparent 62%,rgba(244,199,107,.55) 62%);padding:0 2px}
+#wv .w-say .w-acts{display:flex;gap:10px;margin-top:14px}
+#wv .w-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:var(--r-pill);border:0;font-weight:800;font-size:15px;text-decoration:none}
+#wv .w-btn.w-primary{background:var(--terrace);color:#fff}
+#wv .w-btn.w-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--gold-ink)}
+#wv .w-btn.w-ghost{background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+#wv .w-btn.w-sm{min-height:40px;padding:0 14px;font-size:14px}
+#wv .w-say .w-hint{margin-top:10px;font-size:12px;color:var(--ink-3)}
+#wv[data-mode="night"] .w-say{border-color:var(--line)}
+#wv[data-mode="night"] .w-btn.w-primary{background:var(--lamp);color:#2A1C00}
+#wv[data-mode="night"] .w-welcome .w-photo{box-shadow:0 0 0 1px rgba(255,201,119,.25),0 20px 60px rgba(255,170,60,.18)}
+#wv .w-toast-cancel{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#FFF4D6;color:#5A3D00;font-size:14px;border:1px solid #F1D48A}
+#wv .w-toast-cancel svg{flex:none;width:20px;height:20px;margin-top:2px}
+/* ================= 6. 交棒卡＋信封動畫 ================= */
+#wv .w-handoff{margin-top:18px;background:var(--surface);border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-1);border:1px solid var(--line)}
+#wv .w-handoff .w-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:14px}
+#wv .w-handoff .w-hd b{font-weight:800}
+#wv .w-handoff .w-hd span{color:var(--ink-3);font-size:13px}
+#wv .w-ho-stage{position:relative;display:grid;grid-template-columns:1fr 56px 1fr;align-items:center}
+#wv .w-ho-ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#2a2440}
+#wv .w-ho-ph img{width:100%;height:100%;object-fit:cover}
+#wv .w-ho-ph.w-give img{object-position:100% 35%}
+#wv .w-ho-ph.w-take img{object-position:0% 35%}
+#wv .w-ho-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:var(--scrim);color:#fff;font-size:12px;font-weight:700;line-height:1.3}
+#wv .w-ho-ph figcaption small{display:block;font-weight:500;opacity:.85}
+#wv .w-ho-lane{position:relative;height:100%}
+#wv .w-ho-lane svg.w-trail{position:absolute;left:-30px;right:-30px;top:30%;width:calc(100% + 60px);height:60px;overflow:visible}
+#wv .w-env{position:absolute;left:0;top:0;width:56px;height:38px;z-index:5;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 10px rgba(40,24,0,.35))}
+#wv .w-ho-ph.w-take.w-got{animation:wv-got .26s var(--ease)}
+@keyframes wv-got{0%{transform:translateX(0)}40%{transform:translateX(5px)}100%{transform:none}}
+#wv .w-ho-ok{position:absolute;right:8px;top:8px;z-index:3;transform:scale(.6);opacity:0;transition:transform .2s var(--ease),opacity .2s}
+#wv .w-ho-ok.w-on{transform:none;opacity:1}
+/* ================= 7. 照片卡（房間、泳池共用） ================= */
+#wv .w-ph{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:#2a2440;isolation:isolate}
+#wv .w-ph > img.w-scene{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#wv .w-ph .w-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:var(--scrim);color:#fff;z-index:3}
+#wv .w-ph .w-room{font-family:var(--serif);font-style:italic;font-size:12px;opacity:.9;letter-spacing:.02em}
+#wv .w-ph .w-nm{font-size:16px;font-weight:800;line-height:1.3;margin:1px 0 6px}
+#wv .w-ph .w-doing{display:none;font-size:12px;opacity:.92;line-height:1.4;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+#wv .w-ph .w-x2{position:absolute;right:10px;top:10px;z-index:3;height:26px;padding:0 9px;border-radius:13px;background:rgba(20,16,40,.72);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#wv .w-ph.w-decide{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(244,199,107,.3),var(--sh-2)}
+#wv .w-ph .w-flag{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:14px;background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#wv .w-ph .w-flag svg{width:15px;height:15px}
+#wv .w-ph .w-note-red{position:absolute;left:10px;top:10px;z-index:3;transform:rotate(-4deg);background:#FFE1E6;color:#8E1430;font-size:12px;font-weight:800;padding:5px 9px;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+#wv .w-ph .w-bgjob{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:4;background:rgba(255,255,255,.18)}
+#wv .w-ph .w-bgjob i{position:absolute;inset:0 auto 0 0;width:42%;background:linear-gradient(90deg,#7FB2FF,#C9E0FF);box-shadow:0 0 12px #7FB2FF}
+#wv .w-ph .w-bgjob i::after{content:"";position:absolute;right:0;top:-3px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #9CC3FF;animation:wv-pulse 1.6s ease-in-out infinite}
+@keyframes wv-pulse{50%{opacity:.35}}
+#wv .w-live-dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(34,160,91,.6);animation:wv-live 2s infinite}
+@keyframes wv-live{0%{box-shadow:0 0 0 0 rgba(34,160,91,.55)}70%{box-shadow:0 0 0 7px rgba(34,160,91,0)}100%{box-shadow:0 0 0 0 rgba(34,160,91,0)}}
+#wv[data-mode="night"] .w-ph.w-lit{box-shadow:0 0 0 1px rgba(255,201,119,.35),0 0 34px rgba(255,170,60,.28)}
+#wv[data-mode="night"] .w-ph.w-lit::before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(120% 70% at 30% 15%,rgba(255,190,100,.18),transparent 60%);pointer-events:none}
+#wv .w-ph.w-missing{background:var(--mc,#55526A)}
+#wv .w-ph.w-missing .w-blur{position:absolute;inset:-18%;width:136%;height:136%;object-fit:cover;filter:blur(26px) saturate(1.35);opacity:.85;transform:scale(1.05)}
+#wv .w-ph.w-missing .w-tint{position:absolute;inset:0;background:
+  radial-gradient(90% 60% at 50% 30%,rgba(255,255,255,.28),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--mc) 25%,transparent),color-mix(in srgb,var(--mc) 70%,#120F24))}
+#wv .w-ph.w-missing .w-face{position:absolute;left:50%;top:9%;width:48%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.92);box-shadow:0 14px 34px rgba(10,6,30,.35);background:#fff;z-index:2}
+#wv .w-ph.w-missing .w-soon{position:absolute;right:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:11px;background:rgba(20,16,40,.45);backdrop-filter:blur(6px);font-size:11px;color:#fff;white-space:nowrap}
+#wv .w-ph.w-missing .w-soon svg{width:12px;height:12px}
+#wv .w-ph.w-missing:has(.w-x2) .w-soon,#wv .w-ph.w-missing:has(.w-flag) .w-soon,#wv .w-ph.w-missing:has(.w-note-red) .w-soon{display:none}
+#wv .w-ph.w-missing.w-pooly .w-tint{background:
+  radial-gradient(90% 60% at 50% 30%,rgba(255,255,255,.25),transparent 70%),
+  linear-gradient(180deg,rgba(47,180,184,.35),rgba(11,80,96,.85))}
+/* ================= 8. 房間區 ================= */
+#wv .w-rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#wv .w-dark-rooms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#wv .w-dark-room{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border-radius:14px;background:#2A2741;color:#E9E6F7;border:0;text-align:left}
+#wv .w-dark-room img{width:36px;height:36px;border-radius:50%;object-fit:cover;filter:grayscale(.6) brightness(.85);flex:none}
+#wv .w-dark-room b{display:block;font-size:14px;line-height:1.25}
+#wv .w-dark-room span{min-width:0}
+#wv .w-dark-room small,#wv .w-dark-room b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wv .w-dark-room small{display:block;font-size:12px;color:#9FE3DF;line-height:1.25}
+#wv[data-mode="night"] .w-dark-room{background:#16142B;border:1px solid var(--line)}
+#wv .w-rooms-collapsed{display:none;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);font-size:15px}
+#wv .w-rooms-collapsed .w-stack{display:flex;flex:none}
+#wv .w-rooms-collapsed > span:nth-child(2){flex:1;min-width:0}
+#wv .w-rooms-collapsed .w-stack img{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);margin-left:-8px;object-fit:cover}
+#wv .w-rooms-collapsed .w-stack img:first-child{margin-left:0}
+#wv .w-rooms-collapsed button{flex:none;margin-left:auto;background:none;border:0;color:var(--bay);font-weight:700;min-height:44px}
+/* ================= 9. 後院泳池 ================= */
+#wv .w-pool{position:relative;margin:36px -16px 0;padding:22px 16px 20px;color:#fff;overflow:hidden;
+  background:
+   radial-gradient(50% 30% at 50% 0%,rgba(255,217,160,.22),transparent 70%),
+   radial-gradient(70% 50% at 50% 100%,rgba(95,215,210,.35),transparent 70%),
+   linear-gradient(180deg,#147F8A 0%,#11798A 45%,#0A5F6A 100%)}
+#wv .w-pool::before{ 
+  content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background:
+   radial-gradient(ellipse 40px 9px at 20% 30%,rgba(255,255,255,.7),transparent 70%),
+   radial-gradient(ellipse 60px 10px at 70% 22%,rgba(255,255,255,.6),transparent 70%),
+   radial-gradient(ellipse 50px 8px at 40% 62%,rgba(255,255,255,.55),transparent 70%),
+   radial-gradient(ellipse 70px 12px at 85% 70%,rgba(255,255,255,.5),transparent 70%),
+   radial-gradient(ellipse 36px 7px at 10% 85%,rgba(255,255,255,.55),transparent 70%);
+  animation:wv-shimmer 7s ease-in-out infinite alternate}
+@keyframes wv-shimmer{to{transform:translate(14px,6px)}}
+#wv .w-pool .w-ph-h{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+#wv .w-pool h2{margin:0;font-size:24px;line-height:1.25;font-weight:800;text-shadow:0 2px 10px rgba(0,60,70,.35)}
+#wv .w-pool h2 small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:13px;opacity:.92;margin-bottom:2px}
+#wv .w-pool .w-ph-h a{color:#fff;font-size:14px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+#wv .w-pool-row{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+#wv .w-pool-row::-webkit-scrollbar{display:none}
+#wv .w-pool-row .w-ph{flex:0 0 148px;border-radius:16px;scroll-snap-align:start;box-shadow:0 10px 24px rgba(0,50,60,.35)}
+#wv .w-pool-row .w-ph .w-nm{font-size:14px;margin:0}
+#wv .w-pool-row .w-ph .w-cap{padding:26px 10px 10px}
+#wv .w-pool-row .w-ph .w-zz{font-size:12px;opacity:.9}
+#wv[data-mode="night"] .w-pool{background:
+   radial-gradient(50% 45% at 50% 70%,rgba(80,220,230,.35),transparent 70%),
+   linear-gradient(180deg,#0A1630 0%,#0B2D44 50%,#0A3F52 100%)}
+#wv[data-mode="night"] .w-pool::before{opacity:.18}
+#wv.w-meeting .w-pool{display:none}
+/* ================= 10. 客廳照片牆（專案） ================= */
+#wv .w-wall{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+#wv .w-polaroid{position:relative;background:#fff;padding:8px 8px 12px;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 10px 22px rgba(29,27,46,.10);color:#1D1B2E}
+#wv .w-polaroid:nth-child(odd){transform:rotate(-1.2deg)}
+#wv .w-polaroid:nth-child(even){transform:rotate(1deg)}
+#wv .w-polaroid .w-pic{position:relative;aspect-ratio:3/2;border-radius:3px;overflow:hidden;background:#EEE}
+#wv .w-polaroid .w-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#wv .w-polaroid .w-tape{position:absolute;left:50%;top:-10px;transform:translateX(-50%) rotate(-2deg);height:22px;padding:0 10px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap;z-index:2}
+#wv .w-tape.w-g{background:#DDF3E5;color:#0E5E39}
+#wv .w-tape.w-y{background:#FFEFC7;color:#6E4700}
+#wv .w-tape.w-r{background:#D7263D;color:#fff}
+#wv .w-tape svg{width:13px;height:13px}
+#wv .w-polaroid h3{margin:10px 2px 2px;font-size:14px;line-height:1.35;font-weight:800}
+#wv .w-polaroid .w-meta{margin:0 2px;font-size:12px;color:#55526A}
+#wv .w-polaroid .w-bar{height:5px;border-radius:3px;background:#EFEAE2;margin:8px 2px 0;overflow:hidden}
+#wv .w-polaroid .w-bar i{display:block;height:100%;background:#1D1B2E;border-radius:3px}
+#wv .w-polaroid .w-ask{margin:8px 2px 0;font-size:12px;font-weight:800;color:#6E4700;background:#FFF2D2;border-radius:6px;padding:4px 7px}
+#wv .w-polaroid .w-dec{margin:10px 2px 0;width:calc(100% - 4px);min-height:40px;border-radius:999px;border:1.5px solid #DCD3C5;background:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:4px}
+#wv .w-polaroid .w-dec.w-has{background:var(--terrace);color:#fff;border-color:var(--terrace)}
+#wv[data-mode="night"] .w-polaroid{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+/* ================= 11. 玄關電錶 ================= */
+#wv .w-meter{background:#24213D;color:#F3F0FF;border-radius:var(--r-lg);padding:16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+#wv .w-meter .w-dial{width:92px;height:92px}
+#wv .w-meter .w-big{font-size:28px;font-weight:900;line-height:1}
+#wv .w-meter .w-big small{font-size:14px;font-weight:600;opacity:.8}
+#wv .w-meter .w-lbl{font-size:13px;color:#C9C3E6}
+#wv .w-meter .w-days{display:flex;gap:5px;align-items:flex-end;height:36px;margin-top:10px}
+#wv .w-meter .w-days i{flex:1;background:#5B5490;border-radius:3px 3px 0 0}
+#wv .w-meter .w-days i.w-t{background:var(--gold)}
+#wv .w-meter .w-dl{display:flex;gap:5px;font-size:10px;color:#A8A3C6;margin-top:3px}
+#wv .w-meter .w-dl span{flex:1;text-align:center}
+/* ================= 12. 日記本（紀錄） ================= */
+#wv .w-diary{background:#FFFDF7;color:#2B2838;border-radius:6px 18px 18px 6px;padding:16px 16px 10px 30px;position:relative;box-shadow:var(--sh-1);
+  background-image:linear-gradient(#F0E6D2 1px,transparent 1px);background-size:100% 34px;background-position:0 50px;border-left:6px solid #B0245A}
+#wv .w-diary::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:1.5px;background:#F3B6C4}
+#wv .w-diary .w-day{font-family:var(--serif);font-style:italic;font-size:14px;color:#7A2533;margin-bottom:4px}
+#wv .w-diary ul{list-style:none;margin:0;padding:0}
+#wv .w-diary li{display:grid;grid-template-columns:44px 24px 1fr;gap:8px;align-items:start;min-height:34px;padding:5px 0;font-size:14px;line-height:1.5}
+#wv .w-diary time{font-size:12px;color:#6E6B82;padding-top:2px}
+#wv .w-diary li img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+#wv[data-mode="night"] .w-diary{background-color:#1C1A33;color:#E9E6F7;background-image:linear-gradient(#2C2950 1px,transparent 1px)}
+#wv[data-mode="night"] .w-diary time{color:#A8A3C6}
+#wv[data-mode="night"] .w-diary .w-day{color:#F3B6C4}
+/* ================= 13. 會議模式：頭像卡片版 ================= */
+#wv .w-mcards{display:none;grid-template-columns:1fr;gap:10px}
+#wv .w-mcard{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#wv .w-mcard img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+#wv .w-mcard b{display:block;font-size:15px}
+#wv .w-mcard small{display:block;font-size:13px;color:var(--ink-3);line-height:1.4}
+#wv .w-mcard.w-decide{border:2px solid var(--gold);background:#FFFBEF}
+#wv .w-mgreet{display:none;align-items:center;gap:14px;background:var(--ivory);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+#wv .w-mgreet img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+#wv .w-mgreet p{margin:0;font-size:17px;font-weight:700;line-height:1.5}
+#wv.w-meeting .w-ring-row,#wv.w-meeting .w-welcome,#wv.w-meeting .w-say,#wv.w-meeting .w-handoff,#wv.w-meeting .w-rooms,#wv.w-meeting .w-dark-rooms,#wv.w-meeting .w-rooms-collapsed{display:none!important}
+#wv.w-meeting .w-mcards{display:grid}
+#wv.w-meeting .w-mgreet{display:flex}
+/* ================= 14. 底部分頁列 ================= */
+#wv .w-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.98);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+#wv .w-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-3);text-decoration:none;font-size:12px;font-weight:600;position:relative}
+#wv .w-tabbar a svg{width:24px;height:24px}
+#wv .w-tabbar a[aria-current]{color:var(--ink)}
+#wv .w-tabbar a .w-b[hidden]{display:none}
+#wv .w-tabbar a .w-b{position:absolute;top:8px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+#wv[data-mode="night"] .w-tabbar{background:rgba(16,15,34,.98)}
+#wv .w-footer-links{display:flex;justify-content:center;gap:18px;margin:30px 0 20px;font-size:14px}
+#wv .w-footer-links button{background:none;border:0;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+/* ================= 15. 設定面板 ================= */
+#wv .w-sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(14,11,30,.5);display:none}
+#wv .w-sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--surface);color:var(--ink);border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));display:none;box-shadow:var(--sh-3)}
+#wv .w-sheet.w-on,#wv .w-sheet-bg.w-on{display:block}
+#wv .w-sheet .w-grab{width:40px;height:5px;border-radius:3px;background:var(--line-2);margin:0 auto 12px}
+#wv .w-sheet h3{margin:0 0 6px;font-size:17px}
+#wv .w-opt{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line)}
+#wv .w-opt:last-child{border-bottom:0}
+#wv .w-opt div{flex:1}
+#wv .w-opt b{display:block;font-size:15px}
+#wv .w-opt small{display:block;font-size:13px;color:var(--ink-3);line-height:1.4}
+#wv .w-sw{position:relative;width:52px;height:32px;border-radius:16px;background:#CFC9DA;border:0;flex:none}
+#wv .w-sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+#wv .w-sw[aria-checked="true"]{background:var(--bay)}
+#wv .w-sw[aria-checked="true"]::after{transform:translateX(20px)}
+#wv .w-opt .w-go{background:var(--paper);border:0;border-radius:999px;min-height:40px;padding:0 14px;font-weight:700}
+/* ================= 16. 限動播放器 ================= */
+#wv .w-story{position:fixed;inset:0;z-index:80;background:#000;display:none;color:#fff}
+#wv .w-story.w-on{display:block}
+#wv .w-story .w-bgblur{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transform:scale(1.2)}
+#wv .w-story .w-frame{position:absolute;inset:0;margin:auto;max-width:520px;overflow:hidden;touch-action:pan-y}
+#wv .w-story .w-frame img.w-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#wv .w-story .w-frame .w-split{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:3px}
+#wv .w-story .w-frame .w-split img{width:100%;height:100%;object-fit:cover}
+#wv .w-story .w-top{position:absolute;left:0;right:0;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 12px 30px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+#wv .w-bars{display:flex;gap:4px}
+#wv .w-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+#wv .w-bars i b{display:block;height:100%;width:0;background:#fff}
+#wv .w-bars i.w-done b{width:100%}
+#wv .w-bars i.w-cur b{width:46%}
+#wv .w-story .w-who{display:flex;align-items:center;gap:10px;margin-top:12px}
+#wv .w-story .w-who img{width:36px;height:36px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+#wv .w-story .w-who b{font-size:15px}
+#wv .w-story .w-who small{font-size:13px;opacity:.85;margin-left:6px}
+#wv .w-story .w-who .w-x{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;display:grid;place-items:center}
+#wv .w-story .w-who .w-x:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#wv .w-story .w-tapL,#wv .w-story .w-tapR{position:absolute;top:80px;bottom:200px;z-index:4;width:35%;background:transparent;border:0}
+#wv .w-story .w-tapL{left:0}
+#wv .w-story .w-tapR{right:0}
+#wv .w-story .w-bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:60px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(0,0,0,.78) 45%)}
+#wv .w-story .w-line{font-size:13px;opacity:.88;display:flex;gap:8px;align-items:center}
+#wv .w-story .w-line time{font-weight:800}
+#wv .w-story .w-say2{font-size:19px;font-weight:700;line-height:1.5;margin:8px 0 14px}
+#wv .w-story .w-decide{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px}
+#wv .w-story .w-decide .w-t{font-size:13px;opacity:.85;margin-bottom:8px}
+#wv .w-story .w-decide .w-t b{color:var(--gold-hi)}
+#wv .w-story .w-decide .w-row{display:flex;gap:8px}
+#wv .w-story .w-decide .w-row .w-btn{flex:1}
+#wv .w-story .w-decide input{width:100%;margin-top:8px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;padding:0 12px;font:inherit;font-size:14px}
+#wv .w-story .w-decide input::placeholder{color:rgba(255,255,255,.7)}
+#wv .w-story .w-ph.w-missing .w-face{top:20%;width:56%}
+#wv .w-story .w-ph.w-missing .w-soon{display:none}
+#wv .w-story .w-hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;opacity:.6;z-index:6}
+/* ================= 17. 度假模式版面 ================= */
+#wv .w-wk{display:none;align-items:center;gap:14px;width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);text-align:left;margin-top:14px}
+#wv[data-mode="resort"] .w-wk{display:flex}
+#wv .w-wk-ph{display:flex;flex:none}
+#wv .w-wk-ph img{width:56px;height:70px;object-fit:cover;object-position:50% 25%;border-radius:10px;border:2px solid var(--surface);margin-left:-14px;box-shadow:var(--sh-1)}
+#wv .w-wk-ph img:first-child{margin-left:0}
+#wv .w-wk-t{flex:1;min-width:0}
+#wv .w-wk-t b{display:block;font-size:16px}
+#wv .w-wk-t small{display:block;font-size:13px;color:var(--ink-3)}
+#wv .w-wk-go{color:var(--bay);font-weight:800}
+@media (min-width:960px){
+#wv .w-wk{margin-top:0}
+#wv .w-wk-ph img{width:96px;height:120px;margin-left:-24px}
+}
+#wv[data-mode="resort"] .w-rooms,#wv[data-mode="resort"] .w-dark-rooms,#wv[data-mode="resort"] .w-handoff{display:none}
+#wv[data-mode="resort"] .w-rooms-collapsed{display:flex}
+#wv[data-mode="resort"] .w-pool{padding:26px 16px 24px}
+#wv[data-mode="resort"] .w-pool h2{font-size:28px}
+#wv[data-mode="resort"] .w-pool-row .w-ph{flex-basis:200px}
+#wv[data-mode="resort"] .w-say{background:#FFFDF8}
+@media (max-width:419px){
+#wv .w-brand i{display:none}
+#wv .w-brand b{font-size:15px;letter-spacing:.04em}
+#wv .w-urgent svg{display:none}
+#wv .w-urgent{padding:0 12px}
+#wv .w-mailbox{padding:0 12px 0 10px;gap:6px}
+#wv .w-terrace .w-wrap{gap:6px;padding:0 12px}
+}
+@media (max-width:359px){
+#wv .w-mailbox .w-lbl{font-size:13px}
+}
+/* ================= 18. 桌機 ≥ 960 ================= */
+@media (min-width:960px){
+#wv .w-wrap{padding:0 32px}
+#wv{--terrace-h:68px}
+#wv .w-brand b{font-size:19px}
+#wv .w-tabs-top{display:flex;gap:4px;margin:0 auto}
+#wv .w-tabs-top a{color:var(--terrace-ink-2);text-decoration:none;font-size:15px;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+#wv .w-tabs-top a[aria-current]{background:var(--terrace-2);color:#fff}
+#wv .w-brand{margin-right:0}
+#wv .w-tabbar{display:none}
+#wv .w-mailbox{height:48px;font-size:15px;padding:0 18px 0 14px}
+#wv .w-urgent{height:48px;font-size:15px}
+#wv .w-ring-row{padding:22px 32px 4px;gap:18px;max-width:1240px;margin:0 auto}
+#wv .w-top-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start;margin-top:14px}
+#wv .w-welcome{margin-top:0}
+#wv .w-say{margin:0;padding:26px 28px 22px;border-radius:26px}
+#wv .w-say q{font-size:28px}
+#wv .w-right-col{display:flex;flex-direction:column;gap:18px}
+#wv .w-handoff{margin-top:0}
+#wv .w-ho-stage{grid-template-columns:1fr 110px 1fr;max-width:600px;margin:0 auto}
+#wv .w-env{width:72px;height:48px}
+#wv .w-house{display:grid;grid-template-columns:8fr 4fr;gap:28px;align-items:start}
+#wv .w-rooms{grid-template-columns:repeat(3,1fr);gap:16px}
+#wv .w-rooms .w-ph .w-doing{display:-webkit-box}
+#wv .w-dark-rooms{grid-template-columns:repeat(4,1fr)}
+#wv .w-pool{margin:0;border-radius:26px;padding:22px 20px;position:sticky;top:96px}
+#wv .w-pool-row{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:12px}
+#wv .w-pool-row .w-ph{flex:none}
+#wv[data-mode="resort"] .w-house{grid-template-columns:1fr}
+#wv[data-mode="resort"] .w-pool-row{grid-template-columns:repeat(5,1fr)}
+#wv[data-mode="resort"] .w-pool{position:relative;top:0}
+#wv .w-lower{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:start}
+#wv .w-wall{grid-template-columns:repeat(3,1fr);gap:22px 18px}
+#wv .w-mcards{grid-template-columns:repeat(3,1fr)}
+#wv .w-sheet{left:auto;right:24px;bottom:auto;top:84px;width:380px;border-radius:20px}
+#wv .w-story .w-frame{max-width:none;width:min(480px,56vh*.8 + 200px);aspect-ratio:9/16;height:auto;max-height:calc(100vh - 40px);border-radius:18px;top:20px;bottom:20px}
+}
+@media (min-width:640px) and (max-width:959px){
+#wv .w-wrap{padding:0 24px}
+#wv .w-top-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:12px}
+#wv .w-welcome{margin-top:0}
+#wv .w-say{margin:0}
+#wv .w-right-col{display:flex;flex-direction:column;gap:14px}
+#wv .w-handoff{margin-top:0}
+#wv .w-rooms{grid-template-columns:repeat(3,1fr)}
+#wv .w-dark-rooms{grid-template-columns:repeat(2,1fr)}
+#wv .w-pool{margin:36px -24px 0;padding:22px 24px}
+#wv .w-pool-row .w-ph{flex-basis:180px}
+#wv .w-wall{grid-template-columns:repeat(3,1fr)}
+#wv .w-mcards{grid-template-columns:1fr 1fr}
+}
+/* ================= 19. 動畫可關 ================= */
+@media (prefers-reduced-motion:reduce){
+#wv *,#wv *::before,#wv *::after{animation:none!important;transition:none!important}
+}
+#wv.w-no-motion *,#wv.w-no-motion *::before,#wv.w-no-motion *::after{animation:none!important;transition:none!important}
+
+/* ---- T139 第二輪：和 GitHub 版現有畫面的銜接（不是設計稿的數值，是整合用） ---- */
+body.world-on{background:#F7F3EC}
+body.world-on.w-mode-resort{background:#F5EEE2}
+body.world-on.w-mode-night{background:#100F22}
+body.world-on #topbar{display:none}
+body.world-on[data-view="overview"] #app{display:none}
+body.world-on:not([data-view="overview"]) #wv .w-home{display:none}
+body.world-on[data-view="projects"] #app [data-view-of]:not([data-view-of~="projects"]){display:none}
+body.world-on[data-view="activity"] #app > :not(.col-c){display:none}
+body.world-on .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;max-width:1240px;padding-top:16px}
+body.world-on .layout > *{grid-area:auto!important}
+.tab.w-only{display:none}
+body.world-on .tab.w-only{display:flex}
+@media (min-width:960px){ body.world-on .tabbar{display:none} body.world-on{padding-bottom:0} }
+body.world-on.w-mode-night .tabbar{background:rgba(16,15,34,.98);border-top-color:#2C2950}
+body.world-on.w-mode-night .tabbar .tab{color:#A8A3C6}
+body.world-on.w-mode-night .tabbar .tab[aria-current]{color:#F3F0FF}
+body.world-on.w-mode-night .foot{color:#A8A3C6}
+#wv[hidden]{display:none}
+/* 情境照還沒到：先是頭像柔焦卡，載好淡入 240ms（規格 5） */
+#wv .w-ph > img.w-scene.w-pend,#wv .w-ho-ph > img.w-scene.w-pend{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .24s ease;z-index:2}
+#wv .w-ph > img.w-scene.w-pend.w-in,#wv .w-ho-ph > img.w-scene.w-pend.w-in{opacity:1}
+#wv .w-ph.w-pending .w-soon{display:none}
+#wv .w-ho-ph.w-missing{background:var(--mc,#55526A)}
+#wv .w-ho-ph.w-missing .w-blur{position:absolute;inset:-18%;width:136%;height:136%;object-fit:cover;filter:blur(26px) saturate(1.35);opacity:.85}
+#wv .w-ho-ph.w-missing .w-tint{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 25%,transparent),color-mix(in srgb,var(--mc) 70%,#120F24))}
+#wv .w-ho-ph.w-missing .w-face{position:absolute;left:50%;top:12%;width:52%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.92);background:#fff;z-index:2}
+#wv .w-ho-ph figcaption{z-index:3}
+/* 限動：每則 5 秒自動前進（reduced-motion 時只手動，規格 3.12） */
+#wv .w-story .w-bars i.w-cur b{width:0;animation:wv-fill var(--dur,5s) linear forwards}
+#wv .w-story.w-paused .w-bars i.w-cur b{animation-play-state:paused}
+#wv .w-story.w-manual .w-bars i.w-cur b{animation:none;width:46%}
+@keyframes wv-fill{to{width:100%}}
+#wv .w-story .w-split > div > .w-ph{position:absolute;inset:0}
+#wv .w-story .w-split img.w-scene{position:absolute;inset:0}
+/* 度假模式按「展開」 */
+#wv.w-rest-open[data-mode="resort"] .w-rooms{display:grid}
+#wv.w-rest-open[data-mode="resort"] .w-rooms-collapsed{display:none}
+/* 待你決定清單（沿用列表版的元件與按鈕）：顏色用列表版原本的 token，深夜也看得清楚 */
+#wv .w-inbox{margin-top:14px;--ink:#1D1B2E;--ink-2:#55526A;--ink-3:#6E6B82;--line:#ECE7E1;--line-2:#E2DCD4;--surface:#FFFFFF;--surface-2:#FBFAF8;color:var(--ink)}
+#wv .w-inbox[hidden]{display:none}
+#wv .w-inbox img{display:inline-block}
+#wv .w-inbox #decision:empty,#wv .w-inbox #alerts:empty{display:none}
+#wv .w-pool .w-ph-h .w-link{color:#fff;font-size:14px;font-weight:700;background:none;border:0;min-height:44px;display:inline-flex;align-items:center}
+#wv .w-note{color:var(--ink-3);font-size:14px}
+#wv .w-diary .mono{display:inline-grid}
+#wv .w-dark-room{min-width:0}   /* 長名字（車庫工作坊・去泳池了）不能把兩欄撐破 */
+/* T139 美術比對修正（2026-12-06） */
+/* 1. 深夜：待你決定卡片底色跟著深夜變深、字卻固定深色 → 看不到。卡片維持象牙底（像拍立得一樣是「實體紙」），標題列改燈色 */
+#wv .w-inbox{--ivory:#FFFCF6;--ivory-2:#FBF3E4;--gold-ink:#7A5200}
+#wv[data-mode="night"] .w-inbox .dx-h{color:var(--lamp,#FFC977)}
+#wv[data-mode="night"] .w-inbox .dx-h .n{color:#CBC6E2}
+/* 2. 交棒信封：動畫開始前不要停在送出卡左上角（所有播放路徑都會把 opacity 設回 1） */
+#wv .w-env{opacity:0}
+/* 3. 拍立得沒有負責人頭像：不留灰底，改成「未沖洗」底片＝燈號色調＋專案首字 */
+#wv .w-polaroid .w-pic.w-nopic{display:grid;place-items:center;background:linear-gradient(150deg,#F3EEE6,#E6DED2)}
+#wv .w-polaroid .w-pic.w-nopic.w-g{background:linear-gradient(150deg,#E9F6EE,#CFE9DA)}
+#wv .w-polaroid .w-pic.w-nopic.w-y{background:linear-gradient(150deg,#FFF6DE,#F6E3B4)}
+#wv .w-polaroid .w-pic.w-nopic.w-r{background:linear-gradient(150deg,#FDE7EA,#F4C4CC)}
+/* T140：沒有負責人＝專案名稱字母頭像（和成員字母頭像同一套：深夜紫底、金字、圓形），放在燈號色調的底片上 */
+#wv .w-polaroid .w-pic-ch{display:grid;place-items:center;width:clamp(52px,15vw,68px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#1E1B3A,#3A2C63);color:#F4C76B;font-weight:900;font-size:clamp(24px,7vw,32px);line-height:1;letter-spacing:0;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(29,27,46,.18)}
+#wv .w-polaroid .w-pic.w-nopic::after{content:"Lun House";position:absolute;right:8px;bottom:6px;font-family:var(--serif);font-style:italic;font-size:11px;color:rgba(29,27,46,.38)}
+/* 4. 手機屋裡：亮燈房間是奇數時，最後一間佔滿整列，不留空格 */
+@media (max-width:639px){
+#wv .w-rooms > .w-ph:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:16/10}
+#wv .w-rooms > .w-ph.w-missing:last-child:nth-child(odd) .w-face{width:30%;top:8%}
+}
+/* 5. 桌機泳池超過 4 人：改三欄小卡，泳池欄不會比屋裡長一大截；小卡不放「新照片準備中」 */
+@media (min-width:960px){
+#wv:not([data-mode="resort"]) .w-pool-row:has(> .w-ph:nth-child(5)){grid-template-columns:repeat(3,1fr);gap:10px}
+#wv:not([data-mode="resort"]) .w-pool-row:has(> .w-ph:nth-child(5)) .w-ph .w-soon{display:none}
+#wv:not([data-mode="resort"]) .w-pool-row:has(> .w-ph:nth-child(5)) .w-ph .w-nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wv:not([data-mode="resort"]) .w-pool-row:has(> .w-ph:nth-child(5)) .w-ph .w-cap{padding:22px 8px 8px}
+#wv:not([data-mode="resort"]) .w-pool-row:has(> .w-ph:nth-child(5)) .w-ph .w-zz{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <style id="gas-style">
@@ -948,9 +1468,19 @@ body.ghl-open{overflow:hidden}
 
 <div class="gas-state" id="gas-state" hidden></div>
 
+<!-- T139「倫居・藍灣」擬人世界（預設畫面；列表版＝下面原本的畫面）。#w-app 由畫面程式整塊重畫，限動播放器是固定的 -->
+<div id="wv" hidden>
+  <div id="w-app"></div>
+  <div class="w-story" id="w-story" role="dialog" aria-modal="true" aria-label="限時動態" hidden>
+    <div class="w-bgblur" id="w-st-bg"></div>
+    <div class="w-frame" id="w-st-frame"></div>
+  </div>
+</div>
+
 <main class="layout" id="app">
   <!-- 1. 小陳主視覺：大頭像對卓倫說話 -->
   <section class="me" id="me" data-view-of="overview" aria-label="小陳的今日報告">
+    <div class="w-switch" id="w-switch"></div>
     <button class="me-ph" id="me-ph" type="button" data-member="xiaochen" aria-label="小陳，查看介紹"></button>
     <div class="me-id" id="me-id"></div>
     <div class="bubble" role="group" aria-label="小陳對你說">
@@ -968,7 +1498,7 @@ body.ghl-open{overflow:hidden}
       <div class="sec-h"><h3 id="h-projects">專案進度表</h3><span class="meta" id="projects-meta"></span></div>
       <div id="projects"></div>
     </section>
-    <section data-view-of="overview" aria-labelledby="h-members">
+    <section data-view-of="overview" aria-labelledby="h-members" id="sec-members">
       <div class="sec-h"><h3 id="h-members">團隊工作區</h3><span class="meta" id="members-meta"></span></div>
       <div class="members" id="members"></div>
     </section>
@@ -1002,6 +1532,7 @@ body.ghl-open{overflow:hidden}
   <div class="tabbar-in">
     <button class="tab" data-tab="overview" aria-current="page"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0121.5 19"/></svg>團隊<span class="badge num" id="badge-overview" hidden></span></button>
     <button class="tab" data-tab="projects"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>專案</button>
+    <button class="tab w-only" data-tab="activity"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>紀錄</button>
   </div>
 </nav>
 
@@ -1011,6 +1542,7 @@ body.ghl-open{overflow:hidden}
   <button class="sheet-close" id="sheet-close" aria-label="關閉"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   <div class="sheet-body" id="sheet-body"></div>
 </div>
+
 
 
 <!-- =========================================================
@@ -1035,6 +1567,439 @@ const AVATAR_SVG = {
 // </avatars>
 </script>
 
+
+<!-- T139 狀態引擎（github版/build.py 會把它直接併進來，後面接台詞庫） -->
+<script>
+/* 團隊儀表板「倫居・藍灣」（T139）：狀態引擎。
+   純函式、不碰畫面與網路，瀏覽器（window.TeamWorld）和 node 測試（module.exports）共用同一份。
+   github版/build.py 會把這個檔案直接併進 index.html（後面接 TeamWorld.setLines(台詞庫)）。
+
+   時間一律用「台灣牆上時間」的毫秒數（wall ms＝把台灣的年月日時分當成 UTC 算出來的數字），週末、深夜、今天都用它判斷，
+   和使用者手機設定的時區無關。
+     - 字串 "yyyy-MM-dd HH:mm" → 當成台灣時間
+     - Date（只用在 now）→ 真正的時刻，加 8 小時換成台灣牆上時間
+     - 紀錄、任務的 Date（畫面 parseDate 從台灣時間字串轉出來的本機 Date）→ 用 dateFields 讀本機欄位
+*/
+(function (root) {
+  "use strict";
+
+  const LEAD = "xiaochen";
+  const CHOLUN = "cholun";
+  const ILLUSTRATED = ["field-engineer", "product-specialist"];   // 目前是插畫頭像（卓倫之後補照片）
+  const MEMBER_SCENES = ["work", "decide", "give", "take", "pool"];
+  const LEAD_SCENES = ["idle", "weekend", "morning", "night", "review", "handyou", "resort", "tray"];
+  const VACATION_IDLE_MIN = 30;    // 全員待命超過幾分鐘 → 度假模式（卓倫 12-03 確認）
+  const HANDOFF_FRESH_MIN = 20;    // 交棒後幾分鐘內，房間卡顯示「遞出／接過」
+  const CALLED_BACK_QUIET_MIN = 60;// 被交辦的人在這之前多久都沒動靜 → 當作從泳池被叫回來（小陳端托盤）
+  const NIGHT_FROM = 23, NIGHT_TO = 5;   // 深夜 23:00–04:59（設計 v3「23:00 後」；現有問候「夜深了」是 0–4 點，合起來）
+  const MORNING_FROM = 5, MORNING_TO = 11;
+  const STORY_MAX = 8;
+  const H = 3600000, MIN = 60000;
+
+  /* ---------- 時間 ---------- */
+  function wallFromString(s) {
+    const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(String(s).trim());
+    if (!m) return null;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  }
+  function wall(v) {   // 紀錄與任務的時間
+    if (v === null || v === undefined || v === "") return null;
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    if (v instanceof Date) return isNaN(v) ? null : Date.UTC(v.getFullYear(), v.getMonth(), v.getDate(), v.getHours(), v.getMinutes(), v.getSeconds());
+    return wallFromString(v);
+  }
+  function wallNow(v) {   // 現在
+    if (v instanceof Date) return isNaN(v) ? Date.now() + 8 * H : v.getTime() + 8 * H;
+    if (typeof v === "number") return v;
+    const w = typeof v === "string" ? wallFromString(v) : null;
+    return w === null ? Date.now() + 8 * H : w;
+  }
+  const dayKey = w => new Date(w).toISOString().slice(0, 10);
+  const hm = w => new Date(w).toISOString().slice(11, 16);
+  function clock(now) {
+    const d = new Date(now), h = d.getUTCHours(), wd = d.getUTCDay();
+    return { hour: h, weekday: wd, weekend: wd === 0 || wd === 6, night: h >= NIGHT_FROM || h < NIGHT_TO,
+             morning: h >= MORNING_FROM && h < MORNING_TO, day: dayKey(now) };
+  }
+
+  /* ---------- 台詞 ---------- */
+  const DEFAULT_LINES = {
+    "greet.morning": ["早，今天有 {N} 件等你，最急的是 {任務}。", "早安，{卓倫稱呼}。今天我都顧著。"],
+    "greet.day": ["回來了。{任務} 等你看一眼。", "回來了，大家都在各自的房間忙。"],
+    "greet.evening": ["辛苦了，今天的事我幫你收好了。", "晚上好，{卓倫稱呼}，有我在。"],
+    "greet.night": ["夜深了，剩下的交給我。"],
+    "vacation.banner": ["今天的藍灣，大家都在休息"],
+    "vacation.welcome": ["週末了，事情我顧著，你也休息一下。", "大家都去泳池了，今天沒有要你煩的事。"],
+    "night.note": ["剩下的交給我，你先睡。"],
+    "night.member_working": ["{成員} 還在趕 {任務}，明早我整理好給你。"],
+    "red.alert": ["這件要你親自確認：{任務}。"],
+    "decide.inbox": ["有 {N} 件等你決定，我都先看過了。"],
+    "decide.prompt": ["這個你決定一下。"],
+    "pool.count": ["{N} 人在泳池邊"],
+    "pool.all": ["今天的藍灣，大家都在"],
+    "pool.none": ["大家都在屋裡忙"],
+    "story.work": ["{成員} 在房間裡做 {任務}。"],
+    "story.give": ["{成員} 把 {任務} 遞出去。"],
+    "story.take": ["{成員} 接過 {任務}。"],
+    "story.decide": ["{成員} 拿著卡片等你決定 {任務}。"],
+    "story.pool": ["{成員} 在泳池邊小憩。"],
+    "story.called_back": ["{成員} 從泳池被叫回來接 {任務}。"],
+    "handoff.caption": ["{成員}交給{成員2}"],
+    "meeting.on": ["會議模式：只顯示頭像"],
+    "meeting.off": ["已回到倫居"],
+    "empty.no_photo": ["照片準備中"],
+    // T138 定稿新增的 key（台詞庫沒有時的預設）
+    "greet.morning_task": ["早，今天有{N}件等你，最急的是{任務}。"],
+    "vacation.rooms": ["大家都在休息"],
+    "decide.handyou": ["{任務}我看過了，沒問題才拿給你。"],
+    "decide.done": ["收到，我去辦。"],
+    "review.returned": ["{成員}那版我退回去了，改好再給你。"],
+    "room.away": ["去泳池了"],
+    "story.title.day": ["小陳的一天"],
+    "story.title.weekend": ["藍灣週末"],
+  };
+  const ALLOWED_VARS = ["成員", "成員2", "任務", "專案", "N", "卓倫稱呼"];
+  const LINE_MAX = 120;
+  let LINES = clone(DEFAULT_LINES);
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  /* 外部台詞庫（{"version":1,"lines":{key:[...]}}）。格式不對的 key 或句子丟掉，用內建預設句補上。回傳被丟掉的數量。 */
+  function setLines(lib) {
+    const next = clone(DEFAULT_LINES);
+    let dropped = 0;
+    const lines = lib && typeof lib === "object" && lib.lines && typeof lib.lines === "object" ? lib.lines : null;
+    if (lines) {
+      for (const [k, arr] of Object.entries(lines)) {
+        if (!/^[a-z0-9_.-]{1,60}$/i.test(k) || !Array.isArray(arr)) { dropped++; continue; }
+        const ok = arr.filter(s => typeof s === "string" && s.trim() && s.length <= LINE_MAX && varsOk(s));
+        dropped += arr.length - ok.length;
+        if (ok.length) next[k] = ok;
+      }
+    }
+    LINES = next;
+    return dropped;
+  }
+  function varsOk(s) {
+    const vs = s.match(/\{[^{}]*\}/g) || [];
+    return vs.every(v => ALLOWED_VARS.includes(v.slice(1, -1)));
+  }
+  function seedIndex(seed, n) {
+    let h = 2166136261;
+    for (const c of String(seed)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    return h % n;
+  }
+  /* 字寬：全形 1、半形 0.5（台詞庫說明的算法） */
+  const width = s => [...String(s)].reduce((n, c) => n + (/[\x00-\xff]/.test(c) ? 0.5 : 1), 0);
+  /* {任務} 超過 8 個全形字寬：任務編號＋前幾個字＋「…」（台詞庫說明第 6 點） */
+  function taskName(title, id, max = 8) {
+    const t = String(title || "").trim(), i = String(id || "").trim();
+    if (!t) return i;
+    if (width(t) <= max) return t;
+    const head = i && !t.startsWith(i) ? i + " " : "";
+    let out = head;
+    for (const c of t) { if (width(out + c) > max - 1) break; out += c; }
+    return out.trimEnd() + "…";
+  }
+  const CJK = /[\u3400-\u9fff]/, ASC = /[A-Za-z0-9]/;
+  /* 依 key 選一句（同一天同一句，換天輪替）；需要的變數沒給的版本跳過；都不行就用內建預設句；再不行回傳空字串。
+     offset：同一則限動裡同一個 key 連續出現時取下一版（說明第 2 點）。變數和中文之間是英數時自動補半形空格（第 5 點）。 */
+  function line(key, vars = {}, seed = "", offset = 0) {
+    const v = Object.assign({ "卓倫稱呼": "卓倫" }, vars);
+    const usable = arr => (arr || []).filter(s => (s.match(/\{[^{}]*\}/g) || []).every(x => v[x.slice(1, -1)] !== undefined && v[x.slice(1, -1)] !== ""));
+    let pool = usable(LINES[key]);
+    if (!pool.length) pool = usable(DEFAULT_LINES[key]);
+    if (!pool.length) {
+      const m = /^member\.[a-z0-9-]+\.(work|pool)$/.exec(key);   // 成員專屬句沒有時用通用句
+      return m ? line(`story.${m[1]}`, vars, seed, offset) : "";
+    }
+    const s = pool[(seedIndex(seed + "|" + key, pool.length) + offset) % pool.length];
+    return s.replace(/\{([^{}]*)\}/g, (all, k, at) => {
+      let val = String(v[k]);
+      const before = s[at - 1] || "", after = s[at + all.length] || "";
+      if (ASC.test(val[0] || "") && CJK.test(before)) val = " " + val;
+      if (ASC.test(val[val.length - 1] || "") && CJK.test(after)) val += " ";
+      return val;
+    });
+  }
+
+  /* ---------- 情境照：想要的 → 實際用的（缺照片退路） ---------- */
+  /* 設計規格 3.7：pool→resort→weekend；decide→handyou→work；work→review→idle；其他＝指定情境→work。
+     小陳 12-04：待命的人沒有泳池照時，不借工作照（會誤會），直接頭像柔焦＋狀態標籤。 */
+  const CHAIN = {
+    work: ["work", "review", "idle"], decide: ["decide", "handyou", "work"], pool: ["pool", "resort", "weekend"],
+    give: ["give", "work"], take: ["take", "work"],
+    night: ["night", "idle"], handyou: ["handyou", "decide", "work"], resort: ["resort", "weekend", "pool"],
+    morning: ["morning", "idle"], tray: ["tray", "give"], review: ["review", "work"], weekend: ["weekend", "resort"], idle: ["idle", "work"],
+  };
+  const LABEL = {
+    work: "工作中", busy: "手上 {N} 件", decide: "待你決定", give: "交棒中", take: "接手中", pool: "去泳池了", nap: "小憩中",
+    night: "深夜值班", handyou: "等你看", resort: "度假中", morning: "早安", tray: "送信封", review: "審核中", weekend: "週末", idle: "在客廳",
+  };
+  function pickScene(id, want, available, opts) {
+    const have = available && available[id] && typeof available[id] === "object" ? available[id] : {};
+    if (!opts.meeting) {
+      const chain = CHAIN[want] || [want, "work"];
+      for (const s of chain) if (have[s]) return { want, use: s, hash: have[s], kind: "scene", exact: s === want };
+    }
+    if (opts.meeting) return { want, use: null, kind: "avatar", blur: false };
+    const illus = ILLUSTRATED.includes(id) || !opts.hasPhoto;
+    return { want, use: null, kind: illus ? "illustration" : "avatar", blur: true };   // 兩種都用「頭像柔焦卡」（規格 3.7）
+  }
+
+  /* ---------- 交棒事件 ---------- */
+  const HANDOFF_TYPES = ["卓倫交辦", "交辦", "回報", "審核通過", "退回修改", "提交卓倫", "卓倫決定"];
+  function resolver(members) {
+    const byId = {}, byName = {};
+    for (const m of members) { byId[m.id] = m.id; if (m.name) byName[String(m.name).trim()] = m.id; }
+    return v => {
+      const k = String(v ?? "").trim();
+      if (!k) return "";
+      if (k === "卓倫" || k.toLowerCase() === CHOLUN) return CHOLUN;
+      if (byId[k]) return byId[k];
+      if (byName[k]) return byName[k];
+      const n = k.replace(/\s*\d+$/, "");        // 「程式設計 2」＝同類型第二位，算同一個房間
+      return byName[n] || byId[n] || "";
+    };
+  }
+  const TASK_RE = /\bT\d{1,4}[a-z]?\b/;
+  /* 溝通紀錄 → 交棒事件（新的在前）。「從」「到」都要認得出來（成員或卓倫），自己交給自己不算。
+     「到」空白時，內容裡寫「交給 B」也認。 */
+  function handoffs(logs, members, now) {
+    const who = resolver(members);
+    const names = members.map(m => m.name).filter(Boolean).sort((a, b) => b.length - a.length);
+    const out = [];
+    for (const l of logs || []) {
+      const type = String(l.type ?? l["類型"] ?? "").trim();
+      if (!HANDOFF_TYPES.includes(type)) continue;
+      const text = String(l.text ?? l["內容摘要"] ?? "");
+      const from = who(l.from ?? l["從"]);
+      let to = who(l.to ?? l["到"]);
+      if (!to) {
+        const m = /交給\s*([^\s，。：:、]+)/.exec(text);
+        if (m) to = who(m[1]) || who(names.find(n => m[1].startsWith(n)) || "");
+      }
+      const at = wall(l.time ?? l["時間"]);
+      if (!from || !to || from === to || at === null) continue;
+      const task = String(l.task ?? l["相關任務"] ?? "").trim() || ((TASK_RE.exec(text) || [])[0] || "");
+      out.push({ at, from, to, type, task, text, fresh: now - at <= HANDOFF_FRESH_MIN * MIN && at <= now + 5 * MIN });
+    }
+    out.sort((a, b) => b.at - a.at);
+    return out;
+  }
+  /* 被交辦的人在這之前一段時間都沒有任何紀錄 → 視為從泳池被叫回來 */
+  function calledBack(ev, all) {
+    if (!["交辦", "卓倫交辦"].includes(ev.type) || ev.to === CHOLUN) return false;
+    return !all.some(o => o !== ev && (o.from === ev.to || o.to === ev.to) && o.at < ev.at && ev.at - o.at <= CALLED_BACK_QUIET_MIN * MIN);
+  }
+
+  /* ---------- 主函式 ---------- */
+  const WORKING = ["工作中", "有任務進行中"];
+  const OPEN = ["進行中", "審核中", "退回修改"];
+  const BG_RE = /背景(工作|執行)/;
+  function computeWorld(input) {
+    const opts = input || {};
+    const now = wallNow(opts.now);
+    const c = clock(now);
+    const members = (opts.members || []).filter(m => m && m.id).map(m => ({
+      id: String(m.id), name: String(m.name || m.id), display: String(m.display || "待命"),
+      hasPhoto: m.hasPhoto !== false, nOpen: +m.nOpen || 0, current: String(m.current || ""), statusAt: wall(m.statusAt),
+    }));
+    const tasks = (opts.tasks || []).map(t => ({
+      id: String(t.id || ""), title: String(t.title || ""), project: String(t.project || ""), owner: String(t.owner || ""),
+      executor: String(t.executor || ""), latest: String(t.latest || ""),
+      status: String(t.status || ""), overdue: !!t.overdue, updated: wall(t.updated),
+    }));
+    const extra = opts.extra || {};
+    const meeting = !!opts.meeting;
+    const nightOn = c.night && opts.nightMode !== false;           // 設定面板「深夜叮嚀」可以關
+    const evs = handoffs(opts.logs || [], members, now);
+    const taskOf = id => tasks.find(x => x.id === id);
+    const tname = (id, title) => taskName(title !== undefined ? title : (taskOf(id) || {}).title || id, id);
+    const nameOf = id => id === CHOLUN ? "卓倫" : ((members.find(m => m.id === id) || {}).name || id);
+    const mine = m => tasks.filter(t => t.owner === m.id || t.owner === m.name);
+
+    // 正事：待你決定、紅燈
+    const waiting = tasks.filter(t => t.status === "等待卓倫");
+    const overdue = tasks.filter(t => t.overdue && t.status !== "已完成");
+    const deciders = members.filter(m => m.display === "等你決定").length;   // 成員顯示「等你決定」但任務表還沒對上時，也算
+    const decideN = Math.max(waiting.length, deciders) + (+extra.projectAsks || 0);
+    const redN = overdue.length + (+extra.projectRed || 0);
+
+    // 全員待命多久了：最後一次動靜（溝通紀錄、任務更新、成員狀態更新）
+    const allIdle = members.length > 0 && members.every(m => m.display === "待命");
+    const stamps = [...(opts.logs || []).map(l => wall(l.time ?? l["時間"])), ...tasks.map(t => t.updated), ...members.map(m => m.statusAt)]
+      .filter(x => x !== null && x <= now + 5 * MIN);
+    const lastActivity = stamps.length ? Math.max(...stamps) : null;
+    const idleLong = allIdle && (lastActivity === null || now - lastActivity >= VACATION_IDLE_MIN * MIN);
+    const wantVacation = c.weekend || idleLong;
+    const blocked = decideN > 0 ? "decide" : redN > 0 ? "red" : null;
+    const vacation = !meeting && wantVacation && !blocked;
+    const mode = {
+      vacation, vacationReason: wantVacation ? (c.weekend ? "weekend" : "idle") : null, vacationBlocked: wantVacation && blocked ? blocked : null,
+      night: nightOn, morning: c.morning && !!opts.firstOpenToday, weekend: c.weekend, meeting, allIdle, lastActivity,
+      hour: c.hour, day: c.day, name: meeting ? "meeting" : nightOn ? "night" : vacation ? "resort" : "day",
+    };
+    const call = nightOn || vacation ? (opts.nickName || "阿倫") : (opts.callName || "卓倫");   // 說明第 7 點：深夜、度假才用暱稱
+
+    // 每位成員
+    const freshFrom = id => evs.find(e => e.fresh && e.from === id);
+    const freshTo = id => evs.find(e => e.fresh && e.to === id);
+    const out = members.map(m => {
+      const lead = m.id === LEAD;
+      const own = mine(m).filter(t => t.status !== "已完成");
+      const active = own.filter(t => OPEN.includes(t.status));
+      // 退回重改：自己有「退回修改」的任務；原因＝最近一則退回紀錄
+      const backTask = own.find(t => t.status === "退回修改");
+      const backEv = backTask ? evs.find(e => e.type === "退回修改" && e.to === m.id) : null;
+      const back = backTask ? clip((backEv && backEv.text) || backTask.latest || "退回重改", 14) : "";
+      // 同類型多位：「程式設計 2」這種執行者
+      const execs = new Set(active.map(t => t.executor).filter(Boolean));
+      const x2 = execs.size > 1 || [...execs].some(e => /\s\d+$/.test(e)) ? Math.max(2, execs.size) : 0;
+      // 背景工作在跑：進行中的任務最新進度提到「背景工作」→ 從更新時間算到現在
+      const bgTask = active.find(t => t.status === "進行中" && BG_RE.test(t.latest));
+      const bgMin = bgTask && bgTask.updated !== null ? Math.max(0, Math.round((now - bgTask.updated) / MIN)) : null;
+      let state, place = "room", ev = null, label, pill = "live";
+      if (lead) {
+        const give = freshFrom(LEAD), take = freshTo(LEAD);
+        const reviewing = tasks.some(t => t.status === "審核中") || evs.some(e => e.fresh && e.from === LEAD && ["審核通過", "退回修改"].includes(e.type));
+        // 設計規格 3.3：深夜 → 度假 → 早安 → 待你決定／緊急 → 審核 → 工作 → 沒事（端托盤、遞出接過插在審核前）
+        if (nightOn) state = "night";
+        else if (vacation) { state = "resort"; place = "pool"; }
+        else if (mode.morning) state = "morning";
+        else if (decideN || redN) state = "handyou";
+        else if (give && calledBack(give, evs)) { state = "tray"; ev = give; }
+        else if (reviewing) state = "review";
+        else if (give) { state = "give"; ev = give; }
+        else if (take) { state = "take"; ev = take; }
+        else if (WORKING.includes(m.display)) state = "work";
+        else state = c.weekend ? "weekend" : "idle";
+        label = LABEL[state];
+        pill = state === "handyou" ? "gold" : state === "resort" ? "pool" : "";
+      } else if (m.display === "等你決定") { state = "decide"; label = LABEL.decide; pill = "gold"; }
+      else if (WORKING.includes(m.display)) {
+        const give = freshFrom(m.id), take = freshTo(m.id);
+        if (give && (!take || give.at >= take.at)) { state = "give"; ev = give; }
+        else if (take) { state = "take"; ev = take; }
+        else state = "work";
+        if (backTask) { label = "退回重改中"; pill = "back"; }
+        else if (bgTask) { label = bgMin ? `背景執行・${dur(bgMin)}` : "背景執行中"; pill = "bg"; }
+        else if (state === "work") label = m.display === "有任務進行中" && (m.nOpen || active.length) ? LABEL.busy.replace("{N}", m.nOpen || active.length) : LABEL.work;
+        else label = LABEL[state];
+        if (state !== "work" && !backTask && !bgTask) pill = "";
+      } else { state = "pool"; place = "pool"; label = vacation ? LABEL.nap : line("room.away", {}, c.day) || LABEL.pool; pill = "pool"; }
+      const want = lead && nightOn ? "night" : state;
+      const scene = pickScene(m.id, want === "give" || want === "take" ? "work" : want, opts.scenes, { meeting, hasPhoto: m.hasPhoto });
+      const doing = m.current || ((m.display === "等你決定" ? own.find(t => t.status === "等待卓倫") : null) || active[0] || own[0] || {}).title || "";
+      return { id: m.id, name: m.name, display: m.display, lead, state, place, label, pill, scene, handoff: ev,
+               decide: lead ? decideN > 0 : m.display === "等你決定", decideN: lead ? decideN : own.filter(t => t.status === "等待卓倫").length,
+               current: m.current, doing, back, x2, bg: !!bgTask, bgMin, live: m.display === "工作中" };
+    });
+    const crew = out.filter(m => !m.lead);
+    const inPool = crew.filter(m => m.place === "pool");
+    const counts = { decide: decideN, red: redN, pool: inPool.length, room: crew.length - inPool.length,
+                     working: crew.filter(m => WORKING.includes(m.display)).length, crew: crew.length };
+    const ordRoom = m => m.decide ? 0 : m.bg ? 1 : m.back ? 3 : 2;   // 規格 3.5：待你決定 → 背景工作 → 工作中 → 退回
+    const rooms = crew.filter(m => m.place === "room").map((m, i) => ({ m, i })).sort((a, b) => ordRoom(a.m) - ordRoom(b.m) || a.i - b.i).map(x => x.m);
+
+    // 交棒卡：今天最新一則「成員交給成員」（給卓倫的不算，那一則在小陳迎接卡）
+    const today = c.day;
+    const card = evs.find(e => dayKey(e.at) === today && e.from !== CHOLUN && e.to !== CHOLUN) || null;
+    let handoff = null;
+    if (card) {
+      const tray = card.from === LEAD && calledBack(card, evs);
+      const hasP = id => (members.find(x => x.id === id) || {}).hasPhoto !== false;
+      handoff = { ...card, fromName: nameOf(card.from), toName: nameOf(card.to), key: `${card.at}|${card.from}|${card.to}`,
+        giveScene: pickScene(card.from, tray ? "tray" : "give", opts.scenes, { meeting, hasPhoto: hasP(card.from) }),
+        takeScene: pickScene(card.to, tray ? "pool" : "take", opts.scenes, { meeting, hasPhoto: hasP(card.to) }),
+        caption: line("handoff.caption", { "成員": nameOf(card.from), "成員2": nameOf(card.to) }, today),
+        taskLabel: card.task || "", tray };
+    }
+
+    // 限動：今天的瞬間（同一則裡同一個 key 連續出現時換下一版）
+    const stories = {};
+    for (const m of out) {
+      const items = [], used = {};
+      const say = (key, vars) => { const n = used[key] || 0; used[key] = n + 1; return line(key, vars, today, n); };
+      const hasP = id => (members.find(x => x.id === id) || {}).hasPhoto !== false;
+      for (const e of evs.slice().reverse()) {
+        if (dayKey(e.at) !== today || (e.from !== m.id && e.to !== m.id)) continue;
+        const giver = e.from === m.id;
+        const partner = giver ? e.to : e.from;
+        const back = e.type === "退回修改";
+        let scene = giver ? "give" : "take";
+        let key = giver ? (m.id === LEAD && back ? "review.returned" : "story.give") : (calledBack(e, evs) ? "story.called_back" : "story.take");
+        if (m.id === LEAD && giver && e.to === CHOLUN) { scene = "handyou"; key = "decide.handyou"; }
+        else if (m.id === LEAD && giver && back) scene = "review";
+        else if (m.id === LEAD && giver && calledBack(e, evs)) scene = "tray";
+        const vars = { "成員": m.id === LEAD && back ? nameOf(partner) : m.name, "成員2": nameOf(partner), "任務": e.task ? tname(e.task) : "這件事" };
+        const split = partner !== CHOLUN && (scene === "give" || scene === "take" || scene === "tray");
+        items.push({ at: e.at, kind: split ? "handoff" : "moment", scene: pickScene(m.id, scene, opts.scenes, { meeting, hasPhoto: m.hasPhoto }),
+                     partner: split ? partner : null,
+                     partnerScene: split ? pickScene(partner, giver ? (scene === "tray" ? "pool" : "take") : "give", opts.scenes, { meeting, hasPhoto: hasP(partner) }) : null,
+                     from: e.from, to: e.to, caption: say(key, vars),
+                     handoffCaption: line("handoff.caption", { "成員": nameOf(e.from), "成員2": nameOf(e.to) }, today),
+                     record: `${hm(e.at)} ${clip(e.text || `${nameOf(e.from)} → ${nameOf(e.to)}`, 40)}` });
+      }
+      // 現在的樣子當最後一格
+      const t0 = (m.lead && m.decide && waiting[0]) || mine(m).find(t => t.status === "等待卓倫") || mine(m).find(t => OPEN.includes(t.status));
+      const curTask = t0 ? tname(t0.id, t0.title) : (m.current ? taskName(m.current) : "");
+      const nowKey = m.state === "decide" ? "story.decide" : m.lead && m.decide ? "decide.handyou" : m.place === "pool" ? `member.${m.id}.pool` : `member.${m.id}.work`;
+      const ask = m.decide ? (m.lead ? waiting[0] : mine(m).find(t => t.status === "等待卓倫")) : null;
+      items.push({ at: now, kind: "now", scene: m.scene, caption: say(nowKey, { "成員": m.name, "任務": curTask || "手上的事" }),
+                   record: `${hm(now)} ${m.label}`, decide: m.decide, prompt: m.decide ? line("decide.prompt", {}, today) : "",
+                   askTask: ask ? ask.id : "", askTitle: ask ? ask.title : "" });
+      stories[m.id] = items.slice(-STORY_MAX);
+    }
+    // 頭像圈：小陳 → 待你決定 → 工作中 → 待命；金框＝待你決定、彩框＝今天有新的（比上次看過還新）
+    const seen = opts.seen || {};
+    const group = m => m.lead ? 0 : m.decide ? 1 : m.place === "room" ? 2 : 3;
+    const ring = out.map((m, i) => ({ m, i })).sort((a, b) => group(a.m) - group(b.m) || a.i - b.i).map(({ m }) => {
+      const latest = stories[m.id].filter(s => s.kind !== "now").reduce((x, s) => Math.max(x, s.at), 0);
+      return { id: m.id, name: m.name, gold: !!m.decide, badge: m.decide ? (m.lead ? decideN : Math.max(1, m.decideN)) : 0,
+               fresh: latest > 0 && latest > (+seen[m.id] || 0), latest, dot: m.place === "pool" ? "pool" : m.live || m.lead ? "live" : "" };
+    });
+
+    // 小陳的一句話（台詞庫說明第 3 點：紅燈 ＞ 待你決定 ＞ 度假 ＞ 深夜 ＞ 一般）
+    const lead = out.find(m => m.lead) || null;
+    const working = rooms.find(m => m.state !== "decide" && (m.live || m.bg)) || rooms.find(m => m.state !== "decide");
+    const workingTask = working ? taskName(working.doing) : "";
+    const V = (o = {}) => Object.assign({ "卓倫稱呼": call }, o);
+    const first = waiting[0] || null;
+    let sayKey, sayVars, hintKey = "", hintVars = {};
+    if (redN) { sayKey = "red.alert"; sayVars = V({ "任務": overdue[0] ? tname(overdue[0].id, overdue[0].title) : "紅燈的專案" });
+                if (decideN) { hintKey = "decide.inbox"; hintVars = { N: decideN }; } }
+    else if (decideN) {
+      if (mode.morning && first) { sayKey = "greet.morning_task"; sayVars = V({ N: decideN, "任務": tname(first.id, first.title) }); }
+      else { sayKey = "decide.handyou"; sayVars = V({ "任務": first ? tname(first.id, first.title) : "這幾件" }); hintKey = "decide.inbox"; hintVars = { N: decideN }; }
+      if (nightOn && working && workingTask) { hintKey = "night.member_working"; hintVars = V({ "成員": working.name, "任務": workingTask }); }
+    }
+    else if (vacation) sayKey = "vacation.welcome";
+    else if (nightOn) { sayKey = "greet.night";
+                        if (working && workingTask) { hintKey = "night.member_working"; hintVars = V({ "成員": working.name, "任務": workingTask }); }
+                        else { hintKey = "night.note"; hintVars = V(); } }
+    else if (mode.morning) sayKey = "greet.morning";
+    else sayKey = c.hour >= 18 ? "greet.evening" : "greet.day";
+    const fb = c.hour >= 18 ? "greet.evening" : "greet.day";
+    const say = line(sayKey, sayVars || V({ N: decideN }), today) || line(fb, V(), today);
+    const hint = hintKey ? line(hintKey, hintVars, today) : "";
+    const poolKey = inPool.length === 0 ? "pool.none" : inPool.length === crew.length ? "pool.all" : "pool.count";
+    return { now, mode, counts, members: out, lead, crew, rooms, handoff, handoffs: evs, stories, ring, call,
+             say, sayKey, hint, hintKey, firstAsk: first ? first.id : "",
+             poolLine: line(poolKey, { N: inPool.length }, today), vacationBanner: line("vacation.banner", {}, today),
+             vacationRooms: line("vacation.rooms", {}, today), noPhoto: line("empty.no_photo", {}, today),
+             titleDay: line("story.title.day", {}, today), titleWeekend: line("story.title.weekend", {}, today) };
+  }
+  function dur(min) { return min < 60 ? `${min} 分鐘` : `${Math.floor(min / 60)} 小時${min % 60 ? ` ${min % 60} 分` : ""}`; }
+  function clip(s, n) { s = String(s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+  const api = { computeWorld, handoffs, pickScene, line, setLines, clock, wall, wallNow, taskName, width, DEFAULT_LINES, ALLOWED_VARS,
+                LEAD, ILLUSTRATED, MEMBER_SCENES, LEAD_SCENES, VACATION_IDLE_MIN, HANDOFF_FRESH_MIN, LABEL };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.TeamWorld = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+TeamWorld.setLines({"version": 1, "lines": {"greet.morning": ["早，{卓倫稱呼}。今天的事我先排好了。", "早安。昨晚的進度我整理好了，慢慢看。", "早。睡得好嗎？今天先從最急的開始。", "早安，咖啡先喝，事情我在。"], "greet.morning_task": ["早，今天有{N}件等你，最急的是{任務}。", "早安。{N}件等你，先看{任務}就好。", "早。{任務}最急，其他{N}件我排在後面。"], "greet.day": ["回來了。我一直在這裡顧著。", "你來看了。大家都在各自房間忙。", "嗯，我在。想先看哪一件？", "回來啦，喝口水再看也不遲。"], "greet.evening": ["辛苦了。今天的事收得差不多了。", "傍晚了，剩下的我幫你收尾。", "今天做了好多，我都記下來了。", "天快暗了，晚餐吃了嗎？"], "greet.night": ["這麼晚還來看，是想我還是想事情？", "夜深了，我陪你看最後一眼。", "還沒睡呀。看完這頁就休息，好嗎？"], "vacation.banner": ["度假模式・大家都在休息", "藍灣週末・事情我顧著", "今天的藍灣，沒有急事"], "vacation.welcome": ["週末了，沒有要你煩的事。", "週末了，事情我顧著，你也休息一下。", "水很暖，過來坐一下吧。", "大家都下水了，今天就放過自己。"], "vacation.rooms": ["大家都在休息", "房間都暗著，人在海邊"], "night.note": ["剩下的交給我，你先睡。", "明早我整理好放在這裡。晚安。", "燈我幫你留著，人先去休息。", "今天到這裡就好。晚安，{卓倫稱呼}。"], "night.member_working": ["{成員}還在趕{任務}，明早我整理好給你。", "{成員}還在忙{任務}，我在旁邊看著。", "{任務}還在收尾，有{成員}在，你不用等。"], "red.alert": ["緊急：{任務}要你親自確認", "{任務}要你確認才會發出", "先看這件：{任務}"], "decide.inbox": ["{N}件等你決定", "待你決定{N}件", "有{N}件要你拍板"], "decide.prompt": ["你點頭，我就去辦。", "核准或退回，一下就好。", "看完按下面，剩下的交給我。"], "decide.handyou": ["{任務}我看過了，沒問題才拿給你。", "{任務}審好了，等你看一眼。", "這件先給你：{任務}。"], "decide.done": ["收到，我去辦。", "好，交給我。", "知道了，馬上處理。"], "review.returned": ["{成員}那版我退回去了，改好再給你。", "這版還不夠好，我請{成員}重改。", "{成員}在重改，晚點再拿給你。"], "pool.count": ["{N}人在泳池邊", "{N}人在藍灣休息中", "泳池邊有{N}個人在曬太陽"], "pool.all": ["今天的藍灣，大家都在", "全員在泳池邊，屋裡沒人加班", "大家都下水了"], "pool.none": ["大家都在屋裡忙", "泳池今天很安靜", "沒人在泳池，全都在工作"], "room.away": ["去泳池了", "在泳池邊", "曬太陽中"], "story.work": ["{成員}在房間裡忙{任務}", "{任務}進行中，{成員}正專心", "{成員}埋頭做{任務}，先別吵"], "story.give": ["{成員}把{任務}遞出去了", "{任務}跑完一棒，{成員}交出去了", "信封出門：{成員}交出{任務}"], "story.take": ["{成員}接下{任務}", "{成員}收到信封，{任務}開工", "{任務}到了{成員}手上"], "story.decide": ["{成員}拿著{任務}，在等你", "{任務}要你決定，按下面就好", "{成員}備好{任務}了，等你一句話"], "story.pool": ["{成員}去泳池了，隨叫隨到", "{成員}在池邊小憩", "{成員}手上沒事，曬太陽中"], "story.called_back": ["{成員}從泳池被叫回來：{任務}", "{成員}擦乾頭髮，回房接{任務}", "休息結束，{成員}接下{任務}"], "story.title.day": ["小陳的一天"], "story.title.weekend": ["藍灣週末"], "handoff.caption": ["{成員}交給{成員2}", "{成員}把信封遞給{成員2}", "{成員}→{成員2}，下一棒"], "meeting.on": ["會議模式：只顯示頭像", "會議模式開啟，照片先收起來"], "meeting.off": ["會議模式關閉，大家回來了", "照片回來了"], "empty.no_photo": ["照片還在拍", "新照片準備中", "還在換裝，等一下"], "member.xiaochen.work": ["這疊我審完再拿給你，不急。", "沒過我這關的，不會到你手上。", "每一件我都先看過，你放心。"], "member.xiaochen.pool": ["我也偷懶一下，你找我就到。", "腳泡在水裡，手機還開著。", "今天沒事，陪你看海好不好？"], "member.programmer.work": ["跑測試中，綠燈之前別叫我。", "第三個螢幕也開了，快好了。", "bug抓到了，正在修。"], "member.programmer.pool": ["筆電闔上了，今天bug放假。", "耳機裡是海浪聲，不是警報。", "充電中，叫我就回去。"], "member.creative-director.work": ["這句還差一個字，我再想想。", "草稿第三版，越寫越近了。", "筆停在這裡，等一個好的詞。"], "member.creative-director.pool": ["小說讀到第三章，靈感自己會來。", "帽子蓋著臉，腦子還在寫。", "曬一下太陽，句子會變暖。"], "member.art-director.work": ["顏色還差一點點，再調一下。", "對齊了，現在換字距。", "這一版會好看，等我。"], "member.art-director.pool": ["躺著也在畫，畫這片海。", "把今天的光記下來了。", "泳池的藍，我想拿來當主色。"], "member.game-designer.work": ["規則擺好了，等你來試玩。", "數值再平衡一次就好。", "這關有點難，我再調。"], "member.game-designer.pool": ["漂浮中，存檔點設在這裡。", "休息也是一種回血。", "下一局開始前叫我。"], "member.data-analyst.work": ["數字還在說話，我在聽。", "這條線有點怪，我查一下。", "先找原因，再給結論。"], "member.data-analyst.pool": ["今天不看圖表，只看夕陽。", "樣本數：一片海，一個我。", "數據休息，我也休息。"], "member.people-culture.work": ["茶泡好了，心事慢慢聽。", "先聽完，再一起想辦法。", "每個人的狀況我都記著。"], "member.people-culture.pool": ["在吊床上，想聊聊就過來。", "我也要照顧好自己。", "風很舒服，大家今天都好。"], "member.service-manager.work": ["排班我盯著，沒有人會落單。", "這通電話我來接。", "調度好了，現場有人顧。"], "member.service-manager.pool": ["手機翻面了，難得休息。", "今天現場平安，我放心躺。", "有事叫我，三秒回到位。"], "member.auditor.work": ["每一條都要有證據，再看一遍。", "這段的依據，我核一下。", "細節沒對齊，我不放行。"], "member.auditor.pool": ["文件帶來了，只看一頁就好。", "眼鏡換成墨鏡，標準不換。", "先睡一下，條文跑不掉。"]}});
+</script>
 
 <!-- =========================================================
      畫面程式：只讀 TEAM_DATA，不含任何資料。
@@ -1085,6 +2050,9 @@ const DISPLAY = {
 const DISPLAY_ALIAS = {"待你決定":"等你決定"};   // 之後後端若改成新用語，也認得
 const CHOLUN = {id:"cholun", name:"卓倫", title:"老闆", color:"var(--m-cholun)"};
 const LEAD_ID = "xiaochen";        // 主視覺的人（小陳），不放進團隊工作區
+/* T140（卓倫 2026-12-07）：已併入別人的舊成員不出現在任何畫面。同步端（dashboard_fbsync.py）已經濾掉，這裡再擋一次（舊資料、快取）。 */
+const RETIRED = {"wordsmith":"creative-director", "web-designer":"art-director", "文字美學官":"creative-director", "網頁設計師":"art-director"};
+const MERGED_STATUS = "已合併";
 const MEMBER_ORDER = ["xiaochen","programmer","creative-director","art-director","game-designer","data-analyst","people-culture","service-manager","auditor","field-engineer","product-specialist"];
 const COMPLETED_COLLAPSE_OVER = 3;
 const DECISION_SHOW = 3;           // 泡泡裡最多列幾件待決定
@@ -1199,6 +2167,8 @@ function person(id){
   const k = String(id||"").trim();
   if (!k) return {id:"", name:"（未指定）", color:"var(--ink-3)"};
   if (k === "卓倫" || k.toLowerCase() === "cholun") return CHOLUN;
+  const old = RETIRED[k] || RETIRED[k.replace(/\s*\d+$/, "")];
+  if (old && M.memberById[old]) return M.memberById[old];
   return M.memberById[k] || M.memberByName[k] || {id:k, name:k, color:"var(--ink-3)"};
 }
 function parseOptions(v){
@@ -1242,7 +2212,10 @@ const agoText = n => n === null ? "未知" : n === 0 ? "今天" : n === 1 ? "昨
 const staleTag = t => t.stale ? `<span class="tag stale">${ic("clock")}可能過時${t.updDays !== null ? `・${t.updDays} 天沒更新` : ""}</span>` : "";
 
 function normalize(raw, today){
-  const members = (raw["成員"]||[]).map(r => ({
+  const members = (raw["成員"]||[]).filter(r => {
+    const id = String(r["代號"]||"").trim(), nm = String(r["名字"]||"").trim();
+    return !RETIRED[id] && !RETIRED[nm] && String(r["目前狀態"]||"").trim() !== MERGED_STATUS;
+  }).map(r => ({
     id: String(r["代號"]||"").trim(),
     name: r["名字"]||r["代號"]||"",
     title: r["職稱"]||"",
@@ -1252,7 +2225,8 @@ function normalize(raw, today){
     display: String(r.displayStatus ?? r["顯示狀態"] ?? "").trim(),
     openCount: r.openCount, activeId: r.activeTask && r.activeTask.id ? String(r.activeTask.id) : "",
     statusText: String(r["目前狀態"]||"待命").trim() || "待命",
-    current: r["目前任務"]||""
+    current: r["目前任務"]||"",
+    statusAt: parseDate(r["狀態更新時間"])   // T139：全員待命起算時間
   })).sort((a,b) => (MEMBER_ORDER.indexOf(a.id)+99)%99 - (MEMBER_ORDER.indexOf(b.id)+99)%99);
   members.forEach(m => m.color = `var(--m-${m.id}, var(--ink-2))`);
   const memberById = {}, memberByName = {};
@@ -1528,6 +2502,9 @@ function dxSend(id, payload, okPhase){
     else st.sent = {id: String((res && (res.decisionId || res.id)) || ""), choice: payload.choice, comment: payload.comment, at: parseDate(res && res.at) || new Date()};
     st.phase = payload.withdraw ? "edit" : "done";
     dxRerender(id);
+    // T139：擬人世界裡，小陳回一句「收到，我去辦。」（台詞 decide.done）
+    if (!payload.withdraw && typeof TeamWorld !== "undefined") { WS.done = TeamWorld.line("decide.done", {}, WS.w ? WS.w.mode.day : ""); const h = document.querySelector("#w-say .w-hint");
+      if (h) h.textContent = WS.done; else { const q = document.querySelector("#w-say q"); q && q.insertAdjacentHTML("afterend", `<div class="w-hint" aria-live="polite">${esc(WS.done)}</div>`); } }
   }).catch(e => {
     st.err = friendlyErr(e);
     st.phase = payload.withdraw ? "werror" : "error";
@@ -2151,6 +3128,14 @@ function pgRerender(sel){ renderProjects(); const t = document.querySelector(sel
 function setView(v, scroll=true){
   if (v === "tasks") v = "projects";   // T117：任務分頁併進專案（舊網址 ?view=tasks）
   if (!["overview","projects","activity"].includes(v)) v = "overview";   // 舊網址 ?view=chat（對話已取消）等：回到首頁
+  if (typeof worldOn === "function" && worldOn()) {   // T139：擬人世界的分頁（家／專案／紀錄），每個寬度都切換
+    document.body.dataset.view = v; UI.view = v;
+    document.querySelectorAll(".tab").forEach(b => b.dataset.tab === v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+    document.querySelectorAll("#wv [data-w-tab]").forEach(a => a.closest(".w-tabs-top") && (a.dataset.wTab === v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current")));
+    if (v === "activity") { const a = $("#archive"); if (a) a.open = true; }
+    if (scroll) window.scrollTo({top:0});
+    return;
+  }
   if (v === "activity") {          // 舊網址 ?view=activity：打開備查區
     setView("overview", false);
     const a = $("#archive"); a.open = true;
@@ -2260,6 +3245,571 @@ window.addEventListener("scroll", () => {
 }, {passive:true});
 
 /* ---------- 啟動 ---------- */
+/* =========================================================
+   T139「倫居・藍灣」擬人世界（第二輪：套 T137 設計稿）
+   - 狀態引擎在 world.js（TeamWorld，純函式）；這裡只負責畫面、情境照載入、交棒動畫、限動播放器、設定面板。
+   - 版面與 class 照 design/擬人世界/index.html（加 w- 前綴、範圍 #wv，CSS 由 tools/scope_world_css.py 轉出）。
+   - 預設是擬人世界；「列表版」＝原本的畫面。會議模式＝擬人世界裡的頭像卡片版（0 張情境照、限動鎖住）。
+     列表版、會議模式、深夜叮嚀、動畫都記在這台裝置。
+   - 情境照由 fb-loader 提供（window.TeamScenes，登入後才有）：先畫頭像柔焦卡（規格 3.7），第一屏（小陳＋前 4 間房）馬上載，
+     其他捲到才載；載好淡入 240ms，不會空白或閃一下。
+   ========================================================= */
+const WK = {mode:"team-dashboard-gh:mode", meeting:"team-dashboard-gh:meeting", seen:"team-dashboard-gh:story-seen", day:"team-dashboard-gh:last-open-day",
+  night:"team-dashboard-gh:night-off", motion:"team-dashboard-gh:no-motion", played:"team-dashboard-gh:handoff-played"};
+const ROOM = {"xiaochen":"客廳","creative-director":"書房","art-director":"畫室","game-designer":"遊戲間","programmer":"頂樓工作室","data-analyst":"觀星露台",
+  "people-culture":"茶室","service-manager":"調度間","auditor":"檔案閣樓","field-engineer":"車庫工作坊","product-specialist":"廚房實驗台"};
+const EAGER_ROOMS = 4;
+const STORY_MS = 5000;
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* 無痕模式：只在這次有效 */ } };
+const WS = {mode: lsGet(WK.mode) === "list" ? "list" : "world", meeting: lsGet(WK.meeting) === "1", nightOff: lsGet(WK.night) === "1",
+  noMotion: lsGet(WK.motion) === "1", later: false, restOpen: false, w: null, done: ""};
+const WORLD_OK = () => typeof TeamWorld !== "undefined";
+const worldOn = () => WORLD_OK() && WS.mode === "world";
+const motionOK = () => !WS.noMotion && !reduceMotion();
+let FIRST_OPEN = false;
+(function(){   // 今天第一次打開（早安照用）
+  if (!WORLD_OK()) return;
+  const today = TeamWorld.clock(TeamWorld.wallNow(new Date())).day;
+  FIRST_OPEN = lsGet(WK.day) !== today; lsSet(WK.day, today);
+})();
+const MONO = {};
+function wAv(id){
+  const a = avatarSrc(id, !hasPhoto(id)); if (a) return a;
+  if (!MONO[id]) { const ch = esc((person(id).name || "?").slice(0, 1));
+    MONO[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E1B3A"/><stop offset="1" stop-color="#3A2C63"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="66" text-anchor="middle" font-size="46" font-weight="900" fill="#F4C76B" font-family="sans-serif">${ch}</text></svg>`); }
+  return MONO[id];
+}
+function storySeen(){ try { return JSON.parse(lsGet(WK.seen) || "{}") || {}; } catch (e) { return {}; } }
+const IC = {
+  mailbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z"/><path d="M15 9h3v2"/><path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"/><path d="M6 10h1"/></svg>',
+  urgent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 7 9 7 9-7"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  close:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>',
+  env:'<svg class="w-env" viewBox="0 0 72 48" aria-hidden="true"><rect x="1" y="1" width="70" height="46" rx="4" fill="#D2AE84" stroke="#9C7448" stroke-width="1.5"/><path d="M2 3 36 28 70 3" fill="#C49A6C" stroke="#9C7448" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 46 28 24M70 46 44 24" stroke="#A98257" stroke-width="1.2" opacity=".7"/><circle cx="36" cy="27" r="6.5" fill="#B0245A"/><path d="M33 27h6M36 24v6" stroke="#F7C6D3" stroke-width="1.4" stroke-linecap="round"/></svg>',
+};
+const LIGHT_TAPE = {green:["w-g","順利",'<path d="m5 12 4 4 10-10"/>'], yellow:["w-y","注意",'<path d="M12 7v6M12 16.5h.01"/>'], red:["w-r","緊急",'<path d="M12 6v8M12 17.5h.01"/>'],
+  paused:["w-y","暫停",'<path d="M9 6v12M15 6v12"/>']};
+const WD_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+function worldInput(raw){
+  const q = new URLSearchParams(location.search);
+  const red = (M.projects || []).filter(p => p.light === "red" && p.status !== "已結案").length;
+  return {
+    now: q.get("now") || new Date(),          // ?now=2026-12-05 10:00 只給檢查畫面用（台灣時間）
+    members: M.members.map(m => ({id:m.id, name:m.name, display:m.display, nOpen:m.nOpen, current:m.current, hasPhoto: hasPhoto(m.id), statusAt:m.statusAt})),
+    tasks: M.tasks.map(t => ({id:t.id, title:t.title, project:t.project, owner:t.owner, executor:t.executor, latest:t.latest,
+      status: isDecided(t) && t.status === "等待卓倫" ? "已決定" : t.status, overdue:t.overdue, updated:t.updated})),
+    logs: M.logs.map(l => ({time:l.time, from:l.from, to:l.to, type:l.type, text:l.text, task:l.task})),
+    extra: {projectAsks: (M.projects || []).filter(p => p.askOpen).length, projectRed: red},
+    scenes: raw && raw.sceneIndex !== undefined ? raw.sceneIndex : null,
+    meeting: WS.meeting, nightMode: !WS.nightOff, firstOpenToday: FIRST_OPEN, seen: storySeen(),
+  };
+}
+/* ---------- 一張照片卡的內容：情境照（已在記憶體就直接畫；否則先頭像柔焦卡、等載入淡入）／頭像柔焦卡 ---------- */
+const objPos = s => s === "give" ? "100% 35%" : s === "take" ? "0% 35%" : "50% 25%";
+function missingSet(id, soon){
+  const av = wAv(id);
+  return `<img class="w-blur" src="${av}" alt="" aria-hidden="true"><div class="w-tint"></div><img class="w-face" src="${av}" alt="">` +
+    (soon ? `<span class="w-soon">${IC.cam}${esc(WS.w ? WS.w.noPhoto : "照片準備中")}</span>` : "");
+}
+/* 回傳 {cls, html}：cls 給外層 .w-ph（w-missing／w-pending），html 是裡面的圖 */
+function wPhoto(id, sc, opts = {}){
+  const alt = esc(opts.alt || "");
+  if (sc && sc.kind === "scene" && !WS.meeting) {
+    const P = window.TeamScenes, d = P && P.peek(sc.hash);
+    const pos = `object-position:${opts.pos || objPos(sc.use)}`;
+    if (d) return {cls:"", html:`<img class="w-scene" src="${d}" alt="${alt}" decoding="async" style="${pos}">`};
+    return {cls:"w-missing w-pending", html: missingSet(id, false) +
+      `<img class="w-scene w-pend" alt="${alt}" data-sid="${esc(id)}" data-sname="${esc(sc.use)}" ${opts.eager ? "data-eager" : ""} decoding="async" style="${pos}">`};
+  }
+  return {cls:"w-missing", html: missingSet(id, opts.soon !== false)};
+}
+function ringImg(id){ return `<img src="${wAv(id)}" alt="">`; }
+function hl(text, words){   // 台詞裡的任務名稱加金色螢光筆底線（規格 3.3）
+  let h = esc(text);
+  for (const w of words.filter(Boolean)) { const e = esc(w); if (h.includes(e)) { h = h.replace(e, `<em>${e}</em>`); break; } }
+  return h;
+}
+function roomCard(m, eager){
+  const ph = wPhoto(m.id, m.scene, {eager, alt:`${m.name}・${m.label}`});
+  const cls = ["w-ph", ph.cls, m.decide ? "w-decide" : "", m.place === "room" ? "w-lit" : ""].join(" ");
+  const pill = m.decide ? "" :   // 小陳 12-04：待你決定只留金框＋角標
+    `<span class="w-state-pill ${m.pill === "bg" ? "w-bg" : m.pill === "back" ? "w-back" : ""}">${m.live && !m.bg && !m.back ? '<i class="w-live-dot"></i>' : ""}${esc(m.label)}</span>`;
+  return `<button type="button" class="${cls}" style="--mc:var(--m-${esc(m.id)},#55526A);border:0;padding:0;text-align:left;color:#fff;width:100%" data-story="${esc(m.id)}" aria-label="${esc(ROOM[m.id] || "房間")}・${esc(m.name)}，${esc(m.decide ? "待你決定" : m.label)}，看今天的限動">
+    ${ph.html}
+    ${m.decide ? `<span class="w-flag">${IC.mail}待你決定</span>` : ""}
+    ${m.back && !m.decide ? `<span class="w-note-red">退回・${esc(m.back)}</span>` : ""}
+    ${m.x2 ? `<span class="w-x2">×${m.x2}</span>` : ""}
+    <div class="w-cap"><div class="w-room">${esc(ROOM[m.id] || "")}</div><div class="w-nm">${esc(m.name)}</div>${pill}
+      <div class="w-doing">${esc(m.doing || "")}</div></div>
+    ${m.bg ? '<div class="w-bgjob" aria-hidden="true"><i></i></div>' : ""}
+  </button>`;
+}
+function poolCard(m, k){
+  const ph = wPhoto(m.id, m.scene, {alt:`${m.name}・待命`});
+  const zz = WS.w.mode.night ? "池畔夜色" : TeamWorld.line("room.away", {}, WS.w.mode.day, k);
+  return `<button type="button" class="w-ph ${ph.cls} ${ph.cls.includes("w-missing") ? "w-pooly" : ""}" style="--mc:var(--m-${esc(m.id)},#55526A);border:0;padding:0;text-align:left;color:#fff" data-story="${esc(m.id)}" aria-label="${esc(m.name)}，待命中，看今天的限動">
+    ${ph.html}<div class="w-cap"><div class="w-nm">${esc(m.name)}</div><div class="w-zz">${esc(zz)}</div></div></button>`;
+}
+function polaroid(p){
+  const t = LIGHT_TAPE[p.light] || LIGHT_TAPE.green;
+  const lead = (p.tasks.find(x => x.status !== "已完成") || p.tasks[0] || {}).owner || "";
+  const lp = lead ? person(lead) : null;
+  const av = lp && M.memberById[lp.id] ? wAv(lp.id) : "";   // T140：負責人不是現任成員（空白、舊代號、打錯）→ 專案字母頭像
+  const ch = (String(p.name).match(/[\p{L}\p{N}]/u) || [""])[0].toUpperCase();
+  const meta = [p.due ? `期限 ${fmtMD(p.due)}` : "", p.taskCount ? `${p.doneCount}/${p.taskCount} 件` : "", p.latest].filter(Boolean).join("・");
+  const pct = typeof p.progress === "number" ? p.progress : "";
+  const ask = p.askOpen && p.dx && p.dx.ask ? p.dx.ask.question : "";
+  return `<article class="w-polaroid">
+    <span class="w-tape ${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">${t[2]}</svg>${t[1]}</span>
+    <div class="w-pic${av ? "" : ` w-nopic ${t[0]}`}">${av ? `<img src="${av}" alt="" loading="lazy">` : `<span class="w-pic-ch" aria-hidden="true">${esc(ch || "·")}</span>`}</div>
+    <h3>${esc(p.name)}</h3><div class="w-meta clamp-2">${esc(meta)}</div>
+    ${pct !== "" ? `<div class="w-bar" role="img" aria-label="進度 ${pct}%"><i style="width:${pct}%"></i></div>` : ""}
+    ${ask ? `<div class="w-ask">待你決定：${esc(ask)}</div>` : p.waitingCount ? `<div class="w-ask">待你決定 ${p.waitingCount} 件</div>` : ""}
+    ${p.name !== OTHER_PROJECT ? `<button type="button" class="w-dec ${p.askOpen || p.waiting || p.light === "red" ? "w-has" : ""}" data-w-pj="${esc(p.name)}" aria-label="${esc(p.name)}：決定">決定 ▾</button>` : ""}
+  </article>`;
+}
+function diaryHtml(w){
+  const today = M.logs.filter(l => l.time && TeamWorld.clock(TeamWorld.wall(l.time)).day === w.mode.day).slice(0, 8);
+  const list = today.length ? today : M.logs.slice(0, 5);
+  const d = new Date(w.now);
+  const head = `${WD_EN[d.getUTCDay()]}, ${pad(d.getUTCMonth() + 1)}.${pad(d.getUTCDate())}`;
+  const row = l => { const p = person(l.from), av = p.id && p.id !== "cholun" ? avatarSrc(p.id, !hasPhoto(p.id)) : "";
+    return `<li><time class="w-num">${esc(l.time ? fmtHM(l.time) : "")}</time>${av ? `<img src="${av}" alt="${esc(p.name)}">` : `<span class="mono" style="width:22px;height:22px;font-size:11px" title="${esc(p.name)}">${esc((p.name || "?").slice(0,1))}</span>`}<span>${esc(TeamWorld.taskName ? clipText(l.text || logPhrase(l, p.id), 40) : l.text)}</span></li>`; };
+  return list.length ? `<div class="w-diary"><div class="w-day">${head}</div><ul>${list.map(row).join("")}</ul></div>` : "";
+}
+const clipText = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+
+function renderWorld(raw){
+  const root = $("#wv"), on = worldOn();
+  document.body.classList.toggle("world-on", on);
+  root.hidden = !on;
+  renderWorldSwitch();
+  const alerts = $("#alerts"), decision = $("#decision");
+  if (!on) {   // 列表版：待你決定清單回到小陳泡泡裡
+    if (alerts.parentNode !== $("#me .bubble")) { $("#greet").after(alerts); alerts.after(decision); }
+    wObserver && wObserver.disconnect();
+    document.body.classList.remove("w-mode-night", "w-mode-resort");
+    tabLabels(false);
+    return;
+  }
+  const w = WS.w = TeamWorld.computeWorld(worldInput(raw));
+  tabLabels(true, w.counts.decide);
+  const C = w.counts, L = w.lead, md = w.mode;
+  const mode = md.night ? "night" : md.vacation ? "resort" : "day";
+  root.dataset.mode = mode;
+  root.classList.toggle("w-meeting", !!WS.meeting);
+  root.classList.toggle("w-no-motion", !!WS.noMotion);
+  root.classList.toggle("w-rest-open", !!WS.restOpen);
+  document.body.classList.toggle("w-mode-night", mode === "night");
+  document.body.classList.toggle("w-mode-resort", mode === "resort");
+  const nowHM = new Date(w.now).toISOString().slice(11, 16);
+  const v = document.body.dataset.view || "overview";
+  // 主人露台
+  const urgentBtn = (md.vacation && !C.red) ? "" :   // 小陳 12-04：緊急 0 平日顯示外框（位置固定），度假模式不顯示
+    `<button type="button" class="w-urgent ${C.red ? "" : "w-zero"}" data-goto="projects" data-filter-status="逾期" aria-label="緊急 ${C.red} 件">${IC.urgent}<span>緊急 <span class="w-n w-num">${C.red}</span></span></button>`;
+  const terrace = `<header class="w-terrace" id="w-terrace">
+    <div class="w-wrap">
+      <div class="w-brand"><b>倫居・藍灣</b><i>Lun House · Blue Bay</i></div>
+      <nav class="w-tabs-top" aria-label="主要分頁">
+        <a href="#" data-w-tab="overview" ${v === "overview" ? 'aria-current="page"' : ""}>家</a><a href="#" data-w-tab="projects" ${v === "projects" ? 'aria-current="page"' : ""}>專案</a><a href="#" data-w-tab="activity" ${v === "activity" ? 'aria-current="page"' : ""}>紀錄</a>
+      </nav>
+      <button type="button" class="w-mailbox ${C.decide ? "w-has" : "w-empty"} ${WS.lastDecide !== undefined && C.decide > WS.lastDecide ? "w-bump" : ""}" data-w-inbox="open" aria-label="待你決定 ${C.decide} 件">${IC.mailbox}<span class="w-lbl">待你決定</span><span class="w-n w-num">${C.decide}</span></button>
+      ${urgentBtn}
+      <button type="button" class="w-icon-btn" data-w-sheet aria-label="畫面設定（會議模式、列表版、深夜叮嚀、動畫）" aria-haspopup="dialog">${IC.sliders}</button>
+    </div>
+    <div class="w-meeting-chip" role="status"><span>會議模式中・情境照與泳池已隱藏，只顯示頭像</span><button type="button" data-world-meeting="off">結束</button></div>
+  </header>`;
+  WS.lastDecide = C.decide;
+  // 頭像圈
+  const rings = w.ring.map(r => {
+    const cls = ["w-ring", r.id === "xiaochen" ? "w-lead" : "", r.gold ? "w-gold" : r.fresh ? "w-new" : ""].join(" ");
+    return `<button type="button" class="${cls}" data-story="${esc(r.id)}" aria-label="${esc(r.name)}的限動${r.gold ? `，有待你決定 ${r.badge} 件` : ""}${r.fresh ? "，有新動態" : ""}">
+      <span class="w-o">${ringImg(r.id)}${r.gold ? `<span class="w-badge">${r.badge}</span>` : r.dot ? `<span class="w-dot ${r.dot === "pool" ? "w-dpool" : "w-live"}"></span>` : ""}</span>
+      <span>${esc(r.name)}</span></button>`;
+  }).join("");
+  // 度假被取消
+  const cancel = md.vacationBlocked ? `<div class="w-toast-cancel" role="status">${IC.info}<span>今天${md.vacationReason === "weekend" ? "是週末" : "大家都在休息"}，但有 <b>${md.vacationBlocked === "decide" ? `${C.decide} 件待你決定` : `${C.red} 件緊急`}</b>，度假模式先暫停，處理完會自動回到泳池。</span></div>` : "";
+  // 客廳
+  let heroHtml = "", sayHtml = "";
+  if (L) {
+    const ph = wPhoto(L.id, L.scene, {eager:true, alt:`小陳・${L.label}`, soon:false});
+    const loc = L.place === "pool" ? "後院泳池" : "客廳";
+    const tag = L.state === "handyou" ? `<span class="w-state-pill w-gold">遞給你${w.firstAsk ? `・${esc(w.firstAsk)}` : ""}</span>`
+      : md.vacation ? `<span class="w-state-pill w-pool">度假模式</span>` : md.night ? `<span class="w-state-pill">深夜叮嚀</span>` : `<span class="w-state-pill">${esc(L.label)}</span>`;
+    heroHtml = `<section class="w-welcome" aria-labelledby="w-say-q">
+      <div class="w-photo"><div class="w-ph ${ph.cls}" style="--mc:var(--m-xiaochen);position:absolute;inset:0;aspect-ratio:auto;border-radius:0">${ph.html.replace('class="w-scene', 'fetchpriority="high" class="w-scene')}</div>
+        <div class="w-loc"><span>${loc}</span><i class="w-num">${nowHM}</i></div><div class="w-tag">${tag}</div></div></section>`;
+    const first = w.firstAsk && M.taskById[w.firstAsk] ? TeamWorld.taskName(M.taskById[w.firstAsk].title, w.firstAsk) : "";
+    const sub = md.vacation ? w.vacationBanner : md.night ? "夜深了" : C.decide ? "剛剛・審過了才拿給你" : (L.label || "");
+    const acts = C.decide || C.red
+      ? `<button type="button" class="w-btn ${md.night ? "w-primary" : "w-gold"}" data-w-inbox="open">${md.night ? `先看 ${C.decide || C.red} 件` : `去看（${C.decide || C.red}）`}</button><button type="button" class="w-btn w-ghost" data-w-inbox="later">${md.night ? "明天再說" : "晚點"}</button>`
+      : md.vacation ? `<button type="button" class="w-btn w-primary" data-w-weekend>看大家在做什麼</button>` : "";
+    const hint = WS.done || (md.vacation ? "有待你決定或緊急的事，度假模式會自動暫停。" : w.hint);
+    sayHtml = `<div class="w-say" id="w-say">
+      <div class="w-who"><b>小陳</b><span>${esc(sub)}</span></div>
+      <q id="w-say-q">${hl(w.say, [first])}</q>
+      ${acts ? `<div class="w-acts">${acts}</div>` : ""}
+      ${hint ? `<div class="w-hint" aria-live="polite">${esc(hint)}</div>` : ""}
+    </div>`;
+  }
+  // 藍灣週末入口（度假）
+  const poolers = w.crew.filter(m => m.place === "pool");
+  const wkThumbs = [L, ...poolers].filter(Boolean).slice(0, 3).map((m, i) => {
+    const sc = TeamWorld.pickScene(m.id, i === 0 ? "weekend" : "pool", worldInput(raw).scenes, {meeting: WS.meeting, hasPhoto: hasPhoto(m.id)});
+    const P = window.TeamScenes, d = sc.kind === "scene" && P ? P.peek(sc.hash) : null;
+    const av = wAv(m.id);
+    return sc.kind === "scene" && !d ? `<img src="${av}" alt="" data-sid="${esc(m.id)}" data-sname="${esc(sc.use)}">` : `<img src="${d || av}" alt="">`;
+  }).join("");
+  const wk = md.vacation ? `<button type="button" class="w-wk" data-w-weekend aria-label="看「${esc(w.titleWeekend)}」限動">
+      <span class="w-wk-ph">${wkThumbs}</span><span class="w-wk-t"><b>${esc(w.titleWeekend)}</b><small>大家在泳池邊和海邊的照片・${poolers.length + 1} 則</small></span><span class="w-wk-go">看 ›</span></button>` : "";
+  // 交棒卡
+  const H = w.handoff;
+  let handoffHtml = "";
+  if (H && !md.vacation) {
+    const g = wPhoto(H.from, H.giveScene, {pos:"100% 35%", alt:`${H.fromName}把信封遞出去`, soon:false});
+    const t = wPhoto(H.to, H.takeScene, {pos:"0% 35%", alt:`${H.toName}接過信封`, soon:false});
+    const typeTxt = {"交辦":"遞出・交辦","卓倫交辦":"遞出・交辦","回報":"遞出・回報","審核通過":"遞出・審核通過","退回修改":"退回重改","卓倫決定":"遞出・決定"}[H.type] || "遞出";
+    handoffHtml = `<section class="w-handoff" aria-label="最新交棒">
+      <div class="w-hd"><b>${H.fresh ? "剛剛的交棒" : "今天最新的交棒"}</b><span class="w-num">${new Date(H.at).toISOString().slice(11,16)}${H.taskLabel ? `・${esc(H.taskLabel)}` : ""}</span></div>
+      <div class="w-ho-stage" id="w-ho-stage" data-key="${esc(H.key)}" aria-label="${esc(H.caption)}">
+        <figure class="w-ho-ph w-give ${g.cls}" style="margin:0;--mc:var(--m-${esc(H.from)},#55526A)">${g.html}<figcaption>${esc(H.fromName)}<small>${typeTxt}</small></figcaption></figure>
+        <div class="w-ho-lane" aria-hidden="true"><svg class="w-trail" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 40 Q50 -6 100 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 5" opacity=".35"/></svg></div>
+        <figure class="w-ho-ph w-take ${t.cls}" style="margin:0;--mc:var(--m-${esc(H.to)},#55526A)">${t.html}<figcaption>${esc(H.toName)}<small>${H.tray ? "從泳池被叫回來" : "接過・開工"}</small></figcaption><span class="w-ho-ok w-state-pill w-gold">收到</span></figure>
+        ${IC.env}
+      </div></section>`;
+  }
+  // 會議模式問候
+  const doing = M.tasks.filter(t => ["進行中","審核中","退回修改"].includes(t.status)).length;
+  const mgreet = `<div class="w-mgreet"><img src="${wAv("xiaochen")}" alt=""><p>${C.decide ? `有 ${C.decide} 件事要請你決定，其他 ${doing} 項正在推進。` : doing ? `今天沒有待你決定的事，${doing} 項正在推進。` : "今天沒有待你決定的事，大家都在待命。"}</p></div>`;
+  // 屋裡
+  const rooms = w.rooms, outs = w.crew.filter(m => m.place === "pool");
+  const roomsHtml = rooms.map((m, i) => roomCard(m, i < EAGER_ROOMS)).join("");
+  const dark = outs.map(m => `<button type="button" class="w-dark-room" data-story="${esc(m.id)}"><img src="${wAv(m.id)}" alt=""><span><b>${esc(m.name)}</b><small>${esc(ROOM[m.id] || "房間")}・${esc(m.label)}</small></span></button>`).join("");
+  const collapsed = `<span class="w-stack">${w.crew.slice(0, 5).map(m => `<img src="${wAv(m.id)}" alt="">`).join("")}</span><span>${esc(rooms.length ? `${w.vacationRooms}・${rooms.length} 人還在屋裡` : w.vacationRooms)}</span><button type="button" data-w-rest>展開</button>`;
+  const mcards = w.crew.slice().sort((a, b) => (b.decide - a.decide) || ((a.place === "pool") - (b.place === "pool"))).map(m => `<div class="w-mcard ${m.decide ? "w-decide" : ""}"><img src="${wAv(m.id)}" alt=""><div><b>${esc(m.name)}</b><small>${esc(m.place === "pool" ? "待命" : m.doing || "")}</small></div><span class="w-state-pill ${m.place === "pool" ? "w-pool" : m.decide ? "w-gold" : m.pill === "bg" ? "w-bg" : m.pill === "back" ? "w-back" : ""}">${esc(m.place === "pool" ? "待命" : m.label)}</span></div>`).join("");
+  const poolRow = outs.map((m, k) => poolCard(m, k)).join("");
+  // 照片牆、日記
+  const pjs = (M.projects || []).filter(p => p.status !== "已結案").slice(0, 6);
+  setHTML($("#w-app"), `${terrace}
+    <div class="w-sr" aria-live="polite" id="w-live">${esc(WS.note || "")}</div>
+    <div class="w-home">
+      <nav class="w-ring-row" aria-label="團隊限動">${rings}</nav>
+      <div class="w-wrap">${cancel}</div>
+      <div class="w-wrap" id="w-main">
+        <div class="w-top-grid">${heroHtml}<div class="w-right-col">${sayHtml}<div id="w-inbox" class="w-inbox"></div>${wk}${handoffHtml}</div></div>
+        ${mgreet}
+        <div class="w-house">
+          <section aria-labelledby="w-h-rooms">
+            <div class="w-sec-h"><h2 id="w-h-rooms">屋裡 <small>${rooms.length ? `${rooms.length} 間亮著燈` : "大家都在休息"}</small></h2><span class="w-eyebrow">Rooms</span></div>
+            ${rooms.length ? `<div class="w-rooms">${roomsHtml}</div>` : ""}
+            ${dark ? `<div class="w-dark-rooms" aria-label="熄燈的房間">${dark}</div>` : ""}
+            <div class="w-rooms-collapsed">${collapsed}</div>
+            <div class="w-mcards">${mcards}</div>
+          </section>
+          <section class="w-pool" aria-labelledby="w-h-pool">
+            <div class="w-ph-h"><h2 id="w-h-pool"><small>Backyard · 後院泳池</small><span>${esc(w.poolLine)}</span></h2>${outs.length ? `<button type="button" class="w-link" data-w-poolstory>看限動 ›</button>` : ""}</div>
+            ${outs.length ? `<div class="w-pool-row">${poolRow}</div>` : ""}
+          </section>
+        </div>
+        <div class="w-lower">
+          <section aria-labelledby="w-h-wall">
+            <div class="w-sec-h"><h2 id="w-h-wall">客廳照片牆 <small>專案 ${pjs.length}</small></h2><button type="button" class="w-link" data-w-tab="projects">全部專案 ›</button></div>
+            <div class="w-wall">${pjs.map(polaroid).join("") || '<p class="w-note">目前沒有進行中的專案。</p>'}</div>
+          </section>
+          <div>
+            <section aria-labelledby="w-h-diary">
+              <div class="w-sec-h"><h2 id="w-h-diary">日記本</h2><button type="button" class="w-link" data-w-tab="activity">全部紀錄 ›</button></div>
+              ${diaryHtml(w)}
+            </section>
+          </div>
+        </div>
+        <div class="w-footer-links"><button type="button" data-world-mode="list">切換成列表版</button><button type="button" data-world-meeting="${WS.meeting ? "off" : "on"}">${WS.meeting ? "結束會議模式" : "會議模式"}</button></div>
+      </div>
+    </div>
+    <div class="w-sheet-bg" id="w-sheet-bg"></div>
+    <div class="w-sheet" id="w-sheet" role="dialog" aria-modal="true" aria-labelledby="w-sheet-h" tabindex="-1">
+      <div class="w-grab"></div><h3 id="w-sheet-h">畫面設定</h3>
+      <div class="w-opt"><div><b>會議模式</b><small>分享螢幕用：回到頭像卡片版，隱藏泳池與所有情境照</small></div><button type="button" class="w-sw" role="switch" aria-checked="${WS.meeting}" data-world-meeting="${WS.meeting ? "off" : "on"}" aria-label="會議模式"></button></div>
+      <div class="w-opt"><div><b>列表版</b><small>改用原本的任務列表畫面（記在這台裝置）</small></div><button type="button" class="w-go" data-world-mode="list">切換</button></div>
+      <div class="w-opt"><div><b>深夜叮嚀</b><small>23:00 後換成夜景與小陳的叮嚀</small></div><button type="button" class="w-sw" role="switch" aria-checked="${!WS.nightOff}" data-w-night aria-label="深夜叮嚀"></button></div>
+      <div class="w-opt"><div><b>動畫</b><small>信封交棒、光圈、水面光紋。手機設定「減少動態」時自動關閉</small></div><button type="button" class="w-sw" role="switch" aria-checked="${!WS.noMotion}" data-w-motion aria-label="動畫"></button></div>
+    </div>`);
+  if (WS.sheetOpen) openSheetW(false);
+  const inbox = $("#w-inbox");
+  if (inbox) { inbox.append(alerts, decision); inbox.hidden = WS.later || WS.meeting; }
+  wireScenes();
+  wireHandoff();
+}
+const TAB_SVG = {home:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>', team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0121.5 19"/>'};
+function tabLabels(world, n){
+  const t = document.querySelector('.tabbar .tab[data-tab="overview"]'); if (!t) return;
+  const tx = [...t.childNodes].find(x => x.nodeType === 3); if (tx) tx.textContent = world ? "家" : "團隊";
+  const svg = t.querySelector("svg"); if (svg) svg.innerHTML = world ? TAB_SVG.home : TAB_SVG.team;
+  if (world) { const b = $("#badge-overview"); if (b) { b.hidden = !n; b.textContent = n; } }
+}
+function renderWorldSwitch(){
+  const box = $("#w-switch"); if (!box) return;
+  box.innerHTML = WORLD_OK() && WS.mode === "list" ? `<button type="button" data-world-mode="world">回到倫居</button>` : "";
+}
+/* ---------- 情境照載入 ---------- */
+let wObserver = null;
+function loadScene(img){
+  const P = window.TeamScenes; if (!P || !img.dataset.sid || WS.meeting) return;
+  const id = img.dataset.sid, name = img.dataset.sname;
+  delete img.dataset.sid;
+  P.get(id, name).then(d => {
+    if (!d || !img.isConnected) return;
+    const pre = new Image();
+    pre.onload = () => { img.src = d; requestAnimationFrame(() => { img.classList.add("w-in"); const ph = img.closest(".w-pending"); ph && ph.classList.remove("w-pending"); }); };
+    pre.src = d;
+  });
+}
+function wireScenes(){
+  wObserver && wObserver.disconnect();
+  if (!window.TeamScenes || WS.meeting) return;
+  const imgs = [...document.querySelectorAll("#wv img[data-sid]")];
+  imgs.filter(i => i.hasAttribute("data-eager")).forEach(loadScene);
+  const rest = imgs.filter(i => !i.hasAttribute("data-eager"));
+  if (!rest.length) return;
+  if (!("IntersectionObserver" in window)) { rest.forEach(loadScene); return; }
+  wObserver = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { wObserver.unobserve(e.target); loadScene(e.target); } }), {rootMargin: "200px 0px"});
+  rest.forEach(i => wObserver.observe(i));
+}
+/* ---------- 交棒動畫（規格 3.4；關鍵影格照 playHandoff()）---------- */
+let envAnim = null, hoObs = null;
+function playedSet(){ try { return new Set(JSON.parse(sessionStorage.getItem(WK.played) || "[]")); } catch (e) { return new Set(); } }
+function playHandoff(pauseAt){
+  const st = $("#w-ho-stage"); if (!st) return;
+  const env = st.querySelector(".w-env"), g = st.querySelector(".w-give"), t = st.querySelector(".w-take"), ok = st.querySelector(".w-ho-ok");
+  const R = st.getBoundingClientRect(), G = g.getBoundingClientRect(), T = t.getBoundingClientRect();
+  const w = env.getBoundingClientRect().width || 56, h = env.getBoundingClientRect().height || 38;
+  const y = (G.top - R.top) + G.height * .46 - h / 2;
+  const x0 = (G.right - R.left) - w * .6, x1 = (T.left - R.left) - w * .4, lift = innerWidth >= 960 ? 40 : 28;
+  const mid = (x0 + x1) / 2;
+  const end = `translate(${x1}px,${y}px) rotate(8deg) scale(.96)`;
+  if (!motionOK() || typeof env.animate !== "function") { env.style.transform = end; env.style.opacity = 1; ok.classList.add("w-on"); return; }
+  const kf = [
+    {transform:`translate(${x0}px,${y}px) rotate(-14deg) scale(.9)`, opacity:0, offset:0},
+    {opacity:1, offset:.12},
+    {transform:`translate(${mid}px,${y - lift}px) rotate(0deg) scale(1.08)`, offset:.5},
+    {transform:end, opacity:1, offset:1}];
+  envAnim && envAnim.cancel();
+  envAnim = env.animate(kf, {duration:800, easing:"cubic-bezier(.45,0,.2,1)", fill:"both"});
+  if (pauseAt != null) { envAnim.pause(); envAnim.currentTime = pauseAt; return; }
+  envAnim.onfinish = () => { t.classList.remove("w-got"); void t.offsetWidth; t.classList.add("w-got"); ok.classList.add("w-on"); };
+}
+function wireHandoff(){
+  hoObs && hoObs.disconnect();
+  const st = $("#w-ho-stage"); if (!st) return;
+  const key = st.dataset.key, q = new URLSearchParams(location.search).get("handoff");
+  if (q === "mid") return requestAnimationFrame(() => playHandoff(400));   // 截圖用：停在中段
+  const played = playedSet();
+  if (played.has(key) || !motionOK() || !("IntersectionObserver" in window)) return requestAnimationFrame(finishHandoff);
+  hoObs = new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); played.add(key);
+    try { sessionStorage.setItem(WK.played, JSON.stringify([...played].slice(-30))); } catch (e) {} playHandoff(); } }, {threshold:.6});
+  hoObs.observe(st);
+}
+function finishHandoff(){   // 已經播過（或不播動畫）：信封停在終點、「收到」直接顯示
+  const st = $("#w-ho-stage"); if (!st) return;
+  const env = st.querySelector(".w-env"), g = st.querySelector(".w-give"), t = st.querySelector(".w-take");
+  const R = st.getBoundingClientRect(), G = g.getBoundingClientRect(), T = t.getBoundingClientRect();
+  const w = env.getBoundingClientRect().width || 56, h = env.getBoundingClientRect().height || 38;
+  env.style.transform = `translate(${(T.left - R.left) - w * .4}px,${(G.top - R.top) + G.height * .46 - h / 2}px) rotate(8deg) scale(.96)`;
+  env.style.opacity = 1; st.querySelector(".w-ho-ok").classList.add("w-on");
+}
+/* ---------- 設定面板 ---------- */
+function openSheetW(focus = true){
+  const s = $("#w-sheet"), bg = $("#w-sheet-bg"); if (!s) return;
+  WS.sheetOpen = true; s.classList.add("w-on"); bg.classList.add("w-on");
+  if (focus) { WS.sheetBack = document.activeElement; (s.querySelector("button") || s).focus({preventScroll:true}); }
+}
+function closeSheetW(){
+  const s = $("#w-sheet"); if (!s) return;
+  WS.sheetOpen = false; s.classList.remove("w-on"); $("#w-sheet-bg").classList.remove("w-on");
+  const b = $("#wv [data-w-sheet]"); b && b.focus({preventScroll:true});
+}
+/* ---------- 限動播放器（規格 3.12） ---------- */
+const SP = {order:[], mi:0, si:0, timer:null, t0:0, left:STORY_MS, paused:false, back:null, title:""};
+const spEl = $("#w-story");
+function openStory(id, order, title = ""){
+  if (!WS.w || WS.meeting) return;   // 會議模式限動鎖住
+  SP.order = order || WS.w.ring.map(r => r.id);
+  SP.mi = Math.max(0, SP.order.indexOf(id)); SP.si = 0; SP.back = document.activeElement; SP.title = title;
+  spEl.classList.add("w-on"); spEl.hidden = false; document.body.style.overflow = "hidden";
+  showStory();
+}
+function closeStory(){
+  clearTimeout(SP.timer); spEl.classList.remove("w-on", "w-paused"); spEl.hidden = true; SP.paused = false; document.body.style.overflow = "";
+  if (WS.w && M) renderWorld(lastRaw);
+  const sid = SP.back && SP.back.dataset ? SP.back.dataset.story : null;
+  const b = sid ? document.querySelector(`#wv [data-story="${CSS.escape(sid)}"]`) : null;
+  const f = b || (SP.back && SP.back.isConnected ? SP.back : null);
+  f && f.focus && f.focus({preventScroll:true});
+}
+function markSeen(id){
+  const r = WS.w.ring.find(x => x.id === id); if (!r || !r.latest) return;
+  const s = storySeen(); if ((+s[id] || 0) >= r.latest) return;
+  s[id] = r.latest; lsSet(WK.seen, JSON.stringify(s));
+}
+function storyMedia(id, sc, pos, alt){
+  const ph = wPhoto(id, sc, {pos, alt, soon:false, eager:true});
+  if (!ph.cls) return ph.html;
+  return `<div class="w-ph ${ph.cls}" style="--mc:var(--m-${esc(id)},#55526A);position:absolute;inset:0;aspect-ratio:auto;border-radius:0">${ph.html}</div>`;
+}
+function showStory(){
+  clearTimeout(SP.timer);
+  const id = SP.order[SP.mi], items = (WS.w.stories[id] || []), it = items[SP.si];
+  if (!it) return closeStory();
+  markSeen(id);
+  const m = WS.w.members.find(x => x.id === id) || {name:id};
+  const room = ROOM[id] || "";
+  const when = it.record ? it.record.slice(0, 5) : "";
+  let media, bg = "";
+  if (it.kind === "handoff" && it.partner) {
+    const giver = it.from === id;
+    const top = giver ? [id, it.scene] : [it.partner, it.partnerScene], bot = giver ? [it.partner, it.partnerScene] : [id, it.scene];
+    media = `<div class="w-split"><div style="position:relative;overflow:hidden">${storyMedia(top[0], top[1], "100% 30%", `${person(top[0]).name}遞出`)}</div><div style="position:relative;overflow:hidden">${storyMedia(bot[0], bot[1], "0% 30%", `${person(bot[0]).name}接過`)}</div></div>`;
+  } else media = storyMedia(id, it.scene, null, `${m.name}・${it.record.slice(6)}`);
+  const P = window.TeamScenes, d = it.scene && it.scene.kind === "scene" && P ? P.peek(it.scene.hash) : null;
+  bg = d || wAv(id);
+  const t = it.askTask && M.taskById[it.askTask];
+  const opts = t ? t.options.slice(0, 3) : [];
+  const decide = it.decide && t ? `<div class="w-decide"><div class="w-t"><b>待你決定</b>・${esc(t.title)}</div>
+      <div class="w-row">${opts.map((o, i) => `<button type="button" class="w-btn ${i === 0 ? "w-gold" : "w-ghost"}" data-ws="pick" data-i="${i}" ${i ? 'style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)"' : ""}>${esc(o)}</button>`).join("")}</div>
+      <input id="ws-cmt" aria-label="給小陳的意見（選填）" placeholder="意見（選填）"></div>` : "";
+  setHTML($("#w-st-frame"), `
+    <div id="w-st-media">${media}</div>
+    <div class="w-top">
+      <div class="w-bars" aria-hidden="true">${items.map((_, i) => `<i class="${i < SP.si ? "w-done" : i === SP.si ? "w-cur" : ""}" style="--dur:${STORY_MS}ms"><b></b></i>`).join("")}</div>
+      <div class="w-who"><img src="${wAv(id)}" alt=""><div><b>${esc(m.name)}</b><small>${esc([SP.title || (id === "xiaochen" ? WS.w.titleDay : ""), room, when].filter(Boolean).join("・"))}</small></div>
+        <button type="button" class="w-x" data-ws="close" aria-label="關閉限動">${IC.close}</button></div>
+    </div>
+    <button type="button" class="w-tapL" data-ws="prev" aria-label="上一則"></button>
+    <button type="button" class="w-tapR" data-ws="next" aria-label="下一則"></button>
+    <div class="w-bottom" aria-live="polite">
+      <div class="w-line"><time class="w-num">${esc(when)}</time><span>${esc(it.record.slice(6))}</span></div>
+      <div class="w-say2">${esc(it.kind === "handoff" ? it.handoffCaption + "。" + it.caption : it.caption)}</div>
+      ${it.decide && it.prompt ? `<div class="w-line" style="margin-bottom:8px">${esc(it.prompt)}</div>` : ""}
+      ${decide}
+    </div>
+    <div class="w-hint">點左右切換・往下滑關閉</div>`);
+  $("#w-st-bg").style.backgroundImage = bg ? `url("${bg}")` : "";
+  spEl.setAttribute("aria-label", `${m.name}的限動，第 ${SP.si + 1} 則，共 ${items.length} 則`);
+  spEl.querySelectorAll("img[data-sid]").forEach(loadScene);
+  SP.left = STORY_MS; SP.t0 = Date.now();
+  spEl.classList.toggle("w-manual", reduceMotion());
+  if (!SP.paused && !reduceMotion() && !decide) SP.timer = setTimeout(nextStory, SP.left);   // 待你決定那一則不自動跳走
+  const c = spEl.querySelector(".w-x"); if (!spEl.contains(document.activeElement) || document.activeElement === document.body) c.focus({preventScroll:true});
+}
+function nextStory(){
+  const items = WS.w.stories[SP.order[SP.mi]] || [];
+  if (SP.si < items.length - 1) SP.si++;
+  else if (SP.mi < SP.order.length - 1) { SP.mi++; SP.si = 0; }
+  else return closeStory();
+  showStory();
+}
+function prevStory(){
+  if (SP.si > 0) SP.si--;
+  else if (SP.mi > 0) { SP.mi--; SP.si = Math.max(0, (WS.w.stories[SP.order[SP.mi]] || []).length - 1); }
+  showStory();
+}
+function pauseStory(on){
+  if (on === SP.paused) return;
+  SP.paused = on; spEl.classList.toggle("w-paused", on);
+  if (on) { clearTimeout(SP.timer); SP.left = Math.max(300, SP.left - (Date.now() - SP.t0)); }
+  else if (!reduceMotion() && !spEl.querySelector(".w-decide")) { SP.t0 = Date.now(); SP.timer = setTimeout(nextStory, SP.left); }
+}
+spEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-ws]"); if (!b) return;
+  e.stopPropagation();
+  const a = b.dataset.ws;
+  if (a === "close") return closeStory();
+  if (a === "next") return nextStory();
+  if (a === "prev") return prevStory();
+  if (a === "pick") {   // 選了選項：帶著選擇和意見回到客廳的決定面板，再按一次確認才送出（沿用原本的確認步驟）
+    const it = WS.w.stories[SP.order[SP.mi]][SP.si], t = M.taskById[it.askTask]; if (!t) return;
+    const cm = ($("#ws-cmt") || {}).value || "";
+    closeStory();
+    const st = dxState(t); st.choice = +b.dataset.i; if (cm) st.comment = cm; st.phase = "confirm";
+    WS.later = false; const ib = $("#w-inbox"); if (ib) ib.hidden = false;
+    jumpToDecision(t.id);
+    const go = document.querySelector(`[data-dx-go="${CSS.escape(t.id)}"]`); go && go.focus({preventScroll:true});
+  }
+});
+document.addEventListener("keydown", e => {
+  if (WS.sheetOpen && e.key === "Escape") { e.preventDefault(); return closeSheetW(); }
+  if (spEl.hidden) return;
+  if (e.target.closest && e.target.closest("input")) { if (e.key === "Escape") closeStory(); return; }
+  if (e.key === "Escape") { e.preventDefault(); closeStory(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); nextStory(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); prevStory(); }
+  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); pauseStory(!SP.paused); }
+  else if (e.key === "Tab") {   // 焦點留在播放器裡
+    const f = [...spEl.querySelectorAll("button, input")]; if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+(function(){   // 手機：往下滑 > 90px 關閉；按住暫停
+  let y0 = null, x0 = null;
+  spEl.addEventListener("touchstart", e => { if (e.target.closest("input, .w-decide")) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; pauseStory(true); }, {passive:true});
+  spEl.addEventListener("touchend", e => {
+    if (y0 === null) return;
+    const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - (x0 ?? 0);
+    y0 = null; pauseStory(false);
+    if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeStory();
+  }, {passive:true});
+})();
+/* ---------- 世界裡的按鈕 ---------- */
+function wSetTab(v){
+  setView(v);
+  if (worldOn()) renderWorld(lastRaw);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button, a[data-w-tab]"); if (!b || !WORLD_OK()) return;
+  const D = b.dataset;
+  if (D.story !== undefined) { e.stopImmediatePropagation(); return openStory(D.story); }
+  if (D.wTab) { e.preventDefault(); e.stopImmediatePropagation(); return wSetTab(D.wTab); }
+  if (D.worldMode) {
+    WS.mode = D.worldMode === "list" ? "list" : "world"; lsSet(WK.mode, WS.mode === "list" ? "list" : null);
+    WS.sheetOpen = false;
+    if (WS.mode === "world") setView("overview", false);
+    renderWorld(lastRaw); if (WS.mode === "world") window.scrollTo({top:0});
+    const f = WS.mode === "list" ? $("#w-switch button") : $("#wv .w-mailbox"); f && f.focus({preventScroll:true});
+    return;
+  }
+  if (D.worldMeeting !== undefined) {
+    WS.meeting = D.worldMeeting === "on"; lsSet(WK.meeting, WS.meeting ? "1" : null);
+    if (WS.meeting && !spEl.hidden) closeStory();
+    renderWorld(lastRaw);
+    WS.note = TeamWorld.line(WS.meeting ? "meeting.on" : "meeting.off", {}, WS.w ? WS.w.mode.day : "");
+    const f = WS.sheetOpen ? $("#w-sheet [data-world-meeting]") : $("#wv .w-meeting-chip button") || $("#wv .w-mailbox");
+    f && f.focus({preventScroll:true});
+    return;
+  }
+  if (D.wSheet !== undefined) return openSheetW();
+  if (D.wNight !== undefined) { WS.nightOff = !WS.nightOff; lsSet(WK.night, WS.nightOff ? "1" : null); renderWorld(lastRaw); const f = $("#w-sheet [data-w-night]"); f && f.focus(); return; }
+  if (D.wMotion !== undefined) { WS.noMotion = !WS.noMotion; lsSet(WK.motion, WS.noMotion ? "1" : null); renderWorld(lastRaw); const f = $("#w-sheet [data-w-motion]"); f && f.focus(); return; }
+  if (D.wInbox) {
+    if (document.body.dataset.view !== "overview") setView("overview", false);
+    WS.later = D.wInbox === "later";
+    const ib = $("#w-inbox"); if (!ib) return;
+    ib.hidden = WS.later;
+    if (!WS.later) { const first = ib.querySelector(".d-item, .notice"); ib.scrollIntoView({block:"start", behavior: reduceMotion() ? "auto" : "smooth"}); first && first.focus({preventScroll:true}); }
+    return;
+  }
+  if (D.wRest !== undefined) { WS.restOpen = true; return renderWorld(lastRaw); }
+  if (D.wPj !== undefined) { e.stopImmediatePropagation(); return window.TeamDashboard.openProjectDecision(D.wPj); }
+  if (D.wPoolstory !== undefined) { const ids = WS.w.crew.filter(m => m.place === "pool").map(m => m.id); return ids.length && openStory(ids[0], ids); }
+  if (D.wWeekend !== undefined) { const ids = ["xiaochen", ...WS.w.crew.filter(m => m.place === "pool").map(m => m.id)]; return openStory("xiaochen", ids, WS.w.titleWeekend); }
+}, true);
+document.addEventListener("click", e => { if (e.target && e.target.id === "w-sheet-bg") closeSheetW(); });
+let lastRaw = null;
 function render(raw){
   const q = new URLSearchParams(location.search);
   const today = parseDate(q.get("today")) || new Date();
@@ -2267,6 +3817,8 @@ function render(raw){
   const a = document.activeElement, fid = a && a.id, sel = a && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : null;
   M = normalize(raw, dayStart(today));
   renderTop(); renderDecision(); renderStats(); renderProjects(); renderMembers(); renderFlow(); renderActivity(); renderFoot();
+  lastRaw = raw;
+  try { renderWorld(raw); } catch (e) { console.error("擬人世界畫不出來，先用列表版：", e); document.body.classList.remove("world-on"); $("#wv").hidden = true; }
   if (fid && document.activeElement !== a) {
     const n = document.getElementById(fid);
     if (n) { n.focus({preventScroll:true}); if (sel) try { n.setSelectionRange(sel[0], sel[1]); } catch (e) { /* radio 等不支援選取範圍 */ } }

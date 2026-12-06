@@ -6,12 +6,15 @@
    - 決定：寫 dash/decisions_in/<自動編號>（只能新增或刪除；規則逐欄驗證），小陳的電腦同步時匯入試算表後刪掉。
      T118（2026-12-03）：專案列的「決定」按鈕送 k:"project"（專案名稱＋選項＋留言），和任務決定共用撤回與結果通道。
      還沒匯入前，畫面把它當成「新決定」顯示；被拒絕時 dash/results 會寫原因，畫面跳出提示。
+   - T139「倫居・藍灣」情境照：登入後才讀。先讀很小的目錄 dash/scene_index（成員→情境→雜湊），畫面要哪一張才讀
+     dash/scenes/<成員>/<情境>（一張一個節點）；讀到的存進這台裝置的 IndexedDB（以雜湊當 key），同一張只下載一次。
+     登出時清掉快取。會議模式時畫面不會要任何一張。
    - 安全：網址公開，但資料只有卓倫的登入身分讀得到（Firebase 規則）。這個檔案沒有任何資料或金鑰。
    ========================================================= */
 import {
   initializeApp, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, sendSignInLinkToEmail,
   isSignInWithEmailLink, signInWithEmailLink, signOut, connectAuthEmulator, getDatabase, connectDatabaseEmulator, ref, onValue,
-  serverTimestamp, push, update, goOnline, goOffline,
+  serverTimestamp, push, update, goOnline, goOffline, get,
 } from "../vendor/firebase-sdk.js";
 import { FIREBASE_CONFIG, DASH_ROOT, EMULATOR, LOGIN } from "./config.js";
 
@@ -307,6 +310,7 @@ async function completeLinkSignIn(){
 async function doSignOut(){
   stopListening();
   try { await signOut(auth); } catch (e) { /* 離線時也照樣回登入頁 */ }
+  await sceneCacheClear();   // T139：情境照快取只給登入中的卓倫
   sheets = {}; pending = {}; results = {}; hasData = false; sheetsReady = false;
   location.reload();
 }
@@ -337,6 +341,9 @@ function startListening(){
     sheets = next; sheetsReady = true;
     scheduleRender();
   }, deniedOr(err => { if (!hasData) showFailPage(String((err && err.message) || err)); })));
+  // T139：情境照目錄（很小）。讀不到（舊規則、離線）只是退回頭像，不影響儀表板
+  unsubs.push(onValue(R("scene_index"), snap => { setSceneIndex(snap.val()); scheduleRender(); },
+    err => { console.warn("情境照目錄讀不到，先用頭像：", err && err.code); setSceneIndex(null); }));
   unsubs.push(onValue(R("decisions_in"), snap => { pending = snap.val() || {}; scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(R("results"), snap => { results = snap.val() || {}; announceResults(); scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(ref(db, ".info/connected"), snap => {
@@ -408,6 +415,7 @@ function buildData(){
   const inputs = sheetInputs();
   const data = T.buildTeamData(inputs, { formatDate: (d, p) => formatTpe(d, p), now: nowTpe() });
   data.version = "firebase";
+  data.sceneIndex = sceneIndex;   // T139：哪些成員有哪幾張情境照（null＝還不知道）
   // T118：專案的待決定事項、專案決定（Transform 不認這些欄位，這裡另外整理給畫面）
   data.projectAsk = projectAsks();
   data.projectDecisions = projectDecisions(inputs[SHEET_KEYS.decisions].values);
@@ -612,7 +620,93 @@ function withdrawDecision(decisionId){
   });
 }
 
-if (USE_EMULATOR) window.__ghDebug = () => ({ pending, results, decisions: decisionsWithPending(), virtualIds });   // 只有本機模擬器測試時才有
+/* =========================================================
+   T139 情境照：目錄 → 需要時才下載單張 → IndexedDB 快取（key＝雜湊）
+   ========================================================= */
+const SCENE_DB = "team-dashboard-gh-scenes", SCENE_STORE = "img";
+const HASH_OK = /^[0-9a-f]{16}$/;
+let sceneIndex = null;
+const sceneMem = new Map(), sceneInflight = new Map();
+const sceneStats = { fetches: 0, cacheHits: 0, failures: 0 };
+let sceneDbP = null;
+function sceneDb(){
+  if (sceneDbP) return sceneDbP;
+  sceneDbP = new Promise(resolve => {
+    try {
+      const rq = indexedDB.open(SCENE_DB, 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore(SCENE_STORE);
+      rq.onsuccess = () => resolve(rq.result);
+      rq.onerror = () => resolve(null);
+      rq.onblocked = () => resolve(null);
+    } catch (e) { resolve(null); }   // 無痕模式等：只用記憶體
+  });
+  return sceneDbP;
+}
+function idbDo(mode, fn){
+  return sceneDb().then(db => db ? new Promise(resolve => {
+    try {
+      const tx = db.transaction(SCENE_STORE, mode), st = tx.objectStore(SCENE_STORE);
+      const rq = fn(st);
+      tx.oncomplete = () => resolve(rq ? rq.result : true);
+      tx.onerror = tx.onabort = () => resolve(null);
+    } catch (e) { resolve(null); }
+  }) : null);
+}
+function setSceneIndex(v){
+  const clean = {};
+  if (v && typeof v === "object") for (const [m, sc] of Object.entries(v)) {
+    if (!sc || typeof sc !== "object") continue;
+    for (const [s, h] of Object.entries(sc)) if (typeof h === "string" && HASH_OK.test(h)) (clean[m] = clean[m] || {})[s] = h;
+  }
+  sceneIndex = clean;   // {}＝已經知道沒有任何情境照；null 只在還沒讀到目錄之前
+  scenePrune();
+}
+let pruneTimer = null;
+function scenePrune(){   // 換過的舊照片從快取刪掉（不急，等一下再做）
+  clearTimeout(pruneTimer);
+  pruneTimer = setTimeout(() => {
+    if (!sceneIndex) return;
+    const keep = new Set(Object.values(sceneIndex).flatMap(x => Object.values(x)));
+    for (const h of [...sceneMem.keys()]) if (!keep.has(h)) sceneMem.delete(h);
+    idbDo("readonly", st => st.getAllKeys()).then(keys => {
+      const old = (keys || []).filter(k => !keep.has(k));
+      if (old.length) idbDo("readwrite", st => { old.forEach(k => st.delete(k)); return null; });
+    });
+  }, 3000);
+}
+function sceneCacheClear(){
+  sceneMem.clear(); sceneIndex = null;
+  return idbDo("readwrite", st => st.clear()).then(() => {}, () => {});
+}
+/* 畫面呼叫：回傳 data URL；沒有這張、沒登入、讀失敗 → null（畫面繼續用頭像） */
+function sceneGet(id, scene){
+  const h = sceneIndex && sceneIndex[id] && sceneIndex[id][scene];
+  if (!h || !auth.currentUser) return Promise.resolve(null);
+  if (sceneMem.has(h)) return Promise.resolve(sceneMem.get(h));
+  if (sceneInflight.has(h)) return sceneInflight.get(h);
+  const p = (async () => {
+    let d = await idbDo("readonly", st => st.get(h));
+    if (typeof d === "string" && d.startsWith("data:image/webp;base64,")) sceneStats.cacheHits++;
+    else {
+      sceneStats.fetches++;
+      const v = (await get(R(`scenes/${id}/${scene}`))).val();
+      if (!v || typeof v.d !== "string" || !v.d.startsWith("data:image/webp;base64,")) { sceneStats.failures++; return null; }
+      d = v.d;
+      if (v.h === h) idbDo("readwrite", st => st.put(d, h));   // 目錄和照片對得上才快取（正在換照片的那一刻不快取）
+    }
+    sceneMem.set(h, d);
+    return d;
+  })().catch(e => { sceneStats.failures++; console.warn("情境照讀不到，先用頭像：", id, scene, e && (e.code || e.message)); return null; })
+     .finally(() => sceneInflight.delete(h));
+  sceneInflight.set(h, p);
+  return p;
+}
+window.TeamScenes = Object.freeze({
+  get: sceneGet,
+  peek: h => sceneMem.get(h) || null,        // 已經在記憶體的直接畫（重畫時不閃）
+});
+
+if (USE_EMULATOR) window.__ghDebug = () => ({ pending, results, decisions: decisionsWithPending(), virtualIds, sceneStats: { ...sceneStats }, sceneIndex });   // 只有本機模擬器測試時才有
 
 window.TeamDashboardLoader = {
   reload: () => manualRefresh(),
