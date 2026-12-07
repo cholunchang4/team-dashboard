@@ -2,7 +2,7 @@
 <!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 github版/src/dashboard.html，登入與資料改 github版/src/fb-loader.js。 -->
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-QJ59qgATwKJZGu7LHhnVUxshtaLyR32PvmBRQKLHBss=' 'sha256-g4u/amwHKNxf5P5jrBoDS8oUoHPscgMAY8jkGl2J/Yk=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-ZRG5APZ7Qchd/DTUgIAmhKyyKKpfoacU9q7Dwy1ZEcw=' 'sha256-+Plrvs5QZqylxfldkYXgWEanwRJPFl6eOH1k4JEHyNY=' 'sha256-G4q6hiqEL9FGpg2huUI7LbIha3CdjagDa1hhN6+v7OQ=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -1334,6 +1334,66 @@ body.world-on.w-mode-night .foot{color:#A8A3C6}
 #wv:not([data-mode="resort"]) .w-pool-row:has(> .w-ph:nth-child(5)) .w-ph .w-zz{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 
+/* ================= T204b 大房子：露台「房子｜列表」切換、房間面板（場景本身的樣式在 src/house.css） ================= */
+#wv .w-seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px;gap:2px;flex:none}
+#wv .w-seg button{border:0;background:none;color:var(--terrace-ink-2);height:38px;min-width:44px;padding:0 12px;border-radius:999px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+#wv .w-seg button svg{width:18px;height:18px;flex:none}
+#wv .w-seg button[aria-pressed="true"]{background:#fff;color:var(--terrace)}
+#wv[data-mode="night"] .w-seg button[aria-pressed="true"]{background:var(--lamp,#FFC977);color:#2A1C00}
+@media (max-width:959px){ #wv .w-seg .w-lbl{display:none} #wv .w-seg button{padding:0 10px} }
+@media (max-width:640px){
+  #wv.w-house-on .w-mailbox .w-lbl,#wv.w-house-on .w-urgent .w-lbl{display:none}
+  #wv.w-house-on .w-mailbox{padding:0 12px 0 10px}
+  #wv.w-house-on .w-urgent{padding:0 12px}
+  #wv.w-house-on .w-brand i{display:none}
+  #wv.w-house-on .w-terrace .w-wrap{gap:6px;padding:0 10px}
+}
+body.house-on{overflow:hidden;overscroll-behavior:none}
+body.house-on .foot{display:none}
+#wv.w-house-on #hv-host{--paper:#F7F3EC}
+#wv .hv-panel{position:fixed;right:0;top:var(--hv-top,64px);bottom:0;width:min(400px,90vw);z-index:35;background:var(--paper);color:var(--ink);box-shadow:var(--sh-3);
+  transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;overflow:hidden;visibility:hidden}
+#wv .hv-panel.hv-open{transform:none;visibility:visible}
+#wv .hv-head{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 20px;border-bottom:1px solid var(--line)}
+#wv .hv-head > img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--mc,#ddd);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ring,#D9D2C5);flex:none}
+#wv .hv-who{flex:1;min-width:0}
+#wv .hv-who small{display:block;font-size:12px;color:var(--ink-3);font-weight:700}
+#wv .hv-who small em{font-family:var(--serif);font-weight:500}
+#wv .hv-who h2{margin:2px 0 4px;font-size:20px;font-weight:800;line-height:1.25}
+#wv .hv-chip{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#EEF7F1;color:#11653A;margin:0 4px 2px 0}
+#wv .hv-chip.hv-gold{background:var(--gold);color:var(--gold-ink)} #wv .hv-chip.hv-red{background:#FCE3E8;color:#9B1B30}
+#wv .hv-chip.hv-pool{background:#DDF3F4;color:#0A5A61} #wv .hv-chip.hv-gray{background:#EEEAE2;color:var(--ink-2)}
+#wv .hv-chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
+#wv .hv-back{border:0;background:#EFE8DC;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--ink);flex:none}
+#wv .hv-back svg{width:18px;height:18px}
+#wv .hv-scroll{overflow:auto;padding:16px 20px 28px;display:grid;gap:14px;align-content:start;flex:1;overscroll-behavior:contain}
+#wv .hv-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:440px;width:100%}
+#wv .hv-photo > .w-ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+#wv .hv-photo img.w-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wv .hv-kv{background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:var(--sh-1);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#wv .hv-kv b{display:block;font-size:12px;color:var(--ink-3);margin-bottom:2px}
+#wv .hv-acts{display:flex;gap:8px;flex-wrap:wrap}
+#wv .hv-btn{min-height:46px;padding:0 16px;border-radius:12px;border:0;font-weight:800;font-size:15px}
+#wv .hv-btn.hv-gold{background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--gold-ink)}
+#wv .hv-btn.hv-line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2);color:var(--ink)}
+#wv .hv-btn.hv-dark{background:var(--terrace);color:#fff}
+#wv .hv-note{font-size:12px;color:var(--ink-3);margin:0}
+#wv .hv-scroll .w-inbox{margin-top:0}
+#wv[data-mode="night"] .hv-head > img{box-shadow:0 0 0 3px #1A1832,0 0 0 5px var(--ring,#3A3666)}
+#wv[data-mode="night"] .hv-back{background:#2C2950;color:#F3F0FF}
+#wv[data-mode="night"] .hv-btn.hv-line{color:#F3F0FF;box-shadow:inset 0 0 0 1.5px #3A3666}
+@media (max-width:820px){
+  #wv .hv-panel{top:auto;left:0;width:auto;height:min(58vh,560px);border-radius:22px 22px 0 0;transform:translateY(105%)}
+  #wv .hv-panel.hv-open{transform:none}
+  #wv .hv-photo{aspect-ratio:auto;height:150px}
+  #wv .hv-head{padding:14px 14px 10px 16px}
+  #wv .hv-head > img{width:48px;height:48px}
+  #wv .hv-who h2{font-size:18px}
+  #wv .hv-scroll{padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){ #wv .hv-panel{transition:none} }
+#wv.w-no-motion .hv-panel{transition:none}
+
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <style id="gas-style">
@@ -1471,6 +1531,13 @@ body.ghl-open{overflow:hidden}
 <!-- T139「倫居・藍灣」擬人世界（預設畫面；列表版＝下面原本的畫面）。#w-app 由畫面程式整塊重畫，限動播放器是固定的 -->
 <div id="wv" hidden>
   <div id="w-app"></div>
+  <!-- T204b：大房子（擬人世界的主畫面；場景在 Shadow DOM 裡，src/house.js）＋點房間的右側面板（面板內容由畫面程式畫） -->
+  <div id="hv-host" hidden></div>
+  <aside class="hv-panel" id="hv-panel" aria-label="房間詳情" aria-hidden="true" tabindex="-1">
+    <header class="hv-head" id="hv-head"></header>
+    <div class="hv-scroll" id="hv-body"></div>
+    <div id="hv-hold" hidden></div>
+  </aside>
   <div class="w-story" id="w-story" role="dialog" aria-modal="true" aria-label="限時動態" hidden>
     <div class="w-bgblur" id="w-st-bg"></div>
     <div class="w-frame" id="w-st-frame"></div>
@@ -1813,6 +1880,7 @@ const AVATAR_SVG = {
     const meeting = !!opts.meeting;
     const nightOn = c.night && opts.nightMode !== false;           // 設定面板「深夜叮嚀」可以關
     const evs = handoffs(opts.logs || [], members, now);
+    for (const e of evs) e.tray = calledBack(e, evs);   // T204b：房子版「叫回待命的人」（小陳端托盤）要知道每一則是不是叫回
     const taskOf = id => tasks.find(x => x.id === id);
     const tname = (id, title) => taskName(title !== undefined ? title : (taskOf(id) || {}).title || id, id);
     const nameOf = id => id === CHOLUN ? "卓倫" : ((members.find(m => m.id === id) || {}).name || id);
@@ -1999,6 +2067,1382 @@ const AVATAR_SVG = {
 })(typeof window !== "undefined" ? window : globalThis);
 
 TeamWorld.setLines({"version": 1, "lines": {"greet.morning": ["早，{卓倫稱呼}。今天的事我先排好了。", "早安。昨晚的進度我整理好了，慢慢看。", "早。睡得好嗎？今天先從最急的開始。", "早安，咖啡先喝，事情我在。"], "greet.morning_task": ["早，今天有{N}件等你，最急的是{任務}。", "早安。{N}件等你，先看{任務}就好。", "早。{任務}最急，其他{N}件我排在後面。"], "greet.day": ["回來了。我一直在這裡顧著。", "你來看了。大家都在各自房間忙。", "嗯，我在。想先看哪一件？", "回來啦，喝口水再看也不遲。"], "greet.evening": ["辛苦了。今天的事收得差不多了。", "傍晚了，剩下的我幫你收尾。", "今天做了好多，我都記下來了。", "天快暗了，晚餐吃了嗎？"], "greet.night": ["這麼晚還來看，是想我還是想事情？", "夜深了，我陪你看最後一眼。", "還沒睡呀。看完這頁就休息，好嗎？"], "vacation.banner": ["度假模式・大家都在休息", "藍灣週末・事情我顧著", "今天的藍灣，沒有急事"], "vacation.welcome": ["週末了，沒有要你煩的事。", "週末了，事情我顧著，你也休息一下。", "水很暖，過來坐一下吧。", "大家都下水了，今天就放過自己。"], "vacation.rooms": ["大家都在休息", "房間都暗著，人在海邊"], "night.note": ["剩下的交給我，你先睡。", "明早我整理好放在這裡。晚安。", "燈我幫你留著，人先去休息。", "今天到這裡就好。晚安，{卓倫稱呼}。"], "night.member_working": ["{成員}還在趕{任務}，明早我整理好給你。", "{成員}還在忙{任務}，我在旁邊看著。", "{任務}還在收尾，有{成員}在，你不用等。"], "red.alert": ["緊急：{任務}要你親自確認", "{任務}要你確認才會發出", "先看這件：{任務}"], "decide.inbox": ["{N}件等你決定", "待你決定{N}件", "有{N}件要你拍板"], "decide.prompt": ["你點頭，我就去辦。", "核准或退回，一下就好。", "看完按下面，剩下的交給我。"], "decide.handyou": ["{任務}我看過了，沒問題才拿給你。", "{任務}審好了，等你看一眼。", "這件先給你：{任務}。"], "decide.done": ["收到，我去辦。", "好，交給我。", "知道了，馬上處理。"], "review.returned": ["{成員}那版我退回去了，改好再給你。", "這版還不夠好，我請{成員}重改。", "{成員}在重改，晚點再拿給你。"], "pool.count": ["{N}人在泳池邊", "{N}人在藍灣休息中", "泳池邊有{N}個人在曬太陽"], "pool.all": ["今天的藍灣，大家都在", "全員在泳池邊，屋裡沒人加班", "大家都下水了"], "pool.none": ["大家都在屋裡忙", "泳池今天很安靜", "沒人在泳池，全都在工作"], "room.away": ["去泳池了", "在泳池邊", "曬太陽中"], "story.work": ["{成員}在房間裡忙{任務}", "{任務}進行中，{成員}正專心", "{成員}埋頭做{任務}，先別吵"], "story.give": ["{成員}把{任務}遞出去了", "{任務}跑完一棒，{成員}交出去了", "信封出門：{成員}交出{任務}"], "story.take": ["{成員}接下{任務}", "{成員}收到信封，{任務}開工", "{任務}到了{成員}手上"], "story.decide": ["{成員}拿著{任務}，在等你", "{任務}要你決定，按下面就好", "{成員}備好{任務}了，等你一句話"], "story.pool": ["{成員}去泳池了，隨叫隨到", "{成員}在池邊小憩", "{成員}手上沒事，曬太陽中"], "story.called_back": ["{成員}從泳池被叫回來：{任務}", "{成員}擦乾頭髮，回房接{任務}", "休息結束，{成員}接下{任務}"], "story.title.day": ["小陳的一天"], "story.title.weekend": ["藍灣週末"], "handoff.caption": ["{成員}交給{成員2}", "{成員}把信封遞給{成員2}", "{成員}→{成員2}，下一棒"], "meeting.on": ["會議模式：只顯示頭像", "會議模式開啟，照片先收起來"], "meeting.off": ["會議模式關閉，大家回來了", "照片回來了"], "empty.no_photo": ["照片還在拍", "新照片準備中", "還在換裝，等一下"], "member.xiaochen.work": ["這疊我審完再拿給你，不急。", "沒過我這關的，不會到你手上。", "每一件我都先看過，你放心。"], "member.xiaochen.pool": ["我也偷懶一下，你找我就到。", "腳泡在水裡，手機還開著。", "今天沒事，陪你看海好不好？"], "member.programmer.work": ["跑測試中，綠燈之前別叫我。", "第三個螢幕也開了，快好了。", "bug抓到了，正在修。"], "member.programmer.pool": ["筆電闔上了，今天bug放假。", "耳機裡是海浪聲，不是警報。", "充電中，叫我就回去。"], "member.creative-director.work": ["這句還差一個字，我再想想。", "草稿第三版，越寫越近了。", "筆停在這裡，等一個好的詞。"], "member.creative-director.pool": ["小說讀到第三章，靈感自己會來。", "帽子蓋著臉，腦子還在寫。", "曬一下太陽，句子會變暖。"], "member.art-director.work": ["顏色還差一點點，再調一下。", "對齊了，現在換字距。", "這一版會好看，等我。"], "member.art-director.pool": ["躺著也在畫，畫這片海。", "把今天的光記下來了。", "泳池的藍，我想拿來當主色。"], "member.game-designer.work": ["規則擺好了，等你來試玩。", "數值再平衡一次就好。", "這關有點難，我再調。"], "member.game-designer.pool": ["漂浮中，存檔點設在這裡。", "休息也是一種回血。", "下一局開始前叫我。"], "member.data-analyst.work": ["數字還在說話，我在聽。", "這條線有點怪，我查一下。", "先找原因，再給結論。"], "member.data-analyst.pool": ["今天不看圖表，只看夕陽。", "樣本數：一片海，一個我。", "數據休息，我也休息。"], "member.people-culture.work": ["茶泡好了，心事慢慢聽。", "先聽完，再一起想辦法。", "每個人的狀況我都記著。"], "member.people-culture.pool": ["在吊床上，想聊聊就過來。", "我也要照顧好自己。", "風很舒服，大家今天都好。"], "member.service-manager.work": ["排班我盯著，沒有人會落單。", "這通電話我來接。", "調度好了，現場有人顧。"], "member.service-manager.pool": ["手機翻面了，難得休息。", "今天現場平安，我放心躺。", "有事叫我，三秒回到位。"], "member.auditor.work": ["每一條都要有證據，再看一遍。", "這段的依據，我核一下。", "細節沒對齊，我不放行。"], "member.auditor.pool": ["文件帶來了，只看一頁就好。", "眼鏡換成墨鏡，標準不換。", "先睡一下，條文跑不掉。"]}});
+</script>
+<!-- T204b 大房子呈現層（build.py 會把它和 house.css 一起併進來） -->
+<script>
+/* 團隊儀表板「倫居・藍灣」大房子（T204b）：擬人世界的主畫面＝面海大房子平面圖（2D 俯看 ↔ 3D 斜角）。
+   呈現層，從美術總監原型 design/擬人世界-房子/index.html（T204 第二輪）移植：場景、家具、鏡頭、走路、四種交棒動畫照原型；
+   資料一律來自 world.js 的 computeWorld()（狀態引擎、台詞、情境都沿用，這裡只負責畫）。
+   - 場景、人物、房名、鏡頭鈕、圖例都在 Shadow DOM 裡（和儀表板原本的 CSS 完全隔開，class 名稱照原型）；
+     樣式在 src/house.css（build.py 併進來：TeamHouse.setCSS(...)；直接開 src/ 時用 <link> 載 house.css）。
+   - 右側面板（點房間）、待你決定清單、限動都在儀表板（light DOM），用 onRoom／onHot 回呼接過去。
+   - 卓倫 12-07：左鍵拖曳＝移動地圖；右鍵（或 Shift＋左鍵）拖曳＝旋轉／傾斜；畫面上有旋轉鈕；鍵盤 ← → 旋轉、↑ ↓ 傾斜、＋ − 縮放；
+     觸控單指移動、雙指縮放＋旋轉。房名常駐（窄房只留中文，再窄自動隱藏）。手機直式房子轉 90°。
+   - 純函式（fromWorld、assignPool、handoffKind、pickNew）在 node 測試也能用（tests/house.test.mjs）。
+*/
+(function (root) {
+  "use strict";
+  const LEAD = "xiaochen", CHOLUN = "cholun";
+
+  /* ---------- 房間、格局（世界座標，1 單位＝縮放 1 時的 1px；設計規格 2.1） ---------- */
+  const MEMBERS = {
+    "xiaochen":          {color:"#D9567A", pool:"xcpool"},
+    "creative-director": {color:"#D97A0F", pool:"lounger4"},
+    "art-director":      {color:"#8656D1", pool:"umbrella"},
+    "game-designer":     {color:"#B02E8F", pool:"beach"},
+    "programmer":        {color:"#3A5FC4", pool:"lounger3"},
+    "data-analyst":      {color:"#0A7480", pool:"float"},
+    "people-culture":    {color:"#3B7838", pool:"edge"},
+    "service-manager":   {color:"#7A2533", pool:"lounger2"},
+    "auditor":           {color:"#7F5F00", pool:"lounger1"},
+    "field-engineer":    {color:"#4A5868", pool:"deckchair"},
+    "product-specialist":{color:"#0C8470", pool:"sunbed"},
+  };
+  const ROOMS = [
+    {id:"garage",  who:"field-engineer",  name:"車庫工作坊", en:"Garage",   rect:[140,120,260,280], floor:"f-concrete", spot:[[268,276]], door:[270,400], desk:[200,250,40]},
+    {id:"foyer",   who:null,              name:"玄關",       en:"Foyer",    rect:[400,120,120,280], floor:"f-tile"},
+    {id:"archive", who:"auditor",         name:"檔案室",     en:"Archive",  rect:[520,120,180,280], floor:"f-parquet",  spot:[[606,330]], door:[610,400], desk:[600,268,21]},
+    {id:"dispatch",who:"service-manager", name:"調度間",     en:"Dispatch", rect:[700,120,200,280], floor:"f-carpet",   spot:[[800,350]], door:[800,400], desk:[750,318,21]},
+    {id:"study",   who:"creative-director",name:"書房",      en:"Study",    rect:[900,120,240,280], floor:"f-oak",      spot:[[1012,322]], door:[1020,400], desk:[1010,262,21]},
+    {id:"studio",  who:"art-director",    name:"畫室",       en:"Studio",   rect:[1140,120,320,280], floor:"f-studio",  spot:[[1300,302]], door:[1300,400], desk:[1380,250,21]},
+    {id:"kitchen", who:"product-specialist",name:"廚房實驗台",en:"Kitchen Lab",rect:[140,450,260,250], floor:"f-lab",   spot:[[262,622]], door:[270,450], desk:[260,566,23]},
+    {id:"living",  who:"xiaochen",        name:"客廳",       en:"Living",   rect:[400,450,360,250], floor:"f-herring",  spot:[[532,556]], door:[580,450], desk:[530,505,21]},
+    {id:"tea",     who:"people-culture",  name:"茶室",       en:"Tea Room", rect:[760,450,180,250], floor:"f-tatami",   spot:[[850,640]], door:[850,450], desk:[850,570,9]},
+    {id:"work",    who:"programmer",      name:"工作室",     en:"Workroom", rect:[940,450,240,250], floor:"f-dark",     spot:[[1012,560],[1118,600]], door:[1060,450], desk:[1060,505,21]},
+    {id:"game",    who:"game-designer",   name:"遊戲間",     en:"Game Room",rect:[1180,450,280,250], floor:"f-plum",    spot:[[1330,618]], door:[1320,450], desk:[1265,595,17]},
+    {id:"deck",    who:"data-analyst",    name:"觀星露台",   en:"Stargazing",rect:[1463,363,120,334], floor:"f-deck",   spot:[[1524,520]], door:[1460,425], desk:[1525,577,17]},
+    {id:"hall",    who:null,              name:"走廊",       en:"",         rect:[140,400,1320,50], floor:"f-hall"},
+  ];
+  const R = Object.fromEntries(ROOMS.map(r => [r.id, r]));
+  const ROOM_OF = Object.fromEntries(ROOMS.filter(r => r.who).map(r => [r.who, r.id]));
+  /* 待命位置（泳池、沙灘；設計規格 2.3）。via＝從後門出來後繞泳池的路徑。順序＝慣用位置有人時順延的順序 */
+  const W_ = [450,762], E_ = [1112,762];
+  const POOL_SPOTS = {
+    lounger1:{p:[560,938], via:[W_,[450,938]], txt:"躺椅上打盹"},
+    lounger2:{p:[640,938], via:[W_,[450,938]], txt:"躺椅曬太陽"},
+    lounger3:{p:[944,938], via:[E_,[1112,938]], txt:"躺椅看書"},
+    lounger4:{p:[1024,938],via:[E_,[1112,938]], txt:"躺椅小憩"},
+    edge:    {p:[760,908], via:[W_,[450,908]], txt:"池邊泡腳"},
+    float:   {p:[900,842], via:[[900,768]], txt:"泳圈上漂"},
+    umbrella:{p:[1222,1006],via:[E_,[1112,1006]], txt:"陽傘下乘涼"},
+    hammock: {p:[316,1000],via:[W_,[400,1000]], txt:"吊床上晃"},
+    beach:   {p:[700,1030],via:[W_,[450,1030]], txt:"沙灘散步"},
+    deckchair:{p:[1180,812],via:[E_], txt:"池畔看海"},
+    sunbed:  {p:[420,860], via:[W_], txt:"池畔做日光浴"},
+    xcpool:  {p:[780,770], via:[], txt:"池邊迎接你"},
+  };
+  const SPOT_ORDER = ["lounger1","lounger2","lounger3","lounger4","edge","float","umbrella","hammock","beach","deckchair","sunbed"];
+  const BACKDOOR = [580,712], HALL_Y = 425;
+
+  /* ============================================================
+     純函式（node 測試也能用）
+     ============================================================ */
+  /* 待命的人 → 泳池位置：先用每人的慣用位置，有人了就照 SPOT_ORDER 順延；11 個位置用完就重複最後幾個（不會發生：現在 10 位＋小陳） */
+  function assignPool(ids, lead) {
+    const used = new Set(), out = {};
+    if (lead) { out[lead] = "xcpool"; used.add("xcpool"); }
+    for (const id of ids) {
+      if (id === lead) continue;
+      const pref = MEMBERS[id] && MEMBERS[id].pool;
+      let k = pref && pref !== "xcpool" && !used.has(pref) ? pref : SPOT_ORDER.find(s => !used.has(s));
+      if (!k) k = SPOT_ORDER[used.size % SPOT_ORDER.length];
+      used.add(k); out[id] = k;
+    }
+    return out;
+  }
+  /* world.js 的成員 → 房子要的外觀（設計規格 4 節） */
+  function memberLook(m) {
+    if (m.lead) return {s: m.place === "pool" ? "pool" : "lead", lead:true};
+    if (m.place === "pool") return {s:"pool"};
+    if (m.state === "decide") return {s:"decide"};
+    if (m.pill === "back") return {s:"back"};
+    if (m.live || m.bg) return {s:"work"};
+    return {s:"busy"};
+  }
+  function fromWorld(w, opts) {
+    const o = opts || {};
+    const md = (w && w.mode) || {};
+    const list = (w && w.members) || [];
+    const pool = list.filter(m => m.place === "pool").map(m => m.id);
+    const lead = list.find(m => m.lead && m.place === "pool");
+    const spots = assignPool(pool, lead ? lead.id : null);
+    const members = {};
+    for (const m of list) {
+      const look = memberLook(m);
+      members[m.id] = Object.assign(look, {
+        id: m.id, name: m.name, at: look.s === "pool" ? spots[m.id] : null, x2: +m.x2 || 0,
+        bg: m.bg ? (m.bgMin ? `背景執行・${dur(m.bgMin)}` : "背景執行中") : "", doing: m.doing || "", label: m.label || "",
+        back: m.back || "", known: !!ROOM_OF[m.id],
+      });
+    }
+    const counts = (w && w.counts) || {};
+    return { mode: md.night ? "night" : md.vacation ? "resort" : "day", meeting: !!md.meeting || !!o.meeting,
+             decide: +counts.decide || 0, red: +counts.red || 0, members };
+  }
+  function dur(min) { return min < 60 ? `${min} 分鐘` : `${Math.floor(min / 60)} 小時${min % 60 ? ` ${min % 60} 分` : ""}`; }
+  /* 交棒事件 → 四種動畫（設計規格 4.2）：交辦／回報／審核通過（含卓倫交辦、卓倫決定）＝一般；退回修改＝退回；
+     提交卓倫（或任何交給卓倫）＝交給卓倫；被叫回（tray）＝叫回待命的人。認不得的類型回傳 null（不播） */
+  const NORMAL = ["交辦", "卓倫交辦", "回報", "審核通過", "卓倫決定"];
+  function handoffKind(ev) {
+    if (!ev || !ev.from || !ev.to || ev.from === ev.to) return null;
+    if (ev.to === CHOLUN) return "cholun";
+    if (ev.type === "退回修改") return "back";
+    if (ev.type === "提交卓倫") return "cholun";
+    if (ev.tray && ["交辦", "卓倫交辦"].includes(ev.type)) return "call";
+    if (NORMAL.includes(ev.type)) return "normal";
+    return null;
+  }
+  const evKey = ev => `${ev.at}|${ev.from}|${ev.to}|${ev.type}`;
+  /* 該播哪幾則：剛剛（fresh）、認得的種類、這台裝置還沒播過。第一次打開只播最新一則（其他記成播過）；之後最多 3 則、舊的先播 */
+  function pickNew(evs, played, first) {
+    const cand = (evs || []).filter(e => e && e.fresh && handoffKind(e) && !played.has(evKey(e)));
+    cand.sort((a, b) => a.at - b.at);
+    const skip = first ? cand.slice(0, -1) : cand.slice(0, Math.max(0, cand.length - 3));
+    const play = first ? cand.slice(-1) : cand.slice(-3);
+    return { play, skip };
+  }
+
+  const api = { MEMBERS, ROOMS, POOL_SPOTS, SPOT_ORDER, ROOM_OF, assignPool, memberLook, fromWorld, handoffKind, pickNew, evKey };
+  if (typeof document === "undefined") {   // node 測試：只要純函式
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+    return;
+  }
+
+  /* ============================================================
+     畫面（瀏覽器）：場景建構照原型（下面 el() 到 ensureDecal() 一段是原型原封不動搬過來的）
+     ============================================================ */
+  let CSS_TEXT = "";
+  let host = null, sr = null, house = null;
+
+  /* ===== 以下到 ensureDecal() 為原型原封不動（design/擬人世界-房子/index.html 場景建構） ===== */
+const el = (cls, css, html="") => { const d = document.createElement("div"); if (cls) d.className = cls; if (css) d.style.cssText = css; if (html) d.innerHTML = html; return d; };
+const px = (x,y,w,h) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`;
+const WALL_H = 46, T_OUT = 10, T_IN = 6;
+
+/* 牆：水平或垂直一段（gaps＝門洞）。face 單面雙向（純色牆不必分內外） */
+function wall(parent, x1, y1, x2, y2, t, opt={}) {
+  const horiz = y1 === y2, L = horiz ? x2 - x1 : y2 - y1, h = opt.h ?? WALL_H;
+  const g = el("wall-g", `left:${x1}px;top:${y1}px;width:${L}px;height:0;transform:${horiz ? "" : "rotateZ(90deg)"};transform-origin:0 0`);
+  const cls = opt.cls || "face";
+  // 兩面（雙面各一片，背面隱藏，才能各自有內外裝飾與明暗）
+  g.appendChild(el(cls, px(0, t/2 - h, L, h) + `transform-origin:50% 100%;transform:rotateX(-90deg)` + (opt.cls==="glass" ? ";backface-visibility:visible" : "")));
+  if (opt.cls !== "glass") g.appendChild(el(cls, px(0, -t/2 - h, L, h) + `transform-origin:50% 100%;transform:rotateX(-90deg) rotateY(180deg);filter:none`));
+  if (!opt.noCap) g.appendChild(el(opt.capCls || "cap", px(0, -t/2, L, t) + `transform:translateZ(${h}px)`));
+  parent.appendChild(g);
+}
+function wallRun(parent, horiz, fixed, from, to, t, gaps=[], opt={}) {
+  let a = from;
+  for (const [g1, g2] of [...gaps].sort((p,q)=>p[0]-q[0])) {
+    if (g1 > a) horiz ? wall(parent, a, fixed, g1, fixed, t, opt) : wall(parent, fixed, a, fixed, g1, t, opt);
+    a = g2;
+  }
+  if (to > a) horiz ? wall(parent, a, fixed, to, fixed, t, opt) : wall(parent, fixed, a, fixed, to, t, opt);
+}
+/* 盒子（家具）：上面＋四個側面。top 可放 SVG；faces 可指定某一面的 class / HTML */
+function box(parent, x, y, w, d, h, o={}) {
+  const g = el("box", px(x, y, w, d) + `transform:translateZ(${o.z||0}px)` + (o.rot ? ` rotateZ(${o.rot}deg)` : "") + (o.tf ? " " + o.tf : ""));
+  const c = o.c || "c-wood", s = o.s || c + "-s";
+  const sides = [[0, d/2, w, "s"], [90, w/2, d, "w"], [180, d/2, w, "n"], [270, w/2, d, "e"]];
+  if (h > 8) for (const [a, dist, len, k] of sides) {
+    if (o.back && o.back.includes(k)) continue;             // 貼牆的那一面看不到
+    if (Math.min(w, d) <= 10 && len <= 10 && !(o.faces && o.faces[k])) continue;   // 薄板的兩端
+    const f = o.faces && o.faces[k];
+    const node = el("face " + (f && f.cls ? f.cls : s), px(w/2 - len/2, d/2 - h, len, h) + `transform-origin:50% 100%;transform:rotateZ(${a}deg) translateY(${dist}px) rotateX(-90deg)`, f && f.html || "");
+    g.appendChild(node);
+  }
+  g.appendChild(el("top " + (o.topCls || c), `transform:translateZ(${h}px)` + (o.round ? `;border-radius:${o.round}px` : ""), o.top || ""));
+  parent.appendChild(g);
+  return g;
+}
+/* 立板：一片站著的面（螢幕、白板、畫布）。dir＝面朝哪一邊；back＝背面樣式 */
+function plane(parent, x, y, len, h, o={}) {
+  const a = {s:0, w:90, n:180, e:270}[o.dir || "s"];
+  const g = el("box", `left:${x}px;top:${y}px;width:0;height:0;transform:translateZ(${o.z||0}px)` + (o.tilt ? ` rotateZ(${o.tilt}deg)` : ""));
+  g.appendChild(el("face " + (o.cls || "c-white"), px(-len/2, -h, len, h) + `transform-origin:50% 100%;transform:rotateZ(${a}deg) translateY(1px) rotateX(-90deg)`, o.html || ""));
+  g.appendChild(el("face " + (o.back || "c-dark"), px(-len/2, -h, len, h) + `transform-origin:50% 100%;transform:rotateZ(${a+180}deg) translateY(1px) rotateX(-90deg)`));
+  // 頂邊（俯看時看得到的輪廓）
+  g.appendChild(el("top " + (o.capCls || (o.cls === "screen" ? "c-dark" : o.back || "c-dark")), px(-len/2, -2.5, len, 5) + `transform:rotateZ(${a}deg) translateZ(${h}px)`));
+  // 螢幕：前方地面／桌面的光（亮燈時出現，俯看也認得出是螢幕）
+  if (o.cls === "screen") g.appendChild(el("glowdot", px(-len*.6, 0, len*1.2, len*.7) + `transform:rotateZ(${a}deg) translateZ(.8px);border-radius:0 0 50% 50%;background:radial-gradient(60% 90% at 50% 0,rgba(120,210,255,.7),rgba(120,210,255,0) 75%)`));
+  parent.appendChild(g);
+  return g;
+}
+function trunk(parent, x, y, h) {
+  const g = el("box", `left:${x}px;top:${y}px;width:0;height:0`);
+  for (const a of [0, 90]) g.appendChild(el("face c-dwood-s", px(-3, -h, 6, h) + `transform-origin:50% 100%;transform:rotateZ(${a}deg) rotateX(-90deg);backface-visibility:visible;background:linear-gradient(90deg,#7A5A33,#9A7448)`));
+  parent.appendChild(g);
+}
+function flat(parent, x, y, w, d, o={}) {
+  const fl = parent.querySelector && parent.dataset.room && parent.querySelector(":scope > .floor");
+  if (fl && (o.z ?? 1.5) <= 2 && !o.rot) {   // 地面上的東西併進地板（同一層，省 3D 圖層）
+    const r = R[parent.dataset.room].rect;
+    const n = el(o.cls || "", px(x - r[0], y - r[1], w, d) + (o.css || ""), o.html || "");
+    fl.appendChild(n); return n;
+  }
+  const n = el((o.cls || "") , px(x, y, w, d) + `transform:translateZ(${o.z ?? 1.5}px)` + (o.rot ? ` rotateZ(${o.rot}deg)` : "") + (o.css || ""), o.html || "");
+  parent.appendChild(n); return n;
+}
+const svg = (w, d, inner) => `<svg viewBox="0 0 ${w} ${d}" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
+
+/* ---------- 頂面圖樣（俯看要認得出輪廓） ---------- */
+const T = {
+  wood:(w,d,c="#C99D69",c2="#B48650") => `<rect width="${w}" height="${d}" fill="${c}"/>` + Array.from({length:Math.floor(d/6)},(_,i)=>`<line x1="0" x2="${w}" y1="${i*6+3}" y2="${i*6+3}" stroke="${c2}" stroke-width=".6" opacity=".55"/>`).join(""),
+  code:(w,h) => { const cols=["#7EE0FF","#FFB86C","#C792EA","#9EE493","#F78C9C"]; let s=`<rect width="${w}" height="${h}" fill="#141827"/>`;
+    for (let i=0;i<Math.floor((h-4)/3.2);i++){ const ind=(i%4)*3+2, len=6+((i*37)%17)*1.4; s+=`<rect x="${ind}" y="${3+i*3.2}" width="${Math.min(len,w-ind-2)}" height="1.6" rx=".8" fill="${cols[i%5]}"/>`; } return s; },
+  books:(w,h) => { const c=["#B5473A","#2F5D8C","#D9A441","#4E7D5B","#7B4C8E","#C8643B","#2B3A55","#E2D3B5"]; let s=`<rect width="${w}" height="${h}" fill="#6B4A2E"/>`, x=2, k=0;
+    for (let row=0; row<3; row++){ x=2; const y0=2+row*(h-2)/3, hh=(h-2)/3-2; while(x<w-4){ const bw=3+(k*7)%4; s+=`<rect x="${x}" y="${y0+((k*3)%4)}" width="${bw}" height="${hh-((k*3)%4)}" fill="${c[k%8]}"/>`; x+=bw+0.6; k++; } }
+    return s; },
+};
+
+function buildScene() {
+  const H = house;
+  // 地面與戶外
+  H.appendChild(el("ground"));
+  H.appendChild(el("street")); H.appendChild(el("walk")); H.appendChild(el("drive")); H.appendChild(el("path"));
+  H.appendChild(el("slab"));
+  H.appendChild(el("backdeck"));
+  H.appendChild(el("pooldeck"));
+  H.appendChild(el("pool"));
+  for (const y of [1140,1176,1220]) H.appendChild(el("wave", `top:${y}px;animation-duration:${6 + (y%7)}s`));
+  // 前院樹籬
+  for (const [x,w] of [[560,140],[720,170],[910,200],[1130,180],[1330,130]]) H.appendChild(el("hedge", px(x, 88, w, 20)));
+  // 樹（樹冠＋樹蔭）
+  const tree = (x,y,r,palm) => { H.appendChild(el("shadow", px(x - r*1.1 + 10, y - r*0.6 + 8, r*2.2, r*1.4) + "transform:translateZ(.7px)"));
+    trunk(H, x, y, palm?84:64);
+    H.appendChild(el(palm ? "palm" : "canopy", px(x - r, y - r, r*2, r*2) + `transform:translateZ(${palm?86:66}px)`)); };
+  tree(80, 230, 46); tree(70, 560, 40); tree(1560, 200, 36); tree(260, 960, 44, true); tree(380, 1010, 40, true); tree(1300, 960, 46, true); tree(1440, 1010, 40, true);
+  // 吊床（兩棵椰子樹間）
+  flat(H, 268, 990, 110, 14, {z:18, css:"border-radius:7px;background:repeating-linear-gradient(90deg,#E86A5A 0 8px,#F6E2C0 8px 16px);box-shadow:0 10px 10px -6px rgba(0,0,0,.25)"});
+  // 躺椅
+  for (const x of [530,610,914,994]) box(H, x, 916, 58, 40, 6, {c:"c-white", top:svg(58,40,`<rect width="58" height="40" fill="#F4F1EA"/><rect x="2" y="2" width="22" height="36" rx="4" fill="#3FB5BD"/><rect x="26" y="2" width="30" height="36" rx="4" fill="#2FA3A8" opacity=".85"/>`)});
+  box(H, 1150, 790, 60, 40, 6, {c:"c-white", top:svg(60,40,`<rect width="60" height="40" fill="#F4F1EA"/><rect x="3" y="3" width="54" height="34" rx="5" fill="#F4A261"/>`)});
+  box(H, 392, 840, 56, 40, 6, {c:"c-white", top:svg(56,40,`<rect width="56" height="40" fill="#F4F1EA"/><rect x="3" y="3" width="50" height="34" rx="5" fill="#E9C46A"/>`)});
+  // 陽傘
+  box(H, 1220, 1004, 4, 4, 70, {c:"c-white"});
+  H.appendChild(el("", px(1180, 964, 84, 84) + "border-radius:50%;transform:translateZ(72px);background:conic-gradient(#E76F51 0 45deg,#FFF6E6 0 90deg,#E76F51 0 135deg,#FFF6E6 0 180deg,#E76F51 0 225deg,#FFF6E6 0 270deg,#E76F51 0 315deg,#FFF6E6 0);box-shadow:0 0 0 2px rgba(0,0,0,.06)"));
+  H.appendChild(el("shadow", px(1170, 990, 100, 60) + "transform:translateZ(.7px)"));
+  // 泳圈（平日 1 個；度假多幾個）
+  flat(H, 878, 822, 44, 44, {z:2, css:"border-radius:50%;background:radial-gradient(circle,transparent 9px,#FF7A9A 10px,#FF7A9A 15px,#fff 15px,#fff 17px,#FF7A9A 17px 21px,transparent 22px)"});
+  flat(H, 560, 820, 40, 40, {z:2, cls:"vac", css:"border-radius:50%;background:radial-gradient(circle,transparent 8px,#FFD166 9px 19px,transparent 20px)"});
+  flat(H, 1010, 836, 52, 26, {z:2, cls:"vac", css:"border-radius:13px;background:linear-gradient(90deg,#7BDFF2,#B2F7EF)"});
+  flat(H, 660, 1050, 22, 22, {z:10, cls:"vac", css:"border-radius:50%;background:conic-gradient(#E63946 0 25%,#fff 0 50%,#457B9D 0 75%,#F1C453 0)"});
+  flat(H, 440, 1000, 70, 30, {z:1, cls:"vac", css:"border-radius:4px;background:repeating-linear-gradient(90deg,#2A9D8F 0 10px,#F4F1DE 10px 20px)"});
+  // 門廊與卓倫的信箱
+  flat(H, 420, 96, 80, 24, {z:2, css:"background:#D9CDB8;border-radius:3px"});
+  box(H, 503, 92, 4, 4, 26, {c:"c-dark"});
+  box(H, 496, 82, 18, 14, 10, {z:26, c:"c-dark", top:svg(18,14,`<rect width="18" height="14" rx="3" fill="#2A2D38"/><rect x="3" y="5" width="12" height="4" rx="2" fill="#F4C76B"/>`)});
+  plane(H, 516, 84, 10, 14, {z:30, dir:"e", cls:"c-rose", back:"c-rose-s"});   // 信箱旗子（有信時豎起）
+
+  // 房間地板
+  for (const r of ROOMS) {
+    const g = el("rm", "", ""); g.dataset.room = r.id; r.g = g;
+    const [x,y,w,h] = r.rect;
+    const f = el("floor " + r.floor, px(x, y, w, h)); f.dataset.room = r.id;
+    if (["garage","work","hall"].includes(r.id)) f.appendChild(document.createElement("i"));
+    g.appendChild(f);
+    house.appendChild(g);
+  }
+  furnish();
+  buildWindows();
+  // 牆（外牆 10、內牆 6；門洞）
+  const WG = el("walls", "left:0;top:0"); house.appendChild(WG);
+  wallRun(WG, true, 120, 140, 1460, T_OUT, [[165,375],[436,484],[560,660],[740,860],[960,1080],[1170,1240]]);   // 北外牆：車庫門、正門、四扇窗
+  for (const [a,b] of [[560,660],[740,860],[960,1080],[1170,1240]]) wall(WG, a, 120, b, 120, 3, {cls:"glass", noCap:true});
+  wall(WG, 165, 120, 375, 120, 4, {cls:"garagedoor", h:WALL_H-4, noCap:false});             // 車庫捲門（半開，稍矮）
+  wallRun(WG, true, 700, 140, 1460, T_OUT, [[300,340],[470,690],[790,910],[990,1130],[1226,1414]]);  // 南外牆：後門、客廳落地窗、各房窗
+  for (const [a,b] of [[790,910],[990,1130],[1226,1414],[470,690]]) wall(WG, a, 700, b, 700, 3, {cls:"glass", h:WALL_H, noCap:true});
+  wallRun(WG, false, 140, 120, 700, T_OUT, [[220,320],[520,620]]);                          // 西外牆（兩扇窗）
+  for (const [a,b] of [[220,320],[520,620]]) wall(WG, 140, a, 140, b, 3, {cls:"glass", noCap:true});
+  wallRun(WG, false, 1460, 120, 700, T_OUT, [[404,446],[180,330],[520,660]]);                // 東外牆：通露台的門＋窗
+  for (const [a,b] of [[180,330],[520,660]]) wall(WG, 1460, a, 1460, b, 3, {cls:"glass", noCap:true});
+  wallRun(WG, true, 400, 140, 1460, T_IN, [[250,290],[400,520],[590,630],[780,820],[1000,1040],[1280,1320]]);   // 走廊北牆
+  wallRun(WG, true, 450, 140, 1460, T_IN, [[250,290],[430,730],[830,870],[1040,1080],[1300,1340]]);            // 走廊南牆
+  for (const x of [400,520,700,900,1140]) wall(WG, x, 120, x, 400, T_IN);                  // 前排隔間
+  for (const x of [400,760,940,1180]) wall(WG, x, 450, x, 700, T_IN);                       // 後排隔間
+  // 觀星露台欄杆（矮）
+  const rail = {h:18, cls:"rail", capCls:"railcap"};
+  wall(WG, 1460, 360, 1586, 360, 6, rail); wall(WG, 1586, 360, 1586, 700, 6, rail); wallRun(WG, true, 700, 1460, 1586, 6, [[1500,1544]], rail);
+  // 露台樓梯（往後院）
+  flat(house, 1500, 703, 44, 26, {z:.9, css:"background:repeating-linear-gradient(180deg,#B98B5E 0 6px,#8E6640 6px 8px);border-radius:2px"});
+  // 樓梯（玄關，8 階）
+  { const L = Math.hypot(176, 42), ang = Math.atan2(42, 176) * 180 / Math.PI;
+    house.appendChild(el("top", px(470, 352 - L, 44, L) + `transform-origin:50% 100%;transform:translateZ(4px) rotateX(${-ang}deg);background:repeating-linear-gradient(180deg,#D7AE7A 0 17px,#9A7046 17px 22px)`));
+    const sd = el("face c-wood-s", px(-88, -46, 176, 46) + `transform-origin:50% 100%;transform:rotateZ(90deg) rotateX(-90deg);clip-path:polygon(0 0,100% 82%,100% 100%,0 100%)`);
+    const g = el("box", "left:470px;top:264px;width:0;height:0"); g.appendChild(sd); house.appendChild(g); }
+}
+
+/* ---------- 深夜窗光：亮燈的房間窗戶透出暖黃光，窗外地面有一片光 ---------- */
+const WINDOWS = {   // 邊：s 南(y=700)、n 北(y=120)、w 西(x=140)、e 東(x=1460)
+  garage:[["w",220,320]], kitchen:[["w",520,620]], archive:[["n",560,660]], dispatch:[["n",740,860]], study:[["n",960,1080]],
+  studio:[["n",1170,1240],["e",180,330]], living:[["s",470,690]], tea:[["s",790,910]], work:[["s",990,1130]], game:[["s",1226,1414],["e",520,660]],
+};
+function buildWindows() {
+  const h = WALL_H - 10;
+  for (const [id, list] of Object.entries(WINDOWS)) for (const [side, a, b] of list) {
+    const g = R[id].g, L = b - a;
+    if (side === "s" || side === "n") {
+      const y = side === "s" ? 700 : 120;
+      g.appendChild(el("winglow", px(a, y - h, L, h) + `transform-origin:50% 100%;transform:translateZ(5px) rotateX(-90deg)`));
+      const sp = side === "s" ? [a - 10, 704, L + 20, 74, "180deg"] : [a - 10, 44, L + 20, 72, "0deg"];
+      g.appendChild(el("spill", px(sp[0], sp[1], sp[2], sp[3]) + `transform:translateZ(1.2px);border-radius:40%;background:linear-gradient(${sp[4]},rgba(255,206,120,.6),rgba(255,206,120,0))`));
+    } else {
+      const x = side === "w" ? 140 : 1460;
+      const w = el("box", `left:${x}px;top:${a}px;width:0;height:0;transform:rotateZ(90deg);transform-origin:0 0`);
+      w.appendChild(el("winglow", px(0, -h, L, h) + `transform-origin:50% 100%;transform:translateZ(5px) rotateX(-90deg)`));
+      g.appendChild(w);
+      const sp = side === "w" ? [62, a - 10, 74, L + 20, "270deg"] : [1464, a - 10, 74, L + 20, "90deg"];
+      g.appendChild(el("spill", px(sp[0], sp[1], sp[2], sp[3]) + `transform:translateZ(1.2px);border-radius:40%;background:linear-gradient(${sp[4]},rgba(255,206,120,.6),rgba(255,206,120,0))`));
+    }
+  }
+}
+
+/* ---------- 每間房的工作道具 ---------- */
+function furnish() {
+  const G = id => R[id].g;
+  // 車庫工作坊（工程師）：工具牆、工作台＋拆開的分析儀、零件盒、萬用電表、工作燈
+  { const g = G("garage");
+    box(g, 146, 150, 10, 200, 44, {back:"w", c:"c-metal", faces:{e:{cls:"c-white", html:svg(200,44,`<rect width="200" height="44" fill="#D8CDB5"/>${Array.from({length:60},(_,i)=>`<circle cx="${6+(i%20)*10}" cy="${6+Math.floor(i/20)*14}" r="1" fill="#A8977A"/>`).join("")}<rect x="14" y="8" width="4" height="26" rx="2" fill="#C0392B"/><rect x="11" y="6" width="10" height="5" rx="2" fill="#34495E"/><path d="M40 8l6 0 0 20-3 6-3-6z" fill="#E67E22"/><circle cx="70" cy="18" r="8" fill="none" stroke="#34495E" stroke-width="3"/><rect x="66" y="25" width="8" height="12" fill="#34495E"/><rect x="96" y="8" width="3" height="28" fill="#7F8C8D"/><rect x="92" y="6" width="11" height="5" fill="#2980B9"/><path d="M126 10h20v6h-8v18h-4V16h-8z" fill="#16A085"/><rect x="160" y="8" width="26" height="12" rx="3" fill="#F1C40F"/><rect x="170" y="20" width="6" height="16" fill="#2C3E50"/>`)}},
+      top:svg(10,200,`<rect width="10" height="200" fill="#8E98A4"/>${Array.from({length:9},(_,i)=>`<rect x="2" y="${10+i*21}" width="6" height="12" rx="1.5" fill="${["#C0392B","#E67E22","#2980B9","#16A085","#F1C40F","#34495E","#8E44AD","#C0392B","#E67E22"][i]}"/>`).join("")}`)});
+    box(g, 168, 196, 72, 130, 22, {c:"c-dwood", top:svg(72,130,T.wood(72,130,"#9C7247","#7E5A35"))});
+    // 拆開的分析儀模型
+    box(g, 176, 214, 56, 62, 18, {z:22, c:"c-white", top:svg(56,62,`<rect width="56" height="62" rx="3" fill="#F2F2EE"/><rect x="4" y="4" width="48" height="26" rx="2" fill="#2B3A55"/><circle cx="16" cy="17" r="8" fill="#5DADE2"/><circle cx="16" cy="17" r="3" fill="#F2F2EE"/><rect x="28" y="9" width="20" height="5" rx="1" fill="#F4D03F"/><rect x="28" y="17" width="20" height="5" rx="1" fill="#58D68D"/><rect x="4" y="34" width="22" height="24" rx="2" fill="#D5D8DC"/>${[0,1,2,3].map(i=>`<circle cx="${9+i*5}" cy="46" r="1.8" fill="#C0392B"/>`).join("")}<rect x="30" y="34" width="22" height="24" rx="2" fill="#AEB6BF"/><path d="M33 40h16M33 46h12M33 52h16" stroke="#566573" stroke-width="1.5"/>`)});
+    plane(g, 204, 214, 56, 22, {z:40, dir:"s", cls:"c-white", back:"c-white-s", tilt:0});   // 掀開的上蓋
+    // 萬用電表
+    box(g, 196, 290, 22, 30, 4, {z:22, c:"c-dark", top:svg(22,30,`<rect width="22" height="30" rx="3" fill="#F1C40F"/><rect x="3" y="3" width="16" height="9" rx="1" fill="#1B2631"/><text x="11" y="10.5" font-size="6" text-anchor="middle" fill="#7DFFB0" font-family="monospace">8.80</text><circle cx="11" cy="20" r="5" fill="#2C3E50"/><line x1="11" y1="20" x2="14" y2="17" stroke="#fff" stroke-width="1.2"/>`)});
+    // 工作燈
+    flat(g, 214, 192, 26, 26, {z:52, cls:"glowdot", css:"background:radial-gradient(circle,#FFF4C2,rgba(255,220,120,.6) 40%,rgba(255,220,120,0) 70%)"});
+    box(g, 224, 200, 6, 6, 30, {z:22, c:"c-dark"});
+    // 零件盒架
+    box(g, 312, 290, 80, 100, 34, {c:"c-metal", faces:{w:{cls:"c-metal", html:svg(100,34,Array.from({length:12},(_,i)=>`<rect x="${4+(i%4)*24}" y="${3+Math.floor(i/4)*10.5}" width="21" height="8" rx="1.5" fill="${["#E74C3C","#3498DB","#F1C40F","#2ECC71"][i%4]}"/>`).join(""))}},
+      top:svg(80,100,`<rect width="80" height="100" fill="#9AA3AE"/>${Array.from({length:12},(_,i)=>`<rect x="${4+(i%3)*25}" y="${4+Math.floor(i/3)*24}" width="22" height="20" rx="2" fill="${["#E74C3C","#3498DB","#F1C40F","#2ECC71"][i%4]}"/>`).join("")}`)});
+    // 地上的工具推車
+    box(g, 300, 160, 44, 30, 26, {c:"c-rose", s:"c-rose-s", top:svg(44,30,`<rect width="44" height="30" fill="#C0392B"/><rect x="4" y="4" width="36" height="22" rx="2" fill="#922B21"/><rect x="8" y="8" width="14" height="3" fill="#BDC3C7"/><rect x="8" y="14" width="22" height="3" fill="#BDC3C7"/>`)});
+  }
+  // 玄關：日記本（樓梯下小桌）、鞋櫃
+  { const g = G("foyer");
+    box(g, 410, 296, 40, 30, 20, {c:"c-wood", top:svg(40,30,T.wood(40,30) + `<rect x="7" y="6" width="26" height="18" rx="1.5" fill="#7A2E3A"/><rect x="9" y="7" width="11" height="16" fill="#FFF7E6"/><rect x="20" y="7" width="11" height="16" fill="#FFF1D6"/><path d="M11 10h7M11 13h7M11 16h5M22 10h7M22 13h6" stroke="#B9A88A" stroke-width=".8"/><rect x="25" y="5" width="2" height="9" fill="#D7263D"/>`)});
+    box(g, 406, 150, 24, 80, 24, {back:"w", c:"c-cream"});
+    flat(g, 420, 128, 60, 36, {css:"background:#8A3B2E;border-radius:3px;opacity:.85"});
+  }
+  // 檔案室（Auditor）：文件櫃、法規書架、放大鏡、稽核清單夾板
+  { const g = G("archive");
+    for (const x of [528,582,636]) box(g, x, 126, 50, 30, 40, {back:"n", c:"c-green", faces:{s:{cls:"c-green", html:svg(50,40,`<rect width="50" height="40" fill="#6E8C79"/>${[0,1,2].map(i=>`<rect x="3" y="${2+i*12.6}" width="44" height="11" rx="1" fill="#7C9A86" stroke="#4E6857" stroke-width=".6"/><rect x="20" y="${5+i*12.6}" width="10" height="2.5" rx="1" fill="#D5DBDB"/><rect x="21" y="${8.5+i*12.6}" width="8" height="2" fill="#F5F5F0"/>`).join("")}`)}},
+      top:svg(50,30,`<rect width="50" height="30" fill="#7C9A86"/><rect x="4" y="4" width="18" height="22" fill="#F5F0E6" transform="rotate(-6 13 15)"/><rect x="26" y="6" width="20" height="18" fill="#E8DCC6"/>`)});
+    box(g, 676, 170, 18, 170, 44, {back:"e", c:"c-dwood", faces:{w:{cls:"c-dwood", html:svg(170,44,T.books(170,44))}}, top:svg(18,170,`<rect width="18" height="170" fill="#6B4A2E"/>${Array.from({length:24},(_,i)=>`<rect x="2" y="${3+i*7}" width="14" height="6" fill="${["#7A2E3A","#2B3A55","#4E5D3A","#8B6B2E"][i%4]}"/>`).join("")}`)});
+    box(g, 552, 238, 100, 56, 21, {c:"c-dwood", top:svg(100,56,T.wood(100,56,"#8A6845","#6E5134") +
+      `<rect x="8" y="8" width="26" height="36" rx="2" fill="#A0784C"/><rect x="11" y="13" width="20" height="28" fill="#FFFDF5"/><rect x="15" y="6" width="12" height="5" rx="1.5" fill="#BDC3C7"/>${[0,1,2,3].map(i=>`<rect x="13" y="${16+i*6}" width="3" height="3" fill="none" stroke="#2E7D32" stroke-width=".8"/><path d="M13.6 ${17.5+i*6}l1 1 1.6-2" stroke="#2E7D32" stroke-width=".8" fill="none"/><rect x="18" y="${16.8+i*6}" width="11" height="1.4" fill="#9AA0A6"/>`).join("")}` +
+      `<rect x="44" y="12" width="30" height="22" rx="1" fill="#1F3A5F"/><rect x="58" y="12" width="2" height="22" fill="#C9A227"/><rect x="46" y="15" width="10" height="2" fill="#C9A227"/>` +
+      `<circle cx="84" cy="40" r="8" fill="rgba(200,230,255,.55)" stroke="#2C2C2C" stroke-width="2.4"/><rect x="88" y="45" width="10" height="3.4" rx="1.6" fill="#5D4037" transform="rotate(40 88 45)"/>`)});
+    flat(g, 586, 300, 40, 26, {css:"background:#2B2A3A;border-radius:6px"});   // 椅子
+  }
+  // 調度間（Service主管）：排班看板、台灣地圖釘派工點、電話與耳機
+  { const g = G("dispatch");
+    box(g, 712, 126, 150, 10, 42, {back:"n", c:"c-white", faces:{s:{cls:"c-white", html:svg(150,42,`<rect width="150" height="42" fill="#FBFBF8" stroke="#9AA3AE" stroke-width="2"/>${Array.from({length:5},(_,r)=>`<line x1="20" x2="148" y1="${7+r*7}" y2="${7+r*7}" stroke="#D5D8DC" stroke-width=".6"/><rect x="3" y="${7+r*7-5}" width="14" height="4" fill="#5D6D7E"/>`).join("")}${[[22,2,30,"#3498DB"],[56,2,40,"#2ECC71"],[24,9,50,"#E67E22"],[80,9,30,"#3498DB"],[40,16,44,"#9B59B6"],[90,16,30,"#2ECC71"],[22,23,60,"#3498DB"],[30,30,34,"#E74C3C"],[70,30,50,"#2ECC71"]].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="5" rx="1" fill="${c}"/>`).join("")}`)}},
+      top:svg(150,10,`<rect width="150" height="10" fill="#EAECEE"/>${Array.from({length:14},(_,i)=>`<rect x="${4+i*10.5}" y="3" width="7" height="4" fill="${["#3498DB","#2ECC71","#E67E22","#9B59B6"][i%4]}"/>`).join("")}`)});
+    // 台灣地圖桌
+    box(g, 744, 176, 100, 120, 18, {c:"c-wood", top:svg(100,120,`<rect width="100" height="120" fill="#BFD7E6"/><path d="M60 8C70 10 72 20 70 32C69 46 66 60 62 74C58 88 52 102 46 112C42 104 38 94 36 82C33 68 32 54 36 40C40 26 48 12 60 8Z" fill="#E9E0C9" stroke="#8C7A57" stroke-width="1.2"/>${[[60,18],[54,40],[44,64],[50,92],[64,30],[40,80]].map(([x,y],i)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-6}" stroke="#555" stroke-width=".8"/><circle cx="${x}" cy="${y-7}" r="2.6" fill="${i%3===0?"#D7263D":i%3===1?"#F39C12":"#2E86C1"}"/>`).join("")}`)});
+    for (const [x,y,c] of [[790,166,"#D7263D"],[770,206,"#F39C12"],[800,250,"#2E86C1"]]) box(g, x, y, 4, 4, 10, {z:18, c:"c-rose", top:`<div style="position:absolute;inset:-3px;border-radius:50%;background:${c}"></div>`});
+    // 桌子＋電話＋耳機
+    box(g, 712, 300, 76, 40, 21, {c:"c-wood", top:svg(76,40,T.wood(76,40) + `<rect x="6" y="8" width="22" height="24" rx="4" fill="#2C3E50"/><rect x="8" y="10" width="18" height="6" rx="3" fill="#1B2631"/>${[0,1,2,3,4,5].map(i=>`<rect x="${9+(i%3)*5.5}" y="${19+Math.floor(i/3)*5}" width="4" height="3.4" rx="1" fill="#AEB6BF"/>`).join("")}<path d="M42 26a10 10 0 0 1 20 0" fill="none" stroke="#1B2631" stroke-width="3"/><rect x="39" y="23" width="7" height="10" rx="3" fill="#E74C3C"/><rect x="58" y="23" width="7" height="10" rx="3" fill="#E74C3C"/><path d="M45 32q6 6 12 2" stroke="#1B2631" stroke-width="1.4" fill="none"/>`)});
+    flat(g, 732, 342, 32, 24, {css:"background:#2B2A3A;border-radius:6px"});
+  }
+  // 書房（創意總監）：書牆、軟木板與便利貼、打字機、靈感燈
+  { const g = G("study");
+    box(g, 906, 126, 228, 18, 44, {back:"n", c:"c-dwood", faces:{s:{cls:"c-dwood", html:svg(228,44,T.books(228,44))}}, top:svg(228,18,`<rect width="228" height="18" fill="#6B4A2E"/>${Array.from({length:40},(_,i)=>`<rect x="${3+i*5.6}" y="${2+(i*3)%5}" width="4.4" height="${12-(i*3)%5}" fill="${["#B5473A","#2F5D8C","#D9A441","#4E7D5B","#7B4C8E","#C8643B"][i%6]}"/>`).join("")}`)});
+    // 軟木板（立在書桌旁，俯看是貼滿便利貼的板子）
+    box(g, 1110, 180, 22, 120, 40, {c:"c-wood", faces:{w:{cls:"c-wood", html:svg(120,40,`<rect width="120" height="40" fill="#C49A6C"/>${Array.from({length:14},(_,i)=>`<rect x="${4+(i%7)*16.5}" y="${3+Math.floor(i/7)*18}" width="12" height="12" fill="${["#FFE66D","#FF9F9F","#9BE3C8","#A0C4FF","#FFD6A5"][i%5]}" transform="rotate(${(i%3-1)*6} ${10+(i%7)*16.5} ${9+Math.floor(i/7)*18})"/>`).join("")}`)}},
+      top:svg(22,120,`<rect width="22" height="120" fill="#C49A6C"/>${Array.from({length:10},(_,i)=>`<rect x="${3+(i%2)*9}" y="${4+Math.floor(i/2)*23}" width="8" height="8" fill="${["#FFE66D","#FF9F9F","#9BE3C8","#A0C4FF","#FFD6A5"][i%5]}"/>`).join("")}`)});
+    box(g, 956, 236, 108, 54, 21, {c:"c-wood", top:svg(108,54,T.wood(108,54,"#B6824E","#9A6B3E") +
+      `<rect x="34" y="12" width="40" height="30" rx="5" fill="#2E3440"/><rect x="40" y="4" width="28" height="12" fill="#FFFDF7" stroke="#D8D2C4" stroke-width=".6"/><path d="M43 8h20M43 11h16" stroke="#9AA0A6" stroke-width=".8"/>${Array.from({length:18},(_,i)=>`<circle cx="${40+(i%9)*3.6}" cy="${26+Math.floor(i/9)*5}" r="1.3" fill="#E5E5E5"/>`).join("")}<rect x="40" y="36" width="28" height="3" rx="1.5" fill="#5E6575"/>` +
+      `<rect x="80" y="14" width="20" height="26" rx="1.5" fill="#F7E7C6" transform="rotate(8 90 27)"/><path d="M83 20h13M83 24h11M83 28h13" stroke="#B8A27A" stroke-width=".7" transform="rotate(8 90 27)"/>` +
+      `<rect x="8" y="10" width="11" height="11" fill="#FFE66D" transform="rotate(-8 13 15)"/><rect x="10" y="26" width="11" height="11" fill="#FF9F9F" transform="rotate(6 15 31)"/>` +
+      `<circle cx="18" cy="44" r="5" fill="#E8C468"/>`)});
+    flat(g, 960, 266, 30, 30, {z:21.6, cls:"lamp", css:"border-radius:50%;background:radial-gradient(circle,#FFF6C8,rgba(255,226,120,.75) 35%,rgba(255,226,120,0) 70%)"});   // 靈感燈光
+    box(g, 970, 240, 6, 6, 26, {z:21, c:"c-dark"});
+    flat(g, 950, 312, 120, 70, {css:"border-radius:40px;background:radial-gradient(#8E3B46,#7A2E3A);opacity:.85"});   // 地毯
+    box(g, 1040, 330, 50, 46, 14, {c:"c-sofa", round:10});   // 閱讀椅
+  }
+  // 畫室（美術總監）：畫架、繪圖板與螢幕、色票牆、顏料桌
+  { const g = G("studio");
+    // 色票牆
+    box(g, 1252, 126, 196, 8, 40, {back:"n", c:"c-white", faces:{s:{cls:"c-white", html:svg(196,40,Array.from({length:28},(_,i)=>`<rect x="${3+(i%14)*13.8}" y="${3+Math.floor(i/14)*18}" width="11" height="15" rx="1.5" fill="hsl(${i*13},${55+(i%3)*12}%,${50+(i%4)*7}%)"/>`).join(""))}},
+      top:svg(196,8,Array.from({length:28},(_,i)=>`<rect x="${i*7}" y="1" width="6.4" height="6" fill="hsl(${i*13},60%,55%)"/>`).join(""))});
+    // 畫架（三腳＋畫布）
+    flat(g, 1176, 196, 70, 36, {html:svg(70,36,`<path d="M35 4 6 34M35 4 64 34M35 4 35 34" stroke="#8B5E34" stroke-width="3" stroke-linecap="round"/>`)});
+    plane(g, 1211, 212, 62, 48, {z:14, dir:"s", cls:"c-white", back:"c-wood", html:svg(62,48,`<rect width="62" height="48" fill="#FFF9EE"/><circle cx="20" cy="18" r="11" fill="#F4A261"/><path d="M0 48 L18 28 L30 38 L44 22 L62 40 V48Z" fill="#2A9D8F"/><path d="M0 48 L24 34 L40 44 L62 32 V48Z" fill="#264653" opacity=".85"/><rect x="40" y="6" width="14" height="10" fill="#E9C46A" opacity=".8"/>`)});
+    box(g, 1180, 230, 62, 6, 14, {c:"c-wood"});
+    // 繪圖桌：螢幕＋繪圖板
+    box(g, 1330, 226, 112, 52, 21, {c:"c-white", top:svg(112,52,`<rect width="112" height="52" fill="#F4F1EA"/><rect x="34" y="22" width="44" height="26" rx="3" fill="#2B2D3A"/><rect x="38" y="25" width="36" height="20" rx="1.5" fill="#3B3F52"/><path d="M84 40l18-20" stroke="#1D1B2E" stroke-width="2.4" stroke-linecap="round"/><circle cx="102" cy="20" r="1.6" fill="#8656D1"/><rect x="8" y="30" width="20" height="14" rx="2" fill="#E9E4DA"/>`)});
+    plane(g, 1386, 236, 64, 36, {z:21, dir:"s", cls:"screen", html:svg(64,36,`<rect width="64" height="36" fill="#F7F3EC"/><rect x="4" y="4" width="26" height="28" rx="2" fill="#8656D1" opacity=".85"/><rect x="34" y="4" width="26" height="12" rx="2" fill="#F4A261"/><rect x="34" y="20" width="26" height="12" rx="2" fill="#2FB4B8"/><circle cx="17" cy="14" r="6" fill="#FFDF94"/>`)});
+    // 顏料桌
+    box(g, 1160, 300, 92, 56, 18, {c:"c-wood", top:svg(92,56,T.wood(92,56,"#D9C3A0","#C5AC86") +
+      `<path d="M10 12c10-8 30-6 34 6 3 10-6 9-6 15 0 7-14 9-22 5-9-5-14-17-6-26z" fill="#F3E2C4" stroke="#B49468" stroke-width=".8"/>${[["#E63946",18,16],["#F4A261",28,13],["#2A9D8F",36,20],["#457B9D",20,28],["#8656D1",30,30]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${c}"/>`).join("")}` +
+      `${[0,1,2,3].map(i=>`<rect x="${54+i*8}" y="10" width="6" height="12" rx="1.5" fill="${["#E63946","#2A9D8F","#E9C46A","#457B9D"][i]}"/>`).join("")}<rect x="56" y="30" width="26" height="16" rx="3" fill="#C9D6DF"/>${[0,1,2,3].map(i=>`<line x1="${59+i*6}" y1="26" x2="${61+i*6}" y2="44" stroke="#5D4037" stroke-width="1.6"/>`).join("")}`)});
+    flat(g, 1360, 300, 70, 50, {css:"border-radius:50%;background:radial-gradient(#E8DDF7,#D5C4EF);opacity:.8"});
+    flat(g, 1400, 160, 44, 44, {z:1.4, cls:"lamp", css:"background:linear-gradient(135deg,rgba(255,255,240,.0),rgba(255,250,220,.65));"});  // 天窗光
+  }
+  // 廚房實驗台（產品專員）：實驗台、試管架與試劑瓶、檢體盒、簡報小白板
+  { const g = G("kitchen");
+    box(g, 146, 470, 30, 160, 22, {back:"w", c:"c-white", top:svg(30,160,`<rect width="30" height="160" fill="#E9EEF0"/><rect x="5" y="30" width="20" height="26" rx="4" fill="#B8C4CC"/><circle cx="15" cy="43" r="3" fill="#7F8C8D"/>${[0,1,2,3].map(i=>`<circle cx="${9+(i%2)*12}" cy="${90+Math.floor(i/2)*14}" r="5" fill="#2C3E50"/><circle cx="${9+(i%2)*12}" cy="${90+Math.floor(i/2)*14}" r="2.4" fill="#7F8C8D"/>`).join("")}`)});
+    box(g, 146, 636, 34, 56, 44, {back:"ws", c:"c-white", top:svg(34,56,`<rect width="34" height="56" fill="#E9EEF0"/><rect x="30" y="8" width="2" height="40" fill="#AEB6BF"/>`)});  // 冰箱
+    box(g, 196, 536, 132, 60, 23, {c:"c-white", top:svg(132,60,`<rect width="132" height="60" fill="#FAFBFA" stroke="#C8D0CE" stroke-width="1"/>` +
+      `<rect x="8" y="8" width="44" height="18" rx="2" fill="#AEB6BF"/>${Array.from({length:8},(_,i)=>`<circle cx="${12+i*5.2}" cy="17" r="2.2" fill="${["#E74C3C","#F1C40F","#9B59B6","#3498DB","#E74C3C","#2ECC71","#F39C12","#3498DB"][i]}"/>`).join("")}` +
+      `${[[64,14,"#2E86C1"],[76,12,"#7D3C98"],[88,15,"#D35400"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${c}" opacity=".85"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff" opacity=".8"/>`).join("")}` +
+      `<rect x="8" y="34" width="40" height="20" rx="2" fill="#FDFEFE" stroke="#5DADE2" stroke-width="1.4"/>${Array.from({length:10},(_,i)=>`<circle cx="${13+(i%5)*7.5}" cy="${39+Math.floor(i/5)*9}" r="2.4" fill="${i%3?"#F5B7B1":"#F9E79F"}"/>`).join("")}` +
+      `<rect x="60" y="32" width="30" height="22" rx="3" fill="#D6EAF8"/><circle cx="75" cy="43" r="7" fill="none" stroke="#2874A6" stroke-width="1.6"/><rect x="98" y="10" width="26" height="40" rx="3" fill="#E8F6F3"/><path d="M102 18h18M102 24h14M102 30h18" stroke="#76D7C4" stroke-width="1.4"/>`)});
+    plane(g, 352, 610, 54, 40, {z:6, dir:"w", cls:"c-white", back:"c-white-s", html:svg(54,40,`<rect width="54" height="40" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="2"/><rect x="8" y="22" width="7" height="12" fill="#0C8470"/><rect x="19" y="16" width="7" height="18" fill="#0C8470"/><rect x="30" y="10" width="7" height="24" fill="#F4A261"/><path d="M6 8h18" stroke="#2C3E50" stroke-width="2"/>`)});
+    flat(g, 340, 586, 26, 48, {html:svg(26,48,`<path d="M13 4 3 44M13 4 23 44" stroke="#7F8C8D" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="0" width="4" height="48" fill="#FFF" stroke="#9AA3AE"/>`)});
+  }
+  // 客廳（小陳）：審核桌、印章與印泥、待審文件盤、迎接沙發、照片牆
+  { const g = G("living");
+    box(g, 466, 478, 132, 54, 21, {c:"c-wood", top:svg(132,54,T.wood(132,54,"#C9A16E","#B08654") +
+      `<rect x="8" y="8" width="34" height="38" rx="3" fill="#8D6E63"/><rect x="11" y="12" width="28" height="30" fill="#FFFDF5"/><rect x="13" y="10" width="28" height="30" fill="#FFF9EC" stroke="#D8CFBE" stroke-width=".6"/><rect x="15" y="8" width="28" height="30" fill="#FFFFFF" stroke="#D8CFBE" stroke-width=".6"/><path d="M19 14h18M19 18h14M19 22h18" stroke="#B5ADA0" stroke-width=".8"/>` +
+      `<rect x="54" y="14" width="30" height="34" fill="#FFFFFF" stroke="#D8CFBE" stroke-width=".6" transform="rotate(-4 69 31)"/><circle cx="72" cy="36" r="7" fill="none" stroke="#2E9E5B" stroke-width="2"/><text x="72" y="39" font-size="7" text-anchor="middle" fill="#2E9E5B" font-weight="700">核</text>` +
+      `<rect x="94" y="10" width="20" height="14" rx="3" fill="#2C2C2C"/><rect x="96" y="12" width="16" height="10" rx="2" fill="#C0392B"/><rect x="100" y="30" width="10" height="16" rx="2" fill="#6D4C41"/><circle cx="105" cy="30" r="5.5" fill="#8D6E63"/><circle cx="120" cy="40" r="5" fill="#E8C9A6"/>`)});
+    flat(g, 506, 538, 32, 26, {css:"background:#D9567A;border-radius:6px"});   // 小陳的椅子
+    flat(g, 574, 552, 170, 120, {css:"border-radius:14px;background:radial-gradient(#F6EEDF,#EADDC6);box-shadow:inset 0 0 0 3px #E0CFB0"});  // 地毯
+    // 迎接沙發（L 型，面向後院）
+    box(g, 590, 520, 150, 34, 16, {c:"c-sofa", round:8});
+    box(g, 590, 520, 150, 10, 30, {back:"s", c:"c-sofa"});
+    box(g, 706, 554, 34, 80, 16, {c:"c-sofa", round:8});
+    for (const [x,y,c] of [[606,528,"#D9567A"],[716,566,"#2FB4B8"],[650,528,"#F4C76B"]]) box(g, x, y, 20, 16, 6, {z:16, c:"c-rose", top:`<div style="position:absolute;inset:0;border-radius:5px;background:${c}"></div>`});
+    box(g, 612, 584, 76, 44, 12, {c:"c-wood", round:6, top:svg(76,44,T.wood(76,44) + `<circle cx="20" cy="22" r="7" fill="#fff"/><circle cx="20" cy="22" r="4.5" fill="#8B5A2B"/><rect x="38" y="12" width="26" height="20" rx="2" fill="#F0E6D2"/><circle cx="58" cy="34" r="5" fill="#7FB069"/>`)});
+    // 照片牆（西牆）＝專案入口
+    box(g, 404, 476, 10, 200, 40, {back:"w", c:"c-white", faces:{e:{cls:"c-white", html:svg(200,40,`<rect width="200" height="40" fill="#F3EDE2"/>${Array.from({length:9},(_,i)=>`<g transform="rotate(${(i%2?3:-3)} ${14+i*21} 20)"><rect x="${5+i*21}" y="${6+(i%2)*4}" width="18" height="22" fill="#fff" stroke="#DDD3C3" stroke-width=".6"/><rect x="${7+i*21}" y="${8+(i%2)*4}" width="14" height="12" fill="hsl(${i*40},45%,62%)"/><rect x="${9+i*21}" y="${4+(i%2)*4}" width="10" height="4" fill="${["#9FD8B0","#FFE08A","#9FD8B0","#F7A1AE","#9FD8B0","#9FD8B0","#FFE08A","#9FD8B0","#9FD8B0"][i]}"/></g>`).join("")}`)}},
+      top:svg(10,200,Array.from({length:9},(_,i)=>`<rect x="1" y="${6+i*21}" width="8" height="16" fill="#fff"/><rect x="2" y="${8+i*21}" width="6" height="8" fill="hsl(${i*40},45%,62%)"/><rect x="0" y="${4+i*21}" width="10" height="3" fill="${["#22A05B","#E9B949","#22A05B","#D7263D","#22A05B","#22A05B","#E9B949","#22A05B","#22A05B"][i]}"/>`).join(""))});
+    box(g, 724, 462, 26, 26, 30, {c:"c-cream", round:13, top:`<div style="position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(#7FB069,#4F8A3E)"></div>`});  // 盆栽
+  }
+  // 茶室（P&C）：茶几與茶具、圍坐的坐墊、便利貼牆
+  { const g = G("tea");
+    box(g, 812, 540, 76, 54, 9, {c:"c-dwood", top:svg(76,54,T.wood(76,54,"#5D4330","#4A3424") +
+      `<circle cx="38" cy="27" r="9" fill="#3E7B5A"/><circle cx="38" cy="27" r="4" fill="#2C5E44"/><rect x="45" y="22" width="9" height="4" rx="2" fill="#3E7B5A"/>${[[18,14],[58,14],[18,40],[58,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#F3EFE6"/><circle cx="${x}" cy="${y}" r="2.6" fill="#B5A050"/>`).join("")}`)});
+    for (const [x,y] of [[826,504],[858,504],[826,602],[858,602],[778,550],[900,550]]) box(g, x, y, 26, 26, 4, {c:"c-rose", top:`<div style="position:absolute;inset:0;border-radius:6px;background:${["#C9637A","#5E8C6A","#D9A441","#6C7BB5","#C9637A","#5E8C6A"][(x+y)%6]};box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)"></div>`});
+    box(g, 920, 470, 14, 150, 42, {back:"e", c:"c-white", faces:{w:{cls:"c-white", html:svg(150,42,`<rect width="150" height="42" fill="#F7F3EA"/>${Array.from({length:18},(_,i)=>`<rect x="${4+(i%9)*16.4}" y="${4+Math.floor(i/9)*19}" width="13" height="13" fill="${["#FFE66D","#FF9F9F","#9BE3C8","#A0C4FF","#FFD6A5","#E4C1F9"][i%6]}" transform="rotate(${(i%3-1)*5} ${10+(i%9)*16.4} ${10+Math.floor(i/9)*19})"/>`).join("")}`)}},
+      top:svg(14,150,`<rect width="14" height="150" fill="#EFE9DC"/>${Array.from({length:12},(_,i)=>`<rect x="${2+(i%2)*5}" y="${4+Math.floor(i/2)*24}" width="6" height="6" fill="${["#FFE66D","#FF9F9F","#9BE3C8","#A0C4FF"][i%4]}"/>`).join("")}`)});
+    box(g, 770, 660, 40, 30, 20, {c:"c-dwood", top:`<div style="position:absolute;inset:4px;border-radius:50%;background:radial-gradient(#7FB069,#4F8A3E)"></div>`});
+  }
+  // 工作室（程式設計）：多螢幕電腦桌（程式碼）、機械鍵盤、伺服器小機櫃、咖啡杯
+  { const g = G("work");
+    box(g, 984, 476, 152, 52, 21, {c:"c-dark", top:svg(152,52,`<rect width="152" height="52" fill="#2E323E"/><rect x="38" y="30" width="54" height="16" rx="2.5" fill="#1B1E27"/>${Array.from({length:39},(_,i)=>`<rect x="${41+(i%13)*3.9}" y="${32+Math.floor(i/13)*4.4}" width="3" height="3.2" rx=".6" fill="${i===27?"#39D0E6":i%7===0?"#F4A261":"#D9DCE3"}"/>`).join("")}<rect x="100" y="34" width="12" height="9" rx="4" fill="#3D4250"/><circle cx="130" cy="38" r="6" fill="#F4F1EA"/><circle cx="130" cy="38" r="4" fill="#6B3E26"/><rect x="135" y="36" width="4" height="4" rx="2" fill="none" stroke="#F4F1EA" stroke-width="1.4"/><rect x="10" y="32" width="20" height="14" rx="2" fill="#41465A"/>`)});
+    for (const [x,tilt] of [[1018,-14],[1060,0],[1102,14]]) plane(g, x, 492, 40, 26, {z:21, dir:"s", tilt, cls:"screen", html:svg(40,26,T.code(40,26))});
+    // 程式設計 2 的筆電
+    // 程式設計 2 的位置：獨立小桌＋筆電（與主桌分開，兩人不重疊）
+    box(g, 1092, 620, 52, 30, 18, {c:"c-dark", top:svg(52,30,`<rect width="52" height="30" fill="#2E323E"/><rect x="12" y="4" width="28" height="14" rx="2" fill="#9AA3AE"/><circle cx="44" cy="22" r="4" fill="#F4F1EA"/><circle cx="44" cy="22" r="2.6" fill="#6B3E26"/>`)});
+    plane(g, 1118, 624, 30, 18, {z:18, dir:"n", cls:"screen", html:svg(30,18,T.code(30,18))});
+    flat(g, 1101, 586, 34, 26, {css:"background:#1E2230;border-radius:7px"});   // 第二張椅子
+    // 伺服器機櫃（LED 會閃）
+    box(g, 1140, 610, 34, 80, 44, {back:"es", c:"c-dark", faces:{w:{cls:"c-dark", html:svg(80,44,`<rect width="80" height="44" fill="#1D1F28"/>${Array.from({length:5},(_,r)=>`<rect x="4" y="${3+r*8}" width="72" height="6" rx="1" fill="#2A2D38"/>${Array.from({length:6},(_,i)=>`<circle class="led" cx="${8+i*4}" cy="${6+r*8}" r="1.2" fill="${(i+r)%3?"#39D0E6":"#7DFFB0"}"/>`).join("")}<rect x="40" y="${4.8+r*8}" width="32" height="2.4" fill="#3B3F4C"/>`).join("")}`)}},
+      top:svg(34,80,`<rect width="34" height="80" fill="#2A2D38"/>${Array.from({length:10},(_,i)=>`<rect x="4" y="${4+i*7.6}" width="26" height="1.6" fill="#3E4251"/>`).join("")}<circle cx="27" cy="72" r="2" fill="#7DFFB0"/>`)});
+    flat(g, 995, 544, 34, 28, {css:"background:#1E2230;border-radius:7px"});   // 電競椅
+    flat(g, 990, 640, 120, 46, {css:"background:linear-gradient(90deg,#39D0E655,#C792EA44);border-radius:8px"});
+  }
+  // 遊戲間（遊戲設計師）：桌遊與骰子、關卡草圖白板、遊戲機與螢幕
+  { const g = G("game");
+    box(g, 1218, 556, 96, 76, 17, {c:"c-wood", top:svg(96,76,T.wood(96,76) +
+      `<rect x="12" y="10" width="52" height="52" fill="#F2E8CF" stroke="#6A4C93" stroke-width="1.4"/>${Array.from({length:16},(_,i)=>`<rect x="${12+(i%4)*13}" y="${10+Math.floor(i/4)*13}" width="13" height="13" fill="${(i+Math.floor(i/4))%2?"#8AC926":"#FFCA3A"}" opacity=".7"/>`).join("")}<circle cx="25" cy="23" r="3.6" fill="#D7263D"/><circle cx="51" cy="49" r="3.6" fill="#1982C4"/>` +
+      `<rect x="72" y="14" width="16" height="22" rx="2" fill="#6A4C93" transform="rotate(10 80 25)"/><rect x="70" y="16" width="16" height="22" rx="2" fill="#FF595E" transform="rotate(-6 78 27)"/>`)});
+    for (const [x,y,r] of [[1290,606,12],[1300,594,-20]]) box(g, x, y, 9, 9, 9, {z:17, rot:r, c:"c-white", top:svg(9,9,`<rect width="9" height="9" rx="1.6" fill="#FFF"/><circle cx="2.6" cy="2.6" r="1" fill="#1D1B2E"/><circle cx="4.5" cy="4.5" r="1" fill="#1D1B2E"/><circle cx="6.4" cy="6.4" r="1" fill="#1D1B2E"/>`)});
+    // 關卡草圖白板（有輪子）
+    plane(g, 1300, 482, 120, 46, {z:6, dir:"s", cls:"c-white", back:"c-white-s", html:svg(120,46,`<rect width="120" height="46" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="2"/><path d="M10 34h18v-10h16v10h14v-18h18v18h12" fill="none" stroke="#1982C4" stroke-width="2"/><circle cx="20" cy="30" r="3" fill="#D7263D"/><path d="M94 14l8 0 0 8" stroke="#8AC926" stroke-width="2" fill="none"/><text x="100" y="40" font-size="8" fill="#6A4C93" font-family="sans-serif">★</text><path d="M14 10h30" stroke="#2C3E50" stroke-width="1.6"/>`)});
+    box(g, 1246, 476, 108, 10, 6, {c:"c-metal"});
+    // 電視＋遊戲機（東牆）
+    box(g, 1430, 530, 20, 100, 14, {back:"e", c:"c-dark", top:svg(20,100,`<rect width="20" height="100" fill="#2A2D38"/><rect x="4" y="38" width="12" height="24" rx="3" fill="#F4F1EA"/><rect x="6" y="66" width="8" height="12" rx="2" fill="#1D1F28"/>`)});
+    plane(g, 1444, 580, 92, 40, {z:14, dir:"w", cls:"screen", html:svg(92,40,`<rect width="92" height="40" fill="#1B2A4A"/><rect x="0" y="30" width="92" height="10" fill="#8AC926"/><rect x="20" y="22" width="10" height="8" fill="#FF595E"/><rect x="50" y="16" width="16" height="6" fill="#FFCA3A"/><circle cx="76" cy="10" r="5" fill="#FFCA3A"/>`)});
+    for (const [x,y,c] of [[1366,562,"#7B5BA8"],[1370,620,"#2FA3A8"]]) box(g, x, y, 40, 38, 12, {c:"c-bag", round:18, top:`<div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,${c}cc,${c})"></div>`});
+    flat(g, 1342, 650, 30, 20, {html:svg(30,20,`<rect x="2" y="4" width="26" height="12" rx="6" fill="#2A2D38"/><circle cx="8" cy="10" r="2" fill="#7DFFB0"/><circle cx="22" cy="10" r="2" fill="#FF595E"/>`), z:1.6});
+  }
+  // 觀星露台（資料分析師）：望遠鏡、掛滿圖表的大螢幕、數據報表
+  { const g = G("deck");
+    plane(g, 1520, 378, 108, 46, {z:4, dir:"s", cls:"screen", html:svg(108,46,`<rect width="108" height="46" fill="#0F1A2E"/>${[8,14,10,20,26,18,30].map((h,i)=>`<rect x="${6+i*7}" y="${40-h}" width="5" height="${h}" fill="#2FB4B8"/>`).join("")}<polyline points="58,34 66,26 74,30 82,16 90,20 100,8" fill="none" stroke="#F4C76B" stroke-width="2"/><circle cx="100" cy="8" r="2" fill="#F4C76B"/><rect x="58" y="38" width="44" height="2" fill="#3A4A66"/>`)});
+    box(g, 1470, 384, 100, 8, 4, {c:"c-dark"});
+    // 望遠鏡：三腳架＋斜筒（朝向大海）
+    flat(g, 1502, 610, 44, 44, {html:svg(44,44,`<path d="M22 22 4 40M22 22 40 40M22 22 22 2" stroke="#3A3F4B" stroke-width="3" stroke-linecap="round"/>`)});
+    box(g, 1514, 616, 14, 46, 14, {z:26, c:"c-white", tf:"rotateX(28deg)", top:svg(14,46,`<rect width="14" height="46" rx="5" fill="#F4F1EA"/><rect x="0" y="34" width="14" height="12" rx="4" fill="#2B3A55"/><circle cx="7" cy="44" r="4" fill="#7FC8F8"/>`)});
+    box(g, 1518, 630, 6, 6, 26, {c:"c-dark"});
+    // 報表小桌
+    box(g, 1500, 556, 54, 40, 17, {c:"c-white", top:svg(54,40,`<rect width="54" height="40" fill="#F4F1EA"/><rect x="5" y="5" width="22" height="28" fill="#fff" stroke="#C8C2B4" stroke-width=".6" transform="rotate(-6 16 19)"/>${[6,10,8,14].map((h,i)=>`<rect x="${9+i*4.4}" y="${26-h}" width="3" height="${h}" fill="#0A7480" transform="rotate(-6 16 19)"/>`).join("")}<rect x="29" y="8" width="20" height="26" fill="#fff" stroke="#C8C2B4" stroke-width=".6"/><polyline points="32,28 36,22 40,24 46,14" fill="none" stroke="#F4A261" stroke-width="1.6"/>`)});
+    box(g, 1476, 450, 36, 64, 10, {c:"c-sofa", round:8});   // 戶外躺椅
+  }
+  // 桌上的狀態小道具（退回紅便條、背景工作光暈）—每間有人的房一組
+}
+/* 桌上的狀態小道具（退回紅便條、背景工作光暈）：需要時才建立，平常不佔圖層 */
+function ensureDecal(r, kind) {
+  if (!r.desk || (r.decal && r.decal[kind])) return;
+  r.decal = r.decal || {};
+  const [x,y,z] = r.desk;
+  r.decal[kind] = kind === "redo"
+    ? flat(r.g, x - 7, y - 8, 14, 16, {z: z + .8, cls:"redo-decal", rot:12, css:"background:#FF6B81;box-shadow:0 1px 0 #C2304A"})
+    : flat(r.g, x - 30, y - 30, 60, 60, {z: z + .6, cls:"hg-decal", css:"border-radius:50%;background:radial-gradient(circle,rgba(120,210,255,.65),rgba(120,210,255,0) 70%)"});
+}
+
+/* ============================================================
+   鏡頭：house transform = translate(中心) scale3d rotateX rotateZ translate(-焦點)
+
+  /* ===== 原型場景建構到這裡 ===== */
+
+  /* ============================================================
+     鏡頭：house transform = translate(中心) scale3d rotateX rotateZ translate(-焦點)
+     座標一律相對於房子畫面（host，露台下方、手機分頁列上方）
+     ============================================================ */
+  let stage, overlay, O = {};
+  const Q = new URLSearchParams(location.search);
+  const P = 2200;                         // perspective（與 CSS 一致）
+  const isMobile = () => innerWidth <= 820;
+  const W = () => (host && host.clientWidth) || innerWidth;
+  const H = () => (host && host.clientHeight) || innerHeight;
+  const LEG_H = 48;
+  const legendClosed = () => !$id("legend") || $id("legend").classList.contains("closed");
+  const TOP_V = () => (isMobile() || legendClosed()) ? 0 : LEG_H;
+  const BOTTOM_H = () => isMobile() ? 76 : 0;
+  const $id = id => sr && sr.getElementById(id);
+  const cam = {cx:800, cy:600, s:.5, rx:0, rz:0, ox:0};
+  const TILT = 52, TWIST = -22;
+  let mode3d = false, focusRoom = null, overviewCam = null, anim = null, laidOut = false;
+  const rad = d => d * Math.PI / 180;
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches || (host && host.classList.contains("no-motion"));
+  const midY = () => TOP_V() + (H() - TOP_V() - BOTTOM_H()) / 2;
+  const center = () => ({X: W()/2 + cam.ox, Y: midY()});
+  function project(x, y, z=0, c=cam) {
+    const C = {X: W()/2 + c.ox, Y: midY()};
+    let u = x - c.cx, v = y - c.cy;
+    const cz = Math.cos(rad(c.rz)), sz = Math.sin(rad(c.rz));
+    const x1 = u*cz - v*sz, y1 = u*sz + v*cz;
+    const cx_ = Math.cos(rad(c.rx)), sx_ = Math.sin(rad(c.rx));
+    const y2 = y1*cx_ - z*sx_, z2 = y1*sx_ + z*cx_;
+    const X = x1*c.s, Y = y2*c.s, Z = z2*c.s;
+    const f = P / (P - Z);
+    const OX = W()/2, OY = midY();      // perspective-origin＝畫面中心（固定，不含 ox）
+    const sx = C.X + X, sy = C.Y + Y;
+    return {x: OX + (sx - OX)*f, y: OY + (sy - OY)*f, f, depth: Z};
+  }
+  function unproject(X, Y) {   // 畫面 → 地面（忽略透視，夠用）
+    const C = center();
+    const u = (X - C.X)/cam.s, v = (Y - C.Y)/(cam.s*Math.max(.2, Math.cos(rad(cam.rx))));
+    const cz = Math.cos(rad(cam.rz)), sz = Math.sin(rad(cam.rz));
+    return {x: cam.cx + u*cz + v*sz, y: cam.cy - u*sz + v*cz};
+  }
+  /* 移動中才開 will-change（不重新點陣化，順）；停下 220ms 後關掉，用新的縮放重畫一次（清楚）。量 fps：連續 45 幀 < 30 → 精簡算圖 */
+  let wcT = 0;
+  const perf = {last:0, n:0, sum:0, el:null};
+  function frameTick() {
+    const now = performance.now(), dt = now - perf.last; perf.last = now;
+    if (dt > 0 && dt < 500) { perf.n++; perf.sum += dt; }
+    if (perf.n >= 45) {
+      const fps = 1000 / (perf.sum / perf.n);
+      if (perf.el) perf.el.textContent = `${fps.toFixed(0)} fps${host.classList.contains("lite") ? "・精簡" : ""}`;
+      if (fps < 30 && !host.classList.contains("lite") && !Q.has("nolite")) host.classList.add("lite");
+      perf.n = 0; perf.sum = 0;
+    }
+  }
+  function moving() { frameTick(); if (house.style.willChange !== "transform") house.style.willChange = "transform"; clearTimeout(wcT); wcT = setTimeout(() => { house.style.willChange = "auto"; }, 220); }
+  function applyCam() {
+    if (!host || host.hidden) return;
+    moving();
+    const C = center();
+    stage.style.perspectiveOrigin = `${W()/2}px ${midY()}px`;
+    house.style.transform = `translate3d(${C.X}px,${C.Y}px,0) scale3d(${cam.s},${cam.s},${cam.s}) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg) translate3d(${-cam.cx}px,${-cam.cy}px,0)`;
+    updateOverlay();
+  }
+  const WORLD_BOX = [60, 60, 1600, 1080];
+  function fitScale(rx, rz) {
+    const [x0,y0,x1,y1] = WORLD_BOX, cx = (x0+x1)/2, cy = (y0+y1)/2;
+    let mx = 0, my = 0;
+    for (const [x,y] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]) for (const z of [0,60]) {
+      const cz = Math.cos(rad(rz)), sz = Math.sin(rad(rz)), u = x-cx, v = y-cy;
+      const x1_ = u*cz - v*sz, y1_ = u*sz + v*cz, y2 = y1_*Math.cos(rad(rx)) - z*Math.sin(rad(rx));
+      mx = Math.max(mx, Math.abs(x1_)); my = Math.max(my, Math.abs(y2));
+    }
+    const Ww = W() - (isMobile() ? 16 : 40), Hh = H() - TOP_V() - BOTTOM_H() - (isMobile() ? 16 : 32);
+    return {cx, cy, s: Math.max(.05, Math.min(Ww/2/mx, Hh/2/my)) * (rx > 10 ? 1.08 : 1)};
+  }
+  const baseRz = () => isMobile() && innerHeight > innerWidth ? -90 : 0;   // 手機直式：房子轉 90°（大海在右邊）
+  function overview(is3d) {
+    const mob = isMobile(), rx = is3d ? TILT : 0, rz = is3d ? baseRz() + (mob ? -10 : TWIST) : baseRz();
+    const f = fitScale(rx, rz);
+    return {cx: f.cx + (is3d && mob ? 60 : 0), cy: f.cy + (is3d ? -30 : 0), s: f.s * (is3d && mob ? 1.35 : 1), rx, rz, ox:0};
+  }
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+  function flyTo(target, ms=900, done) {
+    cancelAnimationFrame(anim);
+    const from = {...cam};
+    let dz = target.rz - from.rz; dz = ((dz + 540) % 360) - 180;   // 最短轉向
+    const to = {...target, rz: from.rz + dz};
+    if (reduce() || ms <= 0) { Object.assign(cam, to); applyCam(); done && done(); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0)/ms), e = ease(t);
+      for (const k of ["cx","cy","rx","rz","ox"]) cam[k] = from[k] + (to[k] - from[k])*e;
+      cam.s = from.s * Math.pow(to.s/from.s, e);
+      applyCam();
+      if (t < 1) anim = requestAnimationFrame(step); else done && done();
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function setMode3d(on, opts={}) {
+    mode3d = on;
+    $id("b2d").setAttribute("aria-pressed", String(!on));
+    $id("b3d").setAttribute("aria-pressed", String(on));
+    host.classList.toggle("is3d", on);
+    if (opts.noFly) return;
+    if (focusRoom) { flyTo(roomCam(focusRoom, on)); return; }
+    flyTo(overview(on), 1000);
+  }
+  /* 面板蓋住的部分：桌機右側 400；手機底部抽屜（扣掉本來就在房子畫面外的分頁列） */
+  const panelW = () => isMobile() ? 0 : Math.min(400, innerWidth * .9);
+  function sheetCover() {
+    if (!isMobile()) return 0;
+    const sh = Math.min(innerHeight * .58, 560), below = innerHeight - host.getBoundingClientRect().bottom;
+    return Math.max(0, sh - below);
+  }
+  function roomCam(id, is3d) {
+    const r = R[id], [x,y,w,h] = r.rect;
+    const pw = panelW(), cover = sheetCover();
+    const availW = W() - pw - 60;
+    const availH = isMobile() ? H() - cover - 24 : H() - 60;
+    const rx = is3d ? 48 : 0, rz = is3d ? cam.rz : baseRz();
+    const cz = Math.abs(Math.cos(rad(rz))), sz = Math.abs(Math.sin(rad(rz)));
+    const bw = w*cz + h*sz, bh = (w*sz + h*cz) * Math.cos(rad(rx)) + (is3d ? 50 : 0);
+    const s = Math.max(.1, Math.min(availW/bw, availH/bh, 3.2) * .9);
+    const c = {cx: x + w/2, cy: y + h/2, s, rx, rz, ox: -pw/2};
+    if (isMobile()) {   // 手機：抽屜在下方，房間放在上方看得到的地方
+      const dy = (midY() - (H() - cover)/2)/(s*Math.max(.3, Math.cos(rad(rx))));
+      c.cx += dy*Math.sin(rad(rz)); c.cy += dy*Math.cos(rad(rz));
+    }
+    return c;
+  }
+
+  /* ============================================================
+     人物（疊加層）
+     ============================================================ */
+  const toks = {}, labels = {}, hots = {};
+  let view = null, applied = false, pending = null, opts = {};
+  function tokSize() {
+    const fit = fitScale(0, baseRz()).s;
+    const k = Math.sqrt(cam.s / fit);
+    const base = isMobile() ? 40 : 44;            // 全景最小 桌機 44／手機 40（第二輪）
+    return Math.max(base, Math.min(76, base * k));
+  }
+  const nameOf = id => (view && view.members[id] && view.members[id].name) || id;
+  function makeTok(id, idx=0) {
+    const color = (MEMBERS[id] || {}).color || "#55526A";
+    const b = document.createElement("div");
+    b.className = "tok"; b.dataset.id = id + (idx ? "#2" : "");
+    b.style.setProperty("--mc", color);
+    b.innerHTML = `<span class="base"></span><span class="stick"></span><span class="head"><img alt="" src="${opts.avatar ? opts.avatar(id) : ""}"></span>
+      <button class="hit" type="button"></button><span class="marks"></span><span class="recv">收到</span>` +
+      (id === LEAD && !idx ? `<button class="saychip" type="button" aria-label="小陳想跟你說" aria-expanded="false"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D1B2E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 14h9"/></svg></span></button>` : "");
+    const sc = b.querySelector(".saychip");
+    if (sc) sc.addEventListener("click", e => { e.stopPropagation(); const on = host.classList.toggle("say-open"); sc.setAttribute("aria-expanded", String(on));
+      clearTimeout(sayT); if (on) sayT = setTimeout(() => { host.classList.remove("say-open"); sc.setAttribute("aria-expanded","false"); updateOverlay(); }, 7000); updateOverlay(); });
+    const hit = b.querySelector(".hit");
+    hit.addEventListener("click", e => { e.stopPropagation(); hideTip(); openMember(id); });
+    hit.addEventListener("pointerenter", e => showTip(e, hit.getAttribute("aria-label") || ""));
+    hit.addEventListener("pointerleave", hideTip);
+    overlay.appendChild(b);
+    return {el:b, id, idx, pos:[0,0], walking:false, s:""};
+  }
+  function setTokName(t) {
+    const d = view.members[t.id] || {};
+    const nm = nameOf(t.id) + (t.idx ? " 2" : "");
+    const st = d.s === "pool" ? (POOL_SPOTS[d.at] || {}).txt || "待命" : d.label || "";
+    t.el.querySelector(".hit").setAttribute("aria-label", `${nm}${st ? "，" + st : ""}`);
+    const img = t.el.querySelector(".head img");
+    const src = opts.avatar ? opts.avatar(t.id) : "";
+    if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
+  }
+  const ICON = {
+    gold:`<svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1 25 13 13 25 1 13Z" fill="#F4C76B" stroke="#3D2A00" stroke-width="1.6"/><path d="M13 7v7" stroke="#3D2A00" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="18.4" r="1.6" fill="#3D2A00"/></svg>`,
+    red:`<svg width="20" height="22" viewBox="0 0 20 22"><path d="M1 1h18v14l-6 6H1Z" fill="#D7263D" stroke="#fff" stroke-width="1.4"/><path d="M13 21v-6h6" fill="#9B1B30"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+    hg:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3A5FC4" stroke-width="2.6" stroke-linecap="round"><path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"/></svg>`,
+    pool:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A7480" stroke-width="2.6" stroke-linecap="round"><path d="M2 12c2 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M2 18c2 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/></svg>`,
+  };
+  function setMarks(t, d) {
+    const mk = t.el.querySelector(".marks");
+    let h = "";
+    if (d.s === "decide") h += `<span class="mark m-gold">${ICON.gold}</span>`;
+    if (d.s === "back") h += `<span class="mark m-red">${ICON.red}</span>`;
+    if (d.bg && t.idx === 0) h += `<span class="mark m-hg">${ICON.hg}</span>`;
+    if (d.s === "pool") h += `<span class="mark m-pool">${ICON.pool}</span>`;
+    if (d.x2 && t.idx === 1) h += `<span class="mark m-two">×${d.x2}</span>`;
+    if (mk.innerHTML !== h) mk.innerHTML = h;
+    t.el.dataset.s = d.s;
+    t.s = d.s;
+  }
+  let bubble, sayT = 0;
+  /* 不在房間表裡的成員（之後新增、還沒蓋房間）：工作時站在走廊，依序排開 */
+  function hallSpot(id) {
+    const extra = Object.keys(view.members).filter(k => !ROOM_OF[k]).sort();
+    const i = Math.max(0, extra.indexOf(id));
+    return [200 + (i % 18) * 70, HALL_Y];
+  }
+  function placeFor(id, d) {
+    if (d.s === "pool") return (POOL_SPOTS[d.at] || POOL_SPOTS.beach).p;
+    const r = R[ROOM_OF[id]];
+    return r ? r.spot[0] : hallSpot(id);
+  }
+  /* 套用一組資料：人到位置、房間亮燈（animate＝位置變了的人走過去） */
+  function applyData(v, animate) {
+    view = v; applied = true;
+    host.dataset.mode = v.mode;
+    host.classList.toggle("meeting", !!v.meeting);
+    const ids = Object.keys(v.members);
+    for (const id of ids) {
+      const d = v.members[id];
+      if (!toks[id]) toks[id] = makeTok(id);
+      const t = toks[id];
+      t.el.style.display = "";
+      setMarks(t, d); setTokName(t);
+      const target = placeFor(id, d);
+      if (t.manual) t.placeD = d;
+      else if (animate && !reduce() && dist(t.pos, target) > 4) walkTo(t, target);
+      else { t.walkId = (t.walkId || 0) + 1; t.walking = false; t.el.classList.remove("walking"); t.pos = [...target]; }
+      const r = R[ROOM_OF[id]];
+      if (d.x2 >= 2 && d.s !== "pool" && r && r.spot[1]) {   // 同類型第二位：坐獨立小桌（原型第二輪）
+        if (!toks[id + "#2"]) toks[id + "#2"] = makeTok(id, 1);
+        const t2 = toks[id + "#2"]; t2.el.style.display = ""; setMarks(t2, d); setTokName(t2);
+        t2.pos = [...r.spot[1]];
+      } else if (toks[id + "#2"]) toks[id + "#2"].el.style.display = "none";
+    }
+    for (const [k, t] of Object.entries(toks)) if (!v.members[k.split("#")[0]]) t.el.style.display = "none";   // 成員被拿掉
+    // 房間燈
+    for (const r of ROOMS) if (r.who) {
+      const d = v.members[r.who];
+      const inRoom = !!d && d.s !== "pool";
+      r.g.classList.toggle("on", inRoom);
+      r.g.classList.toggle("off", !inRoom);
+      r.g.classList.toggle("decide", !!d && d.s === "decide");
+      r.g.classList.toggle("back", !!d && d.s === "back");
+      if (d && d.s === "back") ensureDecal(r, "redo");
+      if (d && d.bg && inRoom) ensureDecal(r, "hg");
+      r.g.classList.toggle("bg", !!d && !!d.bg && inRoom);
+      if (labels[r.id]) {
+        labels[r.id].dataset.st = !inRoom ? "off" : d.s === "decide" ? "decide" : d.s === "back" ? "back" : "on";
+        labels[r.id].setAttribute("aria-label", `${r.name}${d ? "，" + d.name + "，" + (d.s === "pool" ? "去泳池了" : d.s === "decide" ? "待你決定" : d.label || "") : ""}`);
+      }
+    }
+    for (const id of ["foyer","hall"]) R[id].g.classList.toggle("off", v.mode === "resort");   // 度假：屋裡全暗
+    // 玄關信箱
+    hots.mail.classList.toggle("empty", v.decide === 0);
+    hots.mail.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z"/><path d="M6.5 5C9 5 11 7 11 9.5V17"/></svg><span class="n">${v.decide}</span>${v.red ? '<span class="u" aria-hidden="true"></span>' : ""}`;
+    hots.mail.setAttribute("aria-label", `卓倫的信箱：待你決定 ${v.decide} 件${v.red ? `，緊急 ${v.red} 件` : ""}`);
+    hots.mail._w = 0;
+    // 小陳泡泡（台詞沿用 world.js 的 say；dashboard 已經跳脫好、任務名稱加 <b>）
+    if (bubble.innerHTML !== (v.sayHtml || "")) bubble.innerHTML = v.sayHtml || "";
+    bubble.classList.toggle("empty", !v.sayHtml);
+    updateOverlay();
+  }
+  const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+
+  /* 走路：房間 → 門口 → 走廊 → 客廳 → 後門 → 繞泳池 → 位置（或反過來）。設計規格 4.1 */
+  function routeBetween(from, to, id) {
+    const rid = ROOM_OF[id], r = R[rid];
+    if (!r) return [from, to];
+    const inside = p => p[1] < 712 || (rid === "deck" && p[0] > 1456 && p[1] < 712);
+    if (inside(from) && inside(to)) return [from, to];
+    if (!inside(from) && !inside(to)) {   // 泳池 → 泳池（換位置）：沿池畔
+      return [from, [from[0], 762], [to[0], 762], to];
+    }
+    const roomPath = () => {
+      if (rid === "deck") return [r.spot[0], [1522,690], [1522,740]];
+      if (rid === "living") return [r.spot[0], [580,600], BACKDOOR, [580,744]];
+      const door = r.door;
+      return [r.spot[0], door, [door[0], HALL_Y], [580, HALL_Y], [580, 600], BACKDOOR, [580,744]];
+    };
+    const poolKey = Object.keys(POOL_SPOTS).find(k => dist(POOL_SPOTS[k].p, inside(to) ? from : to) < 2);
+    const pool = poolKey ? POOL_SPOTS[poolKey] : {p: inside(to) ? from : to, via:[]};
+    let out = [...roomPath(), ...pool.via, pool.p];
+    if (rid === "deck") out = [r.spot[0], [1522,690], [1522,740], [1112,762], ...pool.via.filter(p => p !== W_ && p !== E_), pool.p];
+    if (inside(to)) out.reverse();
+    return out;
+  }
+  function walkTo(t, target, onDone) { return walkPath(t, routeBetween(t.pos, target, t.id), onDone); }
+  function walkPath(t, path, onDone) {
+    const target = path[path.length - 1], my = (t.walkId = (t.walkId || 0) + 1);
+    if (reduce()) { t.pos = [...target]; updateOverlay(); onDone && onDone(); return 0; }
+    const segs = []; let L = 0;
+    for (let i=1;i<path.length;i++){ const l = dist(path[i-1], path[i]); segs.push([path[i-1], path[i], L, l]); L += l; }
+    if (!segs.length) { t.pos = [...target]; onDone && onDone(); return 0; }
+    const speed = 300;   // 單位／秒
+    const ms = Math.max(1200, L/speed*1000);
+    const t0 = performance.now();
+    t.walking = true; t.el.classList.add("walking");
+    const step = now => {
+      if (t.walkId !== my) return;   // 被新的走路取代
+      const k = Math.min(1, (now - t0)/ms), at = k * L;
+      const sg = segs.find(s => at <= s[2] + s[3]) || segs[segs.length-1];
+      const u = sg[3] ? (at - sg[2]) / sg[3] : 1;
+      t.pos = [sg[0][0] + (sg[1][0]-sg[0][0])*u, sg[0][1] + (sg[1][1]-sg[0][1])*u];
+      updateOverlay();
+      if (k < 1) requestAnimationFrame(step); else { t.walking = false; t.el.classList.remove("walking"); t.pos = [...target]; updateOverlay(); onDone && onDone(); }
+    };
+    requestAnimationFrame(step);
+    return ms;
+  }
+
+  /* ---------- 疊加層：房名與入口 ---------- */
+  function buildOverlay() {
+    for (const r of ROOMS) if (r.id !== "hall") {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "rlabel"; b.dataset.room = r.id;
+      b.innerHTML = `<span class="dot" aria-hidden="true"></span>${r.name}${r.en ? `<span class="en">${r.en}</span>` : ""}`;
+      b.setAttribute("aria-label", r.name);
+      b.addEventListener("click", e => { e.stopPropagation(); if (r.who) openMember(r.who); else if (r.id === "foyer") hotClick("diary"); });
+      overlay.appendChild(b); labels[r.id] = b;
+    }
+    const hot = (key, cls, html, label) => { const b = document.createElement("button"); b.type = "button"; b.className = "hot " + cls; b.innerHTML = html; b.setAttribute("aria-label", label);
+      b.addEventListener("click", e => { e.stopPropagation(); hotClick(key); }); b.addEventListener("pointerenter", e => showTip(e, b.getAttribute("aria-label"))); b.addEventListener("pointerleave", hideTip);
+      overlay.appendChild(b); hots[key] = b; };
+    hot("mail", "mail", "", "卓倫的信箱");
+    hot("photos", "", `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-9 8"/></svg>`, "照片牆：專案");
+    hot("diary", "", `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M8 7h8M8 11h6"/></svg>`, "日記本：紀錄");
+    bubble = document.createElement("div"); bubble.className = "bubble"; bubble.setAttribute("role","status"); overlay.appendChild(bubble);
+    trail = document.createElementNS("http://www.w3.org/2000/svg", "svg"); trail.setAttribute("class", "trail"); trail.setAttribute("aria-hidden", "true"); trail.innerHTML = "<path/>"; overlay.appendChild(trail);
+    env = document.createElement("div"); env.className = "env"; env.setAttribute("aria-hidden", "true"); overlay.appendChild(env);
+    stampEl = document.createElement("div"); stampEl.className = "stamp"; stampEl.setAttribute("aria-hidden", "true"); overlay.appendChild(stampEl);
+  }
+  let env, stampEl, trail;
+  const HOT_AT = {mail:[462,97,4], photos:[409,576,44], diary:[430,311,24]};   // 信箱標記固定在玄關門口（門廊）
+  const HOT_MAIL_PORTRAIT = [462,150,4];   // T204b 小修：手機直式（房子轉 90°）門廊在畫面最左邊 → 信箱標記改放玄關門內，不貼左緣
+  /* 小陳泡泡：貼在客廳下半部（只在客廳範圍內）。客廳投影太窄（手機、拉遠）→ 收成頭像旁的小氣泡，點了才展開 */
+  function placeBubble(sz, lift) {
+    const xc = toks[LEAD];
+    if (!xc || xc.el.style.display === "none" || !bubble.innerHTML) { bubble.classList.add("hide"); host.classList.remove("say-compact"); return; }
+    const inLiving = xc.pos[1] < 712 && xc.pos[0] > 400 && xc.pos[0] < 760;
+    const a = project(412, 600), b = project(748, 600);
+    const w = Math.hypot(b.x - a.x, b.y - a.y);
+    const compact = isMobile() || !inLiving || w < 220;   // 原型 250；儀表板露台高一點，1440×900 全景剛好差一點，放寬到 220
+    host.classList.toggle("say-compact", compact);
+    const open = !compact || host.classList.contains("say-open");
+    bubble.classList.toggle("hide", !open || !!flight);
+    if (!open) return;
+    let x, y;
+    if (!compact) { const c = project(590, 662, 0); x = c.x; y = c.y; bubble.style.maxWidth = Math.min(300, w - 24) + "px"; bubble.style.setProperty("--tail","none"); }
+    else { const h = project(xc.pos[0], xc.pos[1], 0); x = h.x; y = h.y - lift - sz*.62*1.12 - 12; bubble.style.maxWidth = ""; bubble.style.setProperty("--tail","block"); }
+    x = Math.max(124, Math.min(W() - 124, x));   // 不貼邊
+    bubble.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,${compact ? "-100%" : "-50%"})`;
+  }
+  /* 房名：放在該房地板「螢幕上最左上的內側角」，往右下長進房間；房間投影太窄就只留中文，再窄就藏。
+     T204b 小修：那個角被頭像壓到時，改放其他三個內側角（往房間裡面長）；四個角都被壓到才留在原位、浮到頭像上面 */
+  const overlaps = (a, b) => a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
+  function placeLabels(heads) {
+    for (const [id, b] of Object.entries(labels)) {
+      const [x,y,w,h] = R[id].rect, i = 10;
+      const cs = [[x+i,y+i],[x+w-i,y+i],[x+i,y+h-i],[x+w-i,y+h-i]].map(([u,v]) => project(u, v, 2));
+      const tl = cs.reduce((m, c) => (c.x + c.y < m.x + m.y ? c : m));
+      const xs = cs.map(c => c.x), ys = cs.map(c => c.y);
+      const rw = Math.min(Math.max(...xs) - tl.x, Math.max(...ys) - tl.y > 30 ? Math.max(...xs) - tl.x : 0);
+      if (!b._wf) { b.classList.remove("short"); b._wf = b.offsetWidth || 140; b.classList.add("short"); b._ws = b.offsetWidth || 80; b._h = b.offsetHeight || 24; b.classList.remove("short"); }
+      const short = rw < b._wf + 8;
+      b.classList.toggle("short", short);
+      b.classList.toggle("nofit", rw < b._ws * .9);
+      const lw = short ? b._ws : b._wf, lh = b._h;
+      const mx = xs.reduce((a, c) => a + c, 0) / 4, my = ys.reduce((a, c) => a + c, 0) / 4;
+      const order = [...cs].sort((p, q) => (p.x + p.y) - (q.x + q.y));
+      let pick = null;
+      for (const c of order) {
+        const bx = c.x < mx ? c.x : c.x - lw, by = c.y < my ? c.y : c.y - lh;
+        if (!heads.some(hr => overlaps([bx, by, lw, lh], hr))) { pick = [bx, by]; break; }
+      }
+      b.classList.toggle("over", !pick);
+      if (!pick) pick = [tl.x, tl.y];
+      b.style.transform = `translate3d(${pick[0].toFixed(1)}px,${pick[1].toFixed(1)}px,0)`;
+    }
+  }
+  /* T204b 小修：泳池多人待命時頭像會疊在一起 → 在畫面上把太近的頭像互相推開（只動顯示位置，不改座標） */
+  function relax(items, box) {   // box＝[左, 上, 右, 下]：推開時不能推出畫面（每一輪都夾回來，貼邊的會改往旁邊讓）
+    const fit = o => { if (!box) return; o.x = Math.max(box[0] + o.r, Math.min(box[2] - o.r, o.x)); o.y = Math.max(box[1] + o.r, Math.min(box[3] - o.r, o.y)); };
+    items.forEach(fit);   // 第 2 輪：先全部夾進泳池平台（沙灘、吊床那幾格也拉回平台邊），再互相推開
+    for (let it = 0; it < 12; it++) {
+      let moved = false;
+      for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j];
+        let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy), min = (a.r + b.r) * 1.04;
+        if (d >= min) continue;
+        if (d < .1) { dx = 1; dy = 0; } else { dx /= d; dy /= d; }
+        const push = (min - d) / 2 + .5;
+        a.x -= dx * push; a.y -= dy * push; b.x += dx * push; b.y += dy * push;
+        fit(a); fit(b); moved = true;
+      }
+      if (!moved) break;
+    }
+  }
+  /* 第 2 輪：待命頭像推開後夾回的範圍＝泳池平台（螢幕上的外框）∩ 畫面，再扣掉提示列、鏡頭列（不能被壓到） */
+  const DECK = [420, 760, 1160, 960];
+  let obsCache = null;
+  function obstacles() {
+    if (obsCache) return obsCache;
+    const hr = host.getBoundingClientRect(), out = [];
+    for (const n of [$id("hint"), sr.querySelector(".cam")]) {
+      if (!n) continue;   // 提示列 6 秒後淡出，但位置照樣扣掉（頭像不會在它淡出時跳動）
+      const r = n.getBoundingClientRect(); if (!r.width) continue;
+      out.push([r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top]);
+    }
+    return (obsCache = out);
+  }
+  function poolBox(Wd, Hd) {
+    const cs = [[DECK[0], DECK[1]], [DECK[2], DECK[1]], [DECK[0], DECK[3]], [DECK[2], DECK[3]]].map(([x, y]) => project(x, y, 0));
+    const b = [Math.max(4, Math.min(...cs.map(c => c.x))), Math.max(4, Math.min(...cs.map(c => c.y))),
+               Math.min(Wd - 18, Math.max(...cs.map(c => c.x))), Math.min(Hd - 4, Math.max(...cs.map(c => c.y)))];
+    for (const o of obstacles()) {   // 和平台左右重疊的提示列／鏡頭列：平台下緣收到它們上面
+      if (o[2] <= b[0] || o[0] >= b[2] || o[3] <= b[1] || o[1] >= b[3]) continue;
+      if (o[1] - 6 - b[1] > 60) b[3] = Math.min(b[3], o[1] - 6);
+    }
+    return b[2] - b[0] > 60 && b[3] - b[1] > 40 ? b : [4, 4, Wd - 18, Hd - 4];
+  }
+  /* 信箱和照片牆、日記本疊到時：往上下左右找最近、不疊而且在畫面內的位置 */
+  function unstackMail(hp, Wd, Hd) {
+    const m = hp.mail, others = Object.entries(hp).filter(([k]) => k !== "mail").map(([, v]) => v);
+    const hit = (x, y) => others.some(o => Math.abs(x - o.x) < (m.b._w + o.b._w) / 2 + 8 && Math.abs(y - o.y) < (m.b._hh + o.b._hh) / 2 + 8);
+    const inside = (x, y) => x - m.b._w/2 >= 10 && x + m.b._w/2 <= Wd - 10 && y - m.b._hh/2 >= 10 && y + m.b._hh/2 <= Hd - 10;
+    if (!hit(m.x, m.y)) return;
+    for (let d = 4; d <= 160; d += 4) for (const [dx, dy] of [[0, -d], [0, d], [d, 0], [-d, 0]]) {
+      if (inside(m.x + dx, m.y + dy) && !hit(m.x + dx, m.y + dy)) { m.x += dx; m.y += dy; return; }
+    }
+  }
+  let lastHeads = [];
+  function updateOverlay() {
+    if (!host || host.hidden || !view) return;
+    const sz = tokSize(), sinx = Math.sin(rad(cam.rx));
+    const lift = sz * 0.95 * (sinx / Math.sin(rad(TILT)));
+    const list = Object.values(toks).filter(t => t.el.style.display !== "none");
+    const items = list.map(t => {
+      const p = project(t.pos[0], t.pos[1], 0);
+      const k = Math.max(.9, Math.min(1.25, p.f));
+      const s = (t.id === LEAD ? sz*1.12 : sz) * k;
+      return {t, x:p.x, y:p.y, s, k, r: s/2 + 3};
+    });
+    const Wd = W(), Hd = H() - BOTTOM_H();
+    const pool = items.filter(o => !o.t.walking && o.t.s === "pool");
+    const inView = pool.filter(o => o.x > -o.r && o.x < Wd + o.r && o.y > -o.r && o.y < Hd + o.r);   // 拉近時畫面外的人不用管
+    const pb = poolBox(Wd, Hd);
+    if (inView.length) {   // 平台在畫面上太小（手機轉 90° 後只有一欄寬）放不下這麼多人：左右（再不夠上下）往外放寬，最多到畫面邊
+      const r = Math.max(...inView.map(o => o.r)), need = inView.length * Math.pow(2 * r * 1.06, 2) * 1.25;
+      for (let i = 0; i < 40 && (pb[2] - pb[0]) * (pb[3] - pb[1]) < need; i++) {
+        pb[0] = Math.max(4, pb[0] - 6); pb[2] = Math.min(Wd - 18, pb[2] + 6);
+        if (pb[0] === 4 && pb[2] === Wd - 18) { pb[1] = Math.max(4, pb[1] - 6); pb[3] = Math.min(Hd - 4, pb[3] + 6); }
+      }
+    }
+    relax(inView, pb);
+    const heads = [];
+    for (const o of items) {
+      const t = o.t;
+      t.el.style.setProperty("--sz", o.s.toFixed(1) + "px");
+      t.el.style.setProperty("--lift", (lift*o.k).toFixed(1) + "px");
+      t.el.style.transform = `translate3d(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px,0)`;
+      t.el.style.zIndex = String(1000 + Math.round(o.y));
+      t.screen = [o.x, o.y - lift*o.k];
+      const up = t.s === "decide" ? 30 : 0;   // 第 2 輪：頭上的金鑽石也不讓房名壓到
+      heads.push([o.x - o.s/2, o.y - lift*o.k - o.s/2 - up, o.s, o.s + up]);
+    }
+    host.classList.toggle("labels-far", cam.s < fitScale(0, baseRz()).s * 1.6);
+    placeBubble(sz, lift);
+    const hotRects = [], hp = {};
+    for (const [k, b] of Object.entries(hots)) {
+      const [x,y,z] = k === "mail" && baseRz() === -90 ? HOT_MAIL_PORTRAIT : HOT_AT[k], p = project(x, y, z * Math.max(sinx, 0) / Math.sin(rad(TILT)));
+      if (!b._w) { b._w = b.offsetWidth || 44; b._hh = b.offsetHeight || 36; }
+      // T204b 小修：手機直式（房子轉 90°）信箱會貼在左緣 → 夾在畫面內、離邊 10px
+      hp[k] = {b, x: Math.max(b._w/2 + 10, Math.min(Wd - b._w/2 - 10, p.x)), y: Math.max(b._hh/2 + 10, Math.min(Hd - b._hh/2 - 10, p.y))};
+    }
+    if (hp.mail) unstackMail(hp, Wd, Hd);   // 第 2 輪：信箱標記不能和其他入口按鈕疊在一起
+    for (const {b, x: hx, y: hy} of Object.values(hp)) {
+      b.style.transform = `translate3d(${hx.toFixed(1)}px,${hy.toFixed(1)}px,0) translate(-50%,-50%)`;
+      b.style.zIndex = String(1000 + Math.round(hy));
+      hotRects.push([hx - b._w/2, hy - b._hh/2, b._w, b._hh]);
+    }
+    placeLabels(heads.concat(hotRects)); lastHeads = heads;
+    if (flight) flight();
+    posStamp();
+  }
+
+  /* ============================================================
+     交棒（設計規格 4.2）：一般（綠章）、退回（紅章＋信封送回）、交給卓倫（文件夾飛信箱）、叫回待命的人（托盤）
+     ============================================================ */
+  let flight = null;
+  function drawTrail(a, b, upto, Hh = 150) {
+    if (!a) { trail.firstChild.setAttribute("d", ""); return; }
+    let d = "";
+    for (let i=0;i<=24;i++){ const e = i/24 * upto; const p = project(a[0]+(b[0]-a[0])*e, a[1]+(b[1]-a[1])*e, 30 + Math.sin(Math.PI*e)*Hh); d += (i ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1); }
+    trail.firstChild.setAttribute("d", d);
+  }
+  function arcTo(a, b, ms, onDone, Hh = 150) {
+    const t0 = performance.now();
+    const run = () => {
+      const k = Math.min(1, (performance.now() - t0)/ms), e = ease(k);
+      drawTrail(a, b, e, Hh);
+      const x = a[0] + (b[0]-a[0])*e, y = a[1] + (b[1]-a[1])*e, z = 30 + Math.sin(Math.PI*e)*Hh;
+      const p = project(x, y, z);
+      env.style.opacity = String(Math.min(1, k*8));
+      env.style.transform = `translate3d(${p.x}px,${p.y}px,0) rotate(${-14 + 22*e}deg) scale(${(.9 + .18*Math.sin(Math.PI*e)) * Math.max(.8, Math.min(1.3, cam.s / fitScale(0, baseRz()).s * .5 + .5))})`;
+      return k;
+    };
+    flight = run;
+    const loop = () => { if (flight !== run) return; const k = run(); if (k < 1) requestAnimationFrame(loop); else { flight = () => { const p = project(b[0], b[1], 30); env.style.transform = `translate3d(${p.x}px,${p.y}px,0)`; }; onDone && onDone(); } };
+    requestAnimationFrame(loop);
+  }
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const wait = ms => sleep(reduce() ? 0 : ms);
+  const fly = (a, b, ms=800, Hh=150) => new Promise(r => { arcTo(a, b, ms, r, Hh); updateOverlay(); });
+  const walkP = (t, path) => new Promise(r => walkPath(t, path, r));
+  const HUB = () => { const x = toks[LEAD]; const p = x && x.el.style.display !== "none" ? x.pos : R.living.spot[0]; return [p[0] + 20, p[1] - 40]; };
+  const SVG_ENV = `<svg viewBox="0 0 44 30" width="56" height="38"><rect x="1" y="1" width="42" height="28" rx="3" fill="#D2AE84" stroke="#9C7448" stroke-width="1.4"/><path d="M2 3 22 17 42 3" fill="none" stroke="#9C7448" stroke-width="1.4"/><circle cx="22" cy="17" r="4.4" fill="#B0245A"/><path class="ok" d="M17 17l3.4 3.4L28 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0"/><path class="no" d="M18 13l8 8M26 13l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0"/></svg>`;
+  const SVG_FOLDER = `<svg viewBox="0 0 44 32" width="58" height="42"><path d="M2 6a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="#E9B949" stroke="#A97A16" stroke-width="1.4"/><rect x="7" y="9" width="28" height="15" rx="1.5" fill="#FFFDF5" transform="rotate(-4 21 16)"/><path d="M11 13h18M11 17h14" stroke="#B5ADA0" stroke-width="1.2" transform="rotate(-4 21 16)"/><path d="M2 12h40v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="#F4C76B" stroke="#A97A16" stroke-width="1.4"/><circle cx="34" cy="22" r="5" fill="none" stroke="#2E9E5B" stroke-width="1.8"/><text x="34" y="24.6" font-size="6.5" text-anchor="middle" fill="#2E9E5B" font-weight="700">核</text></svg>`;
+  const SVG_STAMP = (ok) => `<svg viewBox="0 0 54 54" width="64" height="64"><circle cx="27" cy="27" r="23" fill="rgba(255,255,255,.85)" stroke="${ok ? "#2E9E5B" : "#D7263D"}" stroke-width="4"/><circle cx="27" cy="27" r="17" fill="none" stroke="${ok ? "#2E9E5B" : "#D7263D"}" stroke-width="1.6"/><text x="27" y="34" font-size="19" text-anchor="middle" fill="${ok ? "#2E9E5B" : "#D7263D"}" font-weight="900" font-family="PingFang TC,Noto Sans CJK TC,sans-serif">${ok ? "核" : "退"}</text></svg>`;
+  let stampPt = null;
+  function stamp(ok) {     // 蓋章：落下、停 0.65 秒、淡出（總長 1.15 秒）
+    stampPt = HUB(); stampEl.innerHTML = SVG_STAMP(ok); posStamp();
+    stampEl.dataset.kind = ok ? "ok" : "no";
+    stampEl.classList.remove("go"); void stampEl.offsetWidth; stampEl.classList.add("go"); updateOverlay();
+    setTimeout(() => { const m = env.querySelector(ok ? ".ok" : ".no"); if (m) m.setAttribute("opacity", "1"); }, 200);
+    return sleep(1150).then(() => { stampEl.classList.remove("go"); stampPt = null; });
+  }
+  function posStamp() { if (!stampPt) return; const p = project(stampPt[0], stampPt[1], 30); stampEl.style.left = p.x + "px"; stampEl.style.top = p.y + "px"; }
+  function envReset(kind) { env.innerHTML = kind === "folder" ? SVG_FOLDER : SVG_ENV; env.dataset.kind = kind; }
+  function envDone() { env.style.opacity = "0"; flight = null; drawTrail(null); stampPt = null; updateOverlay(); }
+  function received(t, txt="收到") { if (!t) return; const r = t.el.querySelector(".recv"); r.textContent = txt; r.classList.add("show"); setTimeout(() => r.classList.remove("show"), 1600); }
+  const tokOf = id => toks[id] && toks[id].el.style.display !== "none" ? toks[id] : null;
+  const mailAt = () => [HOT_AT.mail[0], HOT_AT.mail[1]];
+  const posOf = id => id === CHOLUN ? mailAt() : id === LEAD ? HUB() : (tokOf(id) || {}).pos || HUB();
+  function bumpMail() { for (const n of [hots.mail]) { n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); } opts.onBump && opts.onBump(); }
+
+  /* 減少動態（系統設定或畫面設定關掉動畫）：不飛、不走路，信封／文件夾在終點淡入淡出（規格 1.1） */
+  async function fadeHand(kind, ev) {
+    const P0 = kind === "back" ? (ev.from === LEAD ? ev.to : ev.from) : ev.to;
+    const at = kind === "cholun" ? mailAt() : posOf(P0);
+    envReset(kind === "cholun" ? "folder" : "env");
+    if (kind === "normal" || kind === "back") { const m = env.querySelector(kind === "back" ? ".no" : ".ok"); m && m.setAttribute("opacity", "1"); }
+    const p = project(at[0], at[1], 30);
+    flight = () => { const q = project(at[0], at[1], 30); env.style.transform = `translate3d(${q.x}px,${q.y}px,0)`; };
+    flight();
+    host.classList.add("fading");
+    const a = env.animate ? env.animate([{opacity:0},{opacity:1, offset:.25},{opacity:1, offset:.75},{opacity:0}], {duration:1400, easing:"ease-in-out"}) : null;
+    env.style.opacity = a ? "0" : "1";
+    received(kind === "cholun" ? null : tokOf(P0) || tokOf(LEAD), kind === "back" ? "改一下" : "收到");
+    await sleep(1400);
+    host.classList.remove("fading");
+    envDone();
+    if (kind === "cholun") bumpMail();
+    void p;
+  }
+  async function playOne(ev) {
+    const kind = handoffKind(ev); if (!kind) return;
+    host.dataset.hand = kind;
+    try {
+      if (reduce()) return await fadeHand(kind, ev);
+      if (kind === "normal") {
+        envReset("env");
+        if (ev.from !== LEAD) await fly(posOf(ev.from), HUB());
+        else { const h = HUB(); flight = () => { const p = project(h[0], h[1], 30); env.style.opacity = "1"; env.style.transform = `translate3d(${p.x}px,${p.y}px,0)`; }; flight(); }
+        await stamp(true);
+        if (ev.to !== LEAD) await fly(HUB(), posOf(ev.to));
+        envDone(); received(tokOf(ev.to) || tokOf(LEAD));
+      } else if (kind === "back") {
+        const who = ev.from === LEAD || ev.from === CHOLUN ? ev.to : ev.from;
+        envReset("env");
+        await fly(posOf(who), HUB());
+        await stamp(false);
+        await fly(HUB(), posOf(who));
+        envDone(); received(tokOf(who), "改一下");
+      } else if (kind === "cholun") {
+        envReset("folder");
+        const p0 = ev.from !== LEAD && tokOf(ev.from) ? posOf(ev.from) : HUB();
+        flight = () => { const p = project(p0[0], p0[1], 30); env.style.opacity = "1"; env.style.transform = `translate3d(${p.x}px,${p.y}px,0) scale(1.05)`; }; flight();
+        await wait(650);
+        await fly(p0, mailAt(), 950, 190);
+        envDone(); bumpMail();
+      } else if (kind === "call") {
+        const X = tokOf(LEAD), S = tokOf(ev.to);
+        if (!X || !S || !ROOM_OF[ev.to]) { return await playOne({...ev, tray:false}); }
+        const key = (S.s === "pool" && view.members[ev.to] && view.members[ev.to].at) || (MEMBERS[ev.to] || {}).pool || "lounger2";
+        const spot = POOL_SPOTS[key] || POOL_SPOTS.lounger2;
+        S.manual = true; S.walkId = (S.walkId || 0) + 1; S.walking = false; S.el.classList.remove("walking");
+        S.pos = [...spot.p]; setMarks(S, {s:"pool"}); updateOverlay();   // 叫回前：她還在泳池
+        const home = [...X.pos];
+        const near = [spot.p[0] + 34, spot.p[1] - 30];
+        const out = home[1] < 712 ? [home, [580,600], BACKDOOR, [580,744], ...spot.via.filter(v => v[1] < near[1] + 1), near] : [home, near];
+        X.manual = true; X.el.classList.add("tray");
+        await walkP(X, out);
+        envReset("env");
+        await fly([X.pos[0], X.pos[1] - 10], S.pos, 520, 40);
+        envDone(); received(S);
+        X.el.classList.remove("tray");
+        S.manual = false;
+        const back = pending || view; if (back.members[ev.to]) { setMarks(S, back.members[ev.to]); walkTo(S, placeFor(ev.to, back.members[ev.to])); }
+        await walkP(X, [...out].reverse());
+        X.manual = false;
+      }
+    } finally { delete host.dataset.hand; }
+  }
+  const queue = []; let running = false;
+  async function runQueue() {
+    running = true; host.classList.add("handing");
+    try {
+      while (queue.length) {
+        const ev = queue.shift();
+        try { await playOne(ev); } catch (e) { console.error("交棒動畫出錯（略過這一則）：", e); envDone(); }
+        if (queue.length) await sleep(250);
+      }
+    } finally {
+      running = false; host.classList.remove("handing");
+      for (const t of Object.values(toks)) { t.manual = false; t.el.classList.remove("tray"); }
+      if (pending) { const p = pending; pending = null; applyData(p, true); }
+      opts.onIdle && opts.onIdle();
+    }
+  }
+
+  /* ============================================================
+     點房間 → 拉近 → 儀表板打開右側面板（面板內容由儀表板畫）
+     ============================================================ */
+  function openMember(id) {
+    const rid = ROOM_OF[id];
+    lastFocus = sr.activeElement || null;
+    if (rid) focusCam(rid); else { if (!overviewCam) overviewCam = {...cam}; host.classList.add("panel-open"); }
+    hideHint();
+    opts.onRoom && opts.onRoom(id, rid ? {name: R[rid].name, en: R[rid].en, spotTxt: view && view.members[id] && view.members[id].s === "pool" ? (POOL_SPOTS[view.members[id].at] || {}).txt || "" : ""} : null);
+  }
+  let lastFocus = null;
+  function focusCam(rid) {
+    focusRoom = rid;
+    if (!overviewCam) overviewCam = {...cam};
+    host.classList.add("panel-open");
+    flyTo(roomCam(rid, mode3d), 850);
+  }
+  function hotClick(kind) {
+    hideHint();
+    if (kind === "mail") lastFocus = sr.activeElement || null;
+    if (kind === "mail") {
+      focusRoom = null;
+      if (!overviewCam) overviewCam = {...cam};
+      host.classList.add("panel-open");
+      const pw = panelW(), s = Math.min(2.2, Math.max(cam.s, fitScale(0, baseRz()).s * 2.4));
+      flyTo({cx:460, cy:220 + (isMobile() ? 120 : 0), s, rx: mode3d ? 48 : 0, rz: mode3d ? cam.rz : baseRz(), ox:-pw/2}, 850);
+    }
+    opts.onHot && opts.onHot(kind);
+  }
+  function unfocus(noFly) {
+    const was = host.classList.contains("panel-open");
+    host.classList.remove("panel-open");
+    focusRoom = null;
+    if (!noFly && was) flyTo(overviewCam ? {...overviewCam, ox:0} : overview(mode3d), 850);
+    overviewCam = null;
+    if (!noFly && lastFocus && lastFocus.isConnected && lastFocus.focus) lastFocus.focus({preventScroll:true});   // 返回不迷路：焦點回到原本點的頭像／房名
+    lastFocus = null;
+  }
+
+  /* ============================================================
+     操作（卓倫 12-07）：左鍵拖曳＝移動；右鍵或 Shift＋拖曳＝旋轉（左右）／傾斜（上下）；滾輪縮放；觸控單指移動、雙指縮放＋旋轉
+     ============================================================ */
+  const ptrs = new Map(); let drag = null, moved = false;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const clampS = s => { const f = fitScale(0, baseRz()).s; return clamp(s, f*.7, f*7); };
+  function pinchInfo() { const [a,b] = [...ptrs.values()]; return {d: Math.hypot(b.x-a.x, b.y-a.y), ang: Math.atan2(b.y-a.y, b.x-a.x), mx:(a.x+b.x)/2, my:(a.y+b.y)/2}; }
+  function syncModeFromRx() { const on = cam.rx > 6; if (on !== mode3d) setMode3d(on, {noFly:true}); }
+  function wireInput() {
+    stage.addEventListener("contextmenu", e => e.preventDefault());
+    stage.addEventListener("pointerdown", e => {
+      try { stage.setPointerCapture(e.pointerId); } catch (x) { /* 合成事件沒有 pointer capture */ }
+      ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+      moved = false;
+      if (ptrs.size === 1) drag = {x:e.clientX, y:e.clientY, rot: e.pointerType !== "touch" && (e.button === 2 || e.shiftKey), cam:{...cam}};
+      else drag = {pinch:true, ...pinchInfo(), cam:{...cam}};
+      cancelAnimationFrame(anim);
+    });
+    stage.addEventListener("pointermove", e => {
+      if (!ptrs.has(e.pointerId) || !drag) return;
+      ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+      if (drag.pinch && ptrs.size >= 2) {
+        const p = pinchInfo();
+        cam.s = clampS(drag.cam.s * p.d / drag.d);
+        cam.rz = drag.cam.rz + (p.ang - drag.ang) * 180/Math.PI;
+        const dyTilt = p.my - drag.my;
+        if (Math.abs(dyTilt) > 30 && Math.abs(p.d - drag.d) < 40) { cam.rx = clamp(drag.cam.rx - dyTilt*.25, 0, 68); syncModeFromRx(); }
+        moved = true; applyCam(); return;
+      }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; stage.classList.add("dragging"); hideHint(); }
+      if (!moved) return;
+      if (!drag.rot) {
+        const u = -dx/cam.s, v = -dy/(cam.s*Math.max(.3, Math.cos(rad(cam.rx))));
+        const cz = Math.cos(rad(cam.rz)), sz = Math.sin(rad(cam.rz));
+        cam.cx = drag.cam.cx + u*cz + v*sz; cam.cy = drag.cam.cy - u*sz + v*cz;
+      } else {
+        cam.rz = drag.cam.rz + dx * .3;
+        cam.rx = clamp(drag.cam.rx - dy * .28, 0, 68);
+        syncModeFromRx();
+      }
+      applyCam();
+    });
+    const endPtr = e => {
+      ptrs.delete(e.pointerId);
+      if (ptrs.size === 1) { const [p] = [...ptrs.values()]; drag = {x:p.x, y:p.y, rot:false, cam:{...cam}}; return; }
+      if (ptrs.size === 0) {
+        stage.classList.remove("dragging");
+        if (!moved && e.type === "pointerup") {   // 點擊：找房間
+          const hit = sr.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains("floor"));
+          const r = hit && R[hit.dataset.room];
+          if (r && r.who) openMember(r.who);
+          else if (r && r.id === "foyer") hotClick("diary");
+        }
+        if (moved && cam.rx < 6 && cam.rx > 0) { cam.rx = 0; applyCam(); }   // 拖到接近平面時吸附回俯看
+        drag = null;
+      }
+    };
+    stage.addEventListener("pointerup", endPtr); stage.addEventListener("pointercancel", endPtr);
+    stage.addEventListener("wheel", e => {
+      e.preventDefault(); cancelAnimationFrame(anim); hideHint();
+      const r = host.getBoundingClientRect();
+      const before = unproject(e.clientX - r.left, e.clientY - r.top);
+      cam.s = clampS(cam.s * Math.exp(-e.deltaY * .0015));
+      const after = unproject(e.clientX - r.left, e.clientY - r.top);
+      cam.cx += before.x - after.x; cam.cy += before.y - after.y;
+      applyCam();
+    }, {passive:false});
+    const on = (id, fn) => $id(id).addEventListener("click", fn);
+    on("b2d", () => setMode3d(false));
+    on("b3d", () => setMode3d(true));
+    on("bRotL", () => rotate(-45));
+    on("bRotR", () => rotate(45));
+    on("bIn", () => flyTo({...cam, s: clampS(cam.s*1.35)}, 350));
+    on("bOut", () => flyTo({...cam, s: clampS(cam.s/1.35)}, 350));
+    on("bHome", () => { if (host.classList.contains("panel-open")) opts.onEscape ? opts.onEscape() : unfocus(); else flyTo(overview(mode3d), 800); });
+    on("lgToggle", e => { const c = $id("legend").classList.toggle("closed"); e.currentTarget.textContent = c ? "圖例" : "收起"; e.currentTarget.setAttribute("aria-expanded", String(!c));
+      if (!isMobile() && !focusRoom && !host.classList.contains("panel-open")) flyTo(overview(mode3d), 400); });
+    document.addEventListener("keydown", e => {
+      if (!host || host.hidden || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const tg = e.composedPath ? e.composedPath()[0] : e.target;
+      if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName || "")) return;
+      if (opts.blockKeys && opts.blockKeys(e)) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); flyTo({...cam, rz: cam.rz - 15}, 200); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); flyTo({...cam, rz: cam.rz + 15}, 200); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); flyTo({...cam, rx: clamp(cam.rx + 8, 0, 68)}, 200, syncModeFromRx); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); const rx = cam.rx - 8 < 6 ? 0 : cam.rx - 8; flyTo({...cam, rx}, 200, syncModeFromRx); }
+      else if (e.key === "+" || e.key === "=") { e.preventDefault(); flyTo({...cam, s: clampS(cam.s*1.25)}, 250); }
+      else if (e.key === "-" || e.key === "_") { e.preventDefault(); flyTo({...cam, s: clampS(cam.s/1.25)}, 250); }
+    });
+    let rzT = 0;
+    addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(relayout, 60); });
+    if ("ResizeObserver" in window) {   // 房子畫面大小變了（樣式剛載好、露台多一列會議模式提示、手機轉向）→ 重算全景
+      let last = "";
+      new ResizeObserver(() => { const k = W() + "x" + H(); if (k !== last) { last = k; clearTimeout(rzT); rzT = setTimeout(relayout, 30); } }).observe(host);
+    }
+  }
+  function rotate(deg) {
+    if (!mode3d) setMode3d(true, {noFly:true});
+    flyTo({...cam, rx: Math.max(cam.rx, TILT - 4), rz: cam.rz + deg}, 600);
+  }
+  function relayout() {
+    if (!host || host.hidden) return;
+    obsCache = null;
+    for (const b of Object.values(labels)) b._wf = 0;   // 第 2 輪：樣式或字型剛載好、手機轉向 → 房名寬度重量
+    for (const b of Object.values(hots)) b._w = 0;
+    if (focusRoom) Object.assign(cam, roomCam(focusRoom, mode3d));
+    else if (!host.classList.contains("panel-open")) Object.assign(cam, overview(mode3d));
+    applyCam();
+  }
+  let tip = null;
+  function showTip(e, text) { if (!text) return; tip.textContent = text; const r = e.currentTarget.getBoundingClientRect(); tip.style.left = (r.left + r.width/2 - 30) + "px"; tip.style.top = (r.top - 34) + "px"; tip.classList.add("show"); }
+  function hideTip() { tip && tip.classList.remove("show"); }
+  function hideHint() { const h = $id("hint"); if (h && !h.classList.contains("hide")) { h.classList.add("hide"); obsCache = null; if (applied) updateOverlay(); } }
+
+  const SHELL = `
+  <main id="stage" aria-label="倫居平面圖。拖曳移動、右鍵拖曳或旋轉鈕旋轉、滾輪縮放、點房間拉近"><div class="house" id="house"></div></main>
+  <div id="overlay"></div>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <aside class="legend" id="legend" aria-label="圖例">
+    <h3><span class="t">圖例</span><button type="button" id="lgToggle" aria-expanded="true">收起</button></h3>
+    <ul>
+      <li><span class="lg" style="background:var(--live);box-shadow:0 0 0 3px rgba(34,160,91,.25)"></span>綠圈＋亮燈＝工作中</li>
+      <li><span class="lg" style="background:linear-gradient(135deg,#FFDF94,#E2A73C)"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z" fill="#3D2A00"/></svg></span>金鑽石＝等你決定</li>
+      <li><span class="lg" style="background:#F28AA0"><svg width="12" height="13" viewBox="0 0 20 22"><path d="M2 2h16v13l-5 5H2Z" fill="#D7263D"/></svg></span>紅便條＝退回重改</li>
+      <li><span class="lg" style="background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3A5FC4" stroke-width="2.4"><path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"/></svg></span>沙漏＝背景工作在跑</li>
+      <li><span class="lg" style="background:#7FD3D8"></span>在泳池＝待命・房間熄燈</li>
+      <li><span class="lg" style="background:var(--terrace);color:#fff;font-size:10px;font-weight:800;border-radius:9px;width:26px">×2</span>同類型兩位</li>
+    </ul>
+  </aside>
+  <nav class="cam" aria-label="鏡頭">
+    <div class="pill" role="group" aria-label="視角">
+      <button type="button" id="b2d" aria-pressed="true" title="俯看平面圖（2D）"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9V3M12 12v9"/></svg><span class="lbl">平面</span></button>
+      <button type="button" id="b3d" aria-pressed="false" title="立體（3D）"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7Z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span class="lbl">立體</span></button>
+    </div>
+    <div class="pill" role="group" aria-label="旋轉與縮放">
+      <button type="button" id="bRotL" class="rot" aria-label="向左旋轉" title="向左旋轉（鍵盤 ←）"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button type="button" id="bRotR" class="rot" aria-label="向右旋轉" title="向右旋轉（鍵盤 →）"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="bOut" aria-label="縮小" title="縮小"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" id="bIn" aria-label="放大" title="放大"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="bHome" title="回到全景"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span class="lbl">全景</span></button>
+    </div>
+  </nav>
+  <div class="hint" id="hint" aria-hidden="true"></div>`;
+
+  /* ============================================================
+     對外介面：TeamHouse.create(host, opts) → {update, play, unfocus, show, debug}
+     opts：avatar(id)、onRoom(id, room)、onHot(kind)、onEscape()、onBump()、onIdle()、blockKeys(e)
+     ============================================================ */
+  let inst = null;
+  function create(el, o) {
+    if (inst) return inst;
+    host = el; opts = o || {};
+    sr = host.attachShadow({mode:"open"});
+    sr.innerHTML = (CSS_TEXT ? `<style>${CSS_TEXT}</style>` : `<link rel="stylesheet" href="house.css">`) + SHELL;
+    stage = $id("stage"); overlay = $id("overlay"); house = $id("house"); tip = $id("tip");
+    $id("hint").textContent = isMobile() ? "單指移動・雙指縮放旋轉・點房間拉近" : "拖曳移動・右鍵拖曳旋轉・滾輪縮放・點房間拉近";
+    buildScene(); buildOverlay(); wireInput();
+    let seen = null; try { seen = localStorage.getItem("lunju-legend-seen"); } catch (e) { /* 無痕 */ }
+    const showLeg = Q.get("legend") === "1" || (Q.get("legend") !== "0" && !seen);
+    if (!showLeg) { $id("legend").classList.add("closed"); $id("lgToggle").textContent = "圖例"; $id("lgToggle").setAttribute("aria-expanded", "false"); }
+    try { localStorage.setItem("lunju-legend-seen", "1"); } catch (e) { /* 無痕 */ }
+    if (Q.get("fps") === "1") { perf.el = document.createElement("div"); perf.el.className = "fps"; perf.el.textContent = "拖曳看 fps"; sr.appendChild(perf.el); }
+    if (Q.get("lite") === "1") host.classList.add("lite");
+    setTimeout(hideHint, 6000);
+    inst = {
+      /* v＝fromWorld() 的結果＋sayHtml。交棒動畫播放中先記著，播完再套（走路接在動畫後面） */
+      update(v) {
+        if (running) { pending = v; return; }
+        const first = !applied;
+        applyData(v, !first);
+        if (first && !host.hidden) ensureLayout();
+      },
+      play(evs) { const list = (evs || []).filter(e => handoffKind(e)); if (!list.length || !applied) return 0; queue.push(...list.slice(0, 5)); if (!running) runQueue(); return list.length; },
+      busy: () => running,
+      unfocus,
+      focusMember: id => openMember(id),
+      setMotion(on) { host.classList.toggle("no-motion", !on); },
+      show(on) {
+        host.hidden = !on;
+        if (on) ensureLayout();
+      },
+      relayout,
+      setMode3d: on => setMode3d(on),
+      debug() {
+        const t = {};
+        for (const [k, x] of Object.entries(toks)) t[k] = {pos: x.pos.map(n => Math.round(n)), s: x.s, walking: x.walking, shown: x.el.style.display !== "none", screen: x.screen ? x.screen.map(n => Math.round(n)) : null};
+        const lab = {};
+        for (const [k, b] of Object.entries(labels)) { const r = b.getBoundingClientRect(); lab[k] = {short: b.classList.contains("short"), nofit: b.classList.contains("nofit"), over: b.classList.contains("over"), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height)}; }
+        const ht = {};
+        for (const [k, b] of Object.entries(hots)) { const r = b.getBoundingClientRect(); ht[k] = {x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), text: b.textContent}; }
+        const rooms = {};
+        for (const r of ROOMS) rooms[r.id] = (r.g.className.match(/\b(on|off|decide|back|bg)\b/g) || []).join(" ");
+        return {cam: {...cam}, mode3d, focusRoom, toks: t, labels: lab, hots: ht, rooms, running, queue: queue.length, hand: host.dataset.hand || "",
+                divs: house.querySelectorAll("div").length, mode: host.dataset.mode, lite: host.classList.contains("lite"),
+                bubble: {text: bubble.textContent, hidden: bubble.classList.contains("hide")}, legendOpen: !legendClosed(), baseRz: baseRz(),
+                heads: lastHeads.map(r => r.map(n => Math.round(n))), host: host.getBoundingClientRect().toJSON(),
+                env: {opacity: +getComputedStyle(env).opacity, kind: env.dataset.kind || ""}, stamp: stampEl.classList.contains("go") ? stampEl.dataset.kind : "",
+                mailBump: hots.mail.classList.contains("bump"), obstacles: obstacles().map(r => r.map(n => Math.round(n))), poolBox: poolBox(W(), H() - BOTTOM_H()).map(n => Math.round(n)), fading: host.classList.contains("fading"), panelOpen: host.classList.contains("panel-open")};
+      },
+    };
+    return inst;
+  }
+  function ensureLayout() {
+    if (!host || host.hidden || !applied) return;
+    if (!laidOut) { laidOut = true; Object.assign(cam, overview(mode3d)); setMode3d(mode3d, {noFly:true}); }
+    relayout();
+  }
+  root.TeamHouse = Object.assign(api, { create, setCSS: s => { CSS_TEXT = String(s || ""); } });
+  Object.defineProperty(root.TeamHouse, "instance", { get: () => inst });
+})(typeof window !== "undefined" ? window : globalThis);
+
+TeamHouse.setCSS("/* 團隊儀表板「倫居・藍灣」大房子（T204b）：房子畫面的樣式（Shadow DOM 裡，不會影響儀表板其他畫面）。\n   從美術總監原型 design/擬人世界-房子/index.html 的 <style> 搬過來，數值照抄；改的只有：\n   - body／:root → :host（房子畫面本身）；舞台、疊加層、鏡頭列、圖例改成相對房子畫面（露台下方）定位\n   - 拿掉露台、原型控制、側邊面板、列表版佔位（這些在儀表板裡）\n   - 入口按鈕改成中心對齊＋夾在畫面內（T204b 小修：手機信箱不貼左緣）；房名被頭像壓到時換角（.over 浮到最上層） */\n\n/* ============================================================\n   倫居・藍灣｜大房子平面圖（2D↔3D）T141 原型｜美術總監 2026-12-07\n   - 純 CSS 3D transform，不載入任何外部函式庫或網路字型\n   - 場景（地板、牆、家具）在 .house（preserve-3d）；人物、房名、信封、標記是 2D 疊加層（JS 投影座標）\n   - 色票沿用 T137（design/擬人世界/設計規格.md 1.1）\n   ============================================================ */\n:host{\n  --paper:#F7F3EC; --surface:#FFFFFF; --ink:#1D1B2E; --ink-2:#4F4C63; --ink-3:#66637A;\n  --line:#E7DFD3; --terrace:#1E1B3A; --gold:#F4C76B; --gold-hi:#FFDF94; --gold-ink:#3D2A00;\n  --urgent:#D7263D; --bay:#0B6F78; --live:#22A05B; --focus:#2FB4B8;\n  --sh-1:0 1px 2px rgba(29,27,46,.06),0 4px 12px rgba(29,27,46,.06);\n  --sh-2:0 2px 6px rgba(29,27,46,.08),0 12px 28px rgba(29,27,46,.12);\n  --sh-3:0 8px 24px rgba(29,27,46,.16),0 24px 60px rgba(29,27,46,.18);\n  --ease:cubic-bezier(.2,.8,.2,1);\n  --font:\"PingFang TC\",\"Noto Sans TC\",\"Noto Sans CJK TC\",\"Microsoft JhengHei\",sans-serif;\n  --serif:\"Noto Serif Display\",\"Noto Serif\",Georgia,serif;\n\n  /* 場景色（平日） */\n  --sky-1:#EAF3F1; --sky-2:#F7F1E6;\n  --grass:#C7DDA6; --grass-2:#B5D18F; --hedge:#7FA86A; --street:#8D8B95; --walk:#E6DFD2;\n  --slab:#E9E1D3; --wall:#FBF7F0; --wall-2:#EDE4D5; --cap:#2E2A40;\n  --sand:#F1DFB6; --sand-2:#E8D2A1; --sea:#2C9DB0; --sea-2:#0B6F78; --water:#47C4CC; --water-2:#1E9BB0;\n  --deck:#C29466; --stone:#EEE7DB;\n  --tint:rgba(16,14,40,0);          /* 全景色罩（深夜用） */\n  --off:rgba(30,27,58,.30);          /* 熄燈房間罩 */\n  --wood:#B88A5A; --wood-2:#9A6E43; --white-f:#F4F1EA; --metal:#9AA3AE; --metal-2:#7C8692;\n}\n:host([data-mode=\"night\"]){\n  --sky-1:#0E0D24; --sky-2:#1A1638;\n  --grass:#1E2C33; --grass-2:#1A2730; --hedge:#17323A; --street:#1B1D29; --walk:#2A2A3C;\n  --slab:#2A2744; --wall:#3B3758; --wall-2:#2F2B4A; --cap:#0C0B19;\n  --sand:#3B3654; --sand-2:#332E4A; --sea:#0D2A44; --sea-2:#081A2E; --water:#1E8FA8; --water-2:#0E5C74;\n  --deck:#4A3B48; --stone:#35324D;\n  --tint:rgba(10,8,34,.58); --off:rgba(4,3,16,.84);\n}\n:host([data-mode=\"resort\"]){ --off:rgba(30,27,58,.46); }\n:host([data-mode=\"night\"]) .rm.on .face::after,:host([data-mode=\"night\"]) .rm.on .top::after{background:rgba(255,170,80,.07)}\n:host([data-mode=\"night\"]) .rm.on .floor{box-shadow:inset 0 0 0 1px rgba(255,200,120,.4),inset 0 0 40px rgba(255,170,60,.35)}\n\n*{box-sizing:border-box}\n:host{display:block;position:fixed;left:0;right:0;top:var(--hv-top,64px);bottom:var(--hv-bottom,0px);z-index:5;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font);\n  -webkit-font-smoothing:antialiased;font-feature-settings:\"tnum\";font-size:15px;line-height:1.5}\n:host([hidden]){display:none}\nbutton{font:inherit;color:inherit}\n:focus-visible{outline:3px solid var(--focus);outline-offset:2px}\n.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n/* ---------- 1. 舞台 ---------- */\n#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;\n  background:radial-gradient(120% 90% at 50% 10%,var(--sky-2),var(--sky-1));perspective:2200px}\n#stage.dragging{cursor:grabbing}\n:host([data-mode=\"night\"]) #stage{background:\n  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 28% 9%,#fffa 50%,transparent 51%),\n  radial-gradient(1px 1px at 47% 22%,#fff7 50%,transparent 51%),radial-gradient(1.2px 1.2px at 66% 12%,#fff9 50%,transparent 51%),\n  radial-gradient(1px 1px at 83% 26%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 7%,#fffb 50%,transparent 51%),\n  radial-gradient(120% 90% at 50% 10%,var(--sky-2),var(--sky-1))}\n.house{position:absolute;left:0;top:0;width:1600px;height:1200px;transform-origin:0 0;transform-style:preserve-3d}\n.house *{transform-style:preserve-3d}\n.house div{position:absolute;pointer-events:none}\n.house .floor{pointer-events:auto;cursor:pointer}\n.house .floor,.house .floor *{transform-style:flat}\n.house .floor>div{pointer-events:none}\n\n/* 地面 */\n.ground{left:-1200px;top:-900px;width:4000px;height:3300px;\n  background:linear-gradient(180deg,var(--grass) 0,var(--grass-2) 1840px,var(--grass) 1855px,var(--sand-2) 1862px,var(--sand) 1880px,var(--sand) 1962px,#E9D6AC 1972px,var(--sea) 1980px,var(--sea-2) 2400px)}\n.ground::after{content:\"\";position:absolute;inset:0;background:var(--tint)}\n.flat{transform:translateZ(.6px)}\n.street{left:-1200px;top:0;width:4000px;height:66px;background:var(--street);transform:translateZ(.3px)}\n.street::before{content:\"\";position:absolute;left:0;right:0;top:31px;height:3px;\n  background:repeating-linear-gradient(90deg,#F4EBD0 0 34px,transparent 34px 70px);opacity:.75}\n.walk{left:-1200px;top:66px;width:4000px;height:16px;background:var(--walk);transform:translateZ(.4px)}\n.drive{left:160px;top:66px;width:220px;height:56px;background:linear-gradient(180deg,#CFCAC0,#C3BDB2);transform:translateZ(.5px)}\n.path{left:436px;top:82px;width:48px;height:40px;background:repeating-linear-gradient(180deg,#E7DCCB 0 10px,#D3C4AD 10px 12px);transform:translateZ(.5px)}\n.slab{left:132px;top:112px;width:1460px;height:596px;clip-path:polygon(0 0,1336px 0,1336px 240px,100% 240px,100% 100%,0 100%);background:var(--slab);transform:translateZ(.5px);box-shadow:0 0 0 2px rgba(0,0,0,.05)}\n.backdeck{left:132px;top:700px;width:1460px;height:70px;transform:translateZ(.5px);\n  background:repeating-linear-gradient(90deg,var(--deck) 0 22px,color-mix(in srgb,var(--deck) 82%,#000) 22px 24px)}\n.pooldeck{left:420px;top:760px;width:740px;height:200px;border-radius:26px;background:var(--stone);transform:translateZ(.5px);\n  box-shadow:inset 0 0 0 2px rgba(0,0,0,.05)}\n.pool{left:470px;top:785px;width:620px;height:112px;border-radius:24px;transform:translateZ(.8px);overflow:hidden;\n  background:linear-gradient(180deg,var(--water),var(--water-2));box-shadow:inset 0 0 0 5px #F8F4EC,inset 0 6px 14px rgba(0,40,60,.35)}\n:host([data-mode=\"night\"]) .pool{box-shadow:inset 0 0 0 5px #4B4766,inset 0 0 40px rgba(120,240,255,.55)}\n.pool::before{content:\"\";position:absolute;inset:-20px;opacity:.55;animation:caust 7s ease-in-out infinite alternate;\n  background:radial-gradient(40px 14px at 20% 40%,#fff6,transparent 70%),radial-gradient(60px 16px at 55% 65%,#fff5,transparent 70%),\n  radial-gradient(46px 12px at 80% 30%,#fff6,transparent 70%),radial-gradient(30px 10px at 38% 78%,#fff5,transparent 70%)}\n@keyframes caust{to{transform:translate(18px,6px)}}\n.hedge{background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--hedge) 80%,#fff),var(--hedge));border-radius:10px;transform:translateZ(10px)}\n.wave{left:-1200px;width:4000px;height:4px;transform:translateZ(.6px);opacity:.5;\n  background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 120px);animation:wave 6s linear infinite}\n@keyframes wave{to{background-position:120px 0}}\n\n/* ---------- 2. 房間地板（材質） ---------- */\n.floor{box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),inset 0 0 18px rgba(40,30,20,.16);transform:translateZ(1px)}\n.floor::before{content:\"\";position:absolute;inset:0;opacity:0;transition:opacity .6s;\n  background:radial-gradient(70% 70% at 50% 55%,rgba(255,214,140,.38),rgba(255,214,140,0) 72%)}\n.floor::after{content:\"\";position:absolute;inset:0;background:var(--off);opacity:0;transition:opacity .8s}\n.rm.on .floor::before{opacity:1}\n.rm.off .floor::after{opacity:1}\n:host([data-mode=\"night\"]) .rm.on .floor::before{background:radial-gradient(70% 70% at 50% 52%,rgba(255,214,120,.78),rgba(255,180,80,.28) 60%,rgba(255,170,60,.12) 100%)}\n.winglow{opacity:0;transition:opacity .8s;backface-visibility:visible;background:linear-gradient(180deg,#FFE7A8,#FFC062);box-shadow:0 0 22px 4px rgba(255,190,90,.75)}\n.spill{opacity:0;transition:opacity .8s}\n:host([data-mode=\"night\"]) .rm.on .winglow,:host([data-mode=\"night\"]) .rm.on .spill{opacity:1}\n.rm.decide .floor{box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 30px rgba(244,199,107,.55)}\n.f-concrete{background:radial-gradient(circle at 20% 30%,#0000000d 1px,transparent 2px) 0 0/14px 14px,linear-gradient(#C9C6C0,#C1BDB5)}\n.f-concrete i{position:absolute;left:0;right:0;bottom:20px;height:8px;background:repeating-linear-gradient(45deg,#F2C230 0 10px,#2B2B2B 10px 20px);opacity:.85}\n.f-tile{background:conic-gradient(#EFE6D8 25%,#E2D3BE 0 50%,#EFE6D8 0 75%,#E2D3BE 0) 0 0/28px 28px}\n.f-parquet{background:repeating-linear-gradient(90deg,#8E6D4C 0 16px,#7F6043 16px 17px),linear-gradient(#8E6D4C,#8E6D4C)}\n.f-parquet{background:linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px) 0 0/34px 100%,repeating-linear-gradient(180deg,#90704E 0 15px,#7E5F41 15px 16px)}\n.f-carpet{background:conic-gradient(#A9B9C8 25%,#9DAEBF 0 50%,#A9B9C8 0 75%,#9DAEBF 0) 0 0/40px 40px}\n.f-oak{background:linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/120px 100%,repeating-linear-gradient(180deg,#CFA06A 0 17px,#BD8D59 17px 18px)}\n.f-studio{background:radial-gradient(9px 6px at 22% 70%,#E46A6A88,transparent 70%),radial-gradient(7px 7px at 64% 48%,#4C7EE088,transparent 70%),\n  radial-gradient(10px 5px at 80% 82%,#F2B53488,transparent 70%),radial-gradient(6px 6px at 40% 30%,#3BAA7A88,transparent 70%),linear-gradient(#ECE7DF,#E3DDD3)}\n.f-lab{background:linear-gradient(90deg,#D5DED9 1px,transparent 1px) 0 0/24px 24px,linear-gradient(180deg,#D5DED9 1px,transparent 1px) 0 0/24px 24px,#F4F7F4}\n.f-herring{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23B8935F' stroke-width='1'%3E%3Cpath d='M0 20 20 0M10 30 30 10M20 40 40 20M0 0l20 20M20 20l20 20M-10 30l20 20M30-10l20 20'/%3E%3C/g%3E%3C/svg%3E\") 0 0/40px 40px,#DDBF94}\n.f-tatami{background:linear-gradient(90deg,#5E6B3E 3px,transparent 3px) 0 0/60px 100%,linear-gradient(180deg,#5E6B3E 3px,transparent 3px) 0 0/100% 84px,\n  repeating-linear-gradient(90deg,#DCD39C 0 2px,#D3C98F 2px 4px)}\n.f-dark{background:linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(180deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/30px 30px,#3B3F4C}\n.f-dark i{position:absolute;inset:6px;border:2px solid #39D0E6;border-radius:4px;opacity:.25;box-shadow:0 0 10px #39D0E6;transition:opacity .6s}\n.rm.on .f-dark i{opacity:.8}\n.f-plum{background:radial-gradient(#0000000a 1px,transparent 1.5px) 0 0/8px 8px,#BFA6CF}\n.f-deck{background:linear-gradient(90deg,rgba(0,0,0,.12) 1px,transparent 1px) 0 0/100% 100%,repeating-linear-gradient(90deg,#C49A6C 0 18px,#A97F54 18px 20px)}\n.f-hall{background:repeating-linear-gradient(90deg,#E4CDA8 0 30px,#D7BE96 30px 31px)}\n.f-hall i{position:absolute;left:30px;right:30px;top:14px;bottom:14px;background:repeating-linear-gradient(90deg,#9C4A3A 0 6px,#8B3F31 6px 12px);border-radius:3px;opacity:.55}\n.rug{border-radius:8px;transform:translateZ(1.6px)}\n\n/* ---------- 3. 牆與家具 ---------- */\n.wall-g,.box{transform-style:preserve-3d}\n.face{backface-visibility:hidden;background:linear-gradient(180deg,var(--wall),var(--wall-2))}\n.face::after,.top::after{content:\"\";position:absolute;inset:0;background:var(--tint)}\n.cap{background:var(--cap)}\n.glass{background:linear-gradient(180deg,rgba(190,235,245,.38),rgba(150,210,230,.22));backface-visibility:visible;border-top:2px solid rgba(255,255,255,.7)}\n.glass::after{display:none}\n.garagedoor{background:repeating-linear-gradient(180deg,#D9D4CB 0 8px,#C7C0B4 8px 10px)}\n.rail{background:repeating-linear-gradient(90deg,#8A6440 0 3px,transparent 3px 12px),linear-gradient(180deg,transparent 0 3px,#8A6440 3px 5px,transparent 5px);backface-visibility:visible}\n.railcap{background:#5B3F27}\n.top{inset:0}\n.top svg,.face svg{position:absolute;inset:0;width:100%;height:100%;display:block}\n.c-wood{background:linear-gradient(135deg,#C79B68,#B0844F)} .c-wood-s{background:#94683E}\n.c-dwood{background:linear-gradient(135deg,#7A5636,#644427)} .c-dwood-s{background:#553A22}\n.c-white{background:#F4F1EA} .c-white-s{background:#DCD6CB}\n.c-metal{background:linear-gradient(135deg,#A9B2BC,#8E98A4)} .c-metal-s{background:#76808C}\n.c-green{background:linear-gradient(135deg,#7C9A86,#6A8875)} .c-green-s{background:#5A7664}\n.c-dark{background:#2A2D38} .c-dark-s{background:#1D1F28}\n.c-cream{background:#EFE3CF} .c-cream-s{background:#D7C6AA}\n.c-sofa{background:linear-gradient(135deg,#E8DCC8,#D8C8AE)} .c-sofa-s{background:#C2AF92}\n.c-rose{background:#D9567A} .c-rose-s{background:#B33F62}\n.c-bag{background:#7B5BA8} .c-teal{background:#2FA3A8}\n.screen{background:#1A1E2E;transition:box-shadow .6s,filter .6s}\n.screen svg{opacity:.35;transition:opacity .6s}\n.rm.on .screen{box-shadow:0 0 18px rgba(120,210,255,.75)}\n.rm.on .screen svg{opacity:1}\n.lamp{opacity:.15;transition:opacity .6s}\n.rm.on .lamp{opacity:1}\n.glowdot{border-radius:50%;opacity:0;transition:opacity .6s}\n.rm.on .glowdot{opacity:1}\n.canopy{border-radius:50%;background:radial-gradient(circle at 35% 30%,#9CCB7A,#5E9A4E 60%,#4B8040);box-shadow:0 0 0 2px rgba(0,0,0,.05)}\n:host([data-mode=\"night\"]) .canopy{background:radial-gradient(circle at 35% 30%,#2E5547,#1D3B33 60%,#16302A)}\n.palm{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%235E9A4E'%3E%3Cpath d='M50 50 8 34Q30 20 50 50ZM50 50 30 6Q55 18 50 50ZM50 50 78 8Q74 36 50 50ZM50 50 95 40Q72 60 50 50ZM50 50 70 94Q46 74 50 50ZM50 50 10 78Q28 52 50 50Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='6' fill='%237A5A33'/%3E%3C/svg%3E\") center/contain no-repeat}\n.shadow{border-radius:50%;background:radial-gradient(rgba(20,30,20,.28),transparent 70%)}\n.vac{opacity:0;transition:opacity .6s} :host([data-mode=\"resort\"]) .vac{opacity:1}\n.redo-decal,.hg-decal{opacity:0;transition:opacity .4s}\n.rm.back .redo-decal{opacity:1}\n.rm.bg .hg-decal{opacity:1}\n\n/* ---------- 4. 疊加層：人物、房名、標記 ---------- */\n#overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10}\n.tok{position:absolute;left:0;top:0;width:0;height:0;border:0;padding:0;background:none;pointer-events:none;will-change:transform}\n.tok .hit{position:absolute;left:calc(max(var(--sz),44px) * -.5);top:calc(max(var(--sz),44px) * -.5 - var(--lift));width:max(var(--sz),44px);height:max(var(--sz),44px);border-radius:50%;\n  pointer-events:auto;cursor:pointer;border:0;padding:0;background:none}\n.tok .base{position:absolute;left:calc(var(--sz) * -.55);top:calc(var(--sz) * -.17);width:calc(var(--sz) * 1.1);height:calc(var(--sz) * .34);border-radius:50%;\n  background:radial-gradient(rgba(20,16,30,.38),rgba(20,16,30,0) 70%)}\n.tok .stick{position:absolute;left:-1.5px;width:3px;top:calc(var(--lift) * -1);height:var(--lift);background:linear-gradient(#fff,#cfc7b8);border-radius:2px;\n  box-shadow:0 0 0 1px rgba(0,0,0,.08)}\n.tok .head{position:absolute;left:calc(var(--sz) * -.5);top:calc(var(--sz) * -.5 - var(--lift));width:var(--sz);height:var(--sz);border-radius:50%;\n  background:#fff;padding:3px;box-shadow:0 3px 8px rgba(20,16,40,.35);pointer-events:none;transition:box-shadow .3s}\n.tok .head img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--mc,#ddd)}\n.tok[data-s=\"work\"] .head{background:var(--live);box-shadow:0 0 0 3px rgba(34,160,91,.25),0 3px 8px rgba(20,16,40,.35)}\n.tok[data-s=\"work\"] .head::after{content:\"\";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--live);animation:pulse 2.2s ease-out infinite}\n@keyframes pulse{from{transform:scale(.92);opacity:.9}to{transform:scale(1.35);opacity:0}}\n.tok[data-s=\"busy\"] .head{background:#9FD7B6}\n.tok[data-s=\"decide\"] .head{background:linear-gradient(135deg,var(--gold-hi),#E2A73C);box-shadow:0 0 0 4px rgba(244,199,107,.45),0 0 16px rgba(244,199,107,.9)}\n.tok[data-s=\"back\"] .head{background:#F28AA0}\n.tok[data-s=\"pool\"] .head{background:#7FD3D8}\n.tok[data-s=\"lead\"] .head{background:linear-gradient(135deg,#F7A6BC,#D9567A)}\n.tok.dim .head img{filter:saturate(.75)}\n/* 標記 */\n.mark{position:absolute;pointer-events:none;left:0;top:0}\n.m-gold{width:26px;height:26px;margin:0 0 0 -13px;top:calc(var(--sz) * -1 - var(--lift) - 22px);animation:bob 1.6s ease-in-out infinite}\n.m-gold svg{filter:drop-shadow(0 3px 4px rgba(120,80,0,.45))}\n@keyframes bob{50%{transform:translateY(-5px)}}\n.m-red{width:20px;height:22px;left:calc(var(--sz) * .22);top:calc(var(--sz) * -1 - var(--lift) + 2px);transform:rotate(10deg)}\n.m-hg{width:22px;height:22px;left:calc(var(--sz) * .26);top:calc(var(--sz) * -.2 - var(--lift));background:#fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);\n  display:grid;place-items:center}\n.m-hg svg{animation:hg 2.4s ease-in-out infinite}\n@keyframes hg{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}\n.m-pool{width:20px;height:20px;left:calc(var(--sz) * .24);top:calc(var(--sz) * -.18 - var(--lift));background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}\n.m-two{left:calc(var(--sz) * .22);top:calc(var(--sz) * .14 - var(--lift));box-shadow:0 0 0 2px #fff;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:var(--terrace);color:#fff;\n  font-size:11px;font-weight:800;line-height:18px;text-align:center}\n.recv{position:absolute;left:-22px;top:calc(var(--sz) * -1.25 - var(--lift));background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;\n  box-shadow:var(--sh-2);transform:scale(.6);opacity:0;transition:transform .2s var(--ease),opacity .2s;white-space:nowrap}\n.recv.show{transform:scale(1);opacity:1}\n/* 走路 */\n.tok.walking .head{animation:step .36s ease-in-out infinite alternate}\n@keyframes step{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-4px) rotate(4deg)}}\n/* 小陳對話泡泡 */\n.bubble{position:absolute;left:0;top:0;width:max-content;max-width:300px;background:#FFFCF6;color:var(--ink);z-index:4000;\n  border-radius:14px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.45;box-shadow:var(--sh-2);pointer-events:none}\n.bubble b{background:linear-gradient(transparent 62%,rgba(244,199,107,.6) 62%)}\n:host(.panel-open) .bubble{display:none}\n.bubble::after{content:\"\";position:absolute;left:calc(50% - 7px);bottom:-6px;width:14px;height:14px;background:#FFFCF6;transform:rotate(45deg);border-radius:0 0 3px 0;display:var(--tail,block)}\n.bubble.hide{display:none}\n.saychip{position:absolute;left:calc(max(var(--sz),44px) * -1.05);top:calc(var(--sz) * -.75 - var(--lift));width:44px;height:44px;border:0;padding:0;background:none;pointer-events:auto;cursor:pointer;display:none}\n.saychip span{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50% 50% 50% 6px;background:#FFFCF6;box-shadow:0 2px 6px rgba(20,16,40,.3);display:grid;place-items:center}\n.saychip span::after{content:\"\";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--urgent);box-shadow:0 0 0 2px #fff}\n:host(.say-compact) .tok[data-id=\"xiaochen\"] .saychip{display:block}\n:host(.say-compact.say-open) .tok[data-id=\"xiaochen\"] .saychip span::after{display:none}\n/* 房名 */\n.rlabel{position:absolute;left:0;top:0;pointer-events:auto;border:0;cursor:pointer;white-space:nowrap;transform-origin:0 0;\n  background:rgba(255,252,246,.9);color:var(--ink-2);font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.12);\n  transition:opacity .2s;display:flex;gap:6px;align-items:center}\n.rlabel .dot{width:7px;height:7px;border-radius:50%;background:#B9B3A6}\n.rlabel[data-st=\"on\"] .dot{background:var(--live)} .rlabel[data-st=\"decide\"] .dot{background:#E2A73C} .rlabel[data-st=\"back\"] .dot{background:var(--urgent)}\n.rlabel.short .en{display:none} .rlabel.nofit{opacity:0!important;pointer-events:none}\n.rlabel .en{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink-3);font-size:11px}\n:host(.labels-hover) .rlabel{opacity:0} :host(.labels-hover) .rlabel:hover,:host(.labels-hover) .rlabel:focus-visible{opacity:1}\n:host([data-mode=\"night\"]) .rlabel{background:rgba(26,24,50,.88);color:#E6E2F8}\n:host([data-mode=\"night\"]) .rlabel .en{color:#B9B3D6}\n.hot{position:absolute;left:0;top:0;width:44px;height:44px;margin:0;border-radius:50%;border:0;pointer-events:auto;cursor:pointer;\n  background:#FFFCF6;box-shadow:0 2px 8px rgba(20,16,40,.3);display:grid;place-items:center;color:var(--ink)}\n.hot::before{content:\"\";position:absolute;inset:-6px}\n.hot.mail{width:auto;height:32px;margin:0;padding:0 9px 0 6px;border-radius:999px;background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--gold-ink);\n  font-weight:900;font-size:15px;gap:4px;display:flex;align-items:center}\n.hot.mail .u{width:10px;height:10px;border-radius:50%;background:var(--urgent);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}\n@keyframes blink{50%{opacity:.25}}\n.hot.mail.empty{background:#FFFCF6;color:var(--ink-3)}\n.hot.mail.bump{animation:bump .6s var(--ease)}\n@keyframes bump{30%{transform:scale(1.3)}60%{transform:scale(.92)}}\n.trail{position:absolute;inset:0;z-index:4999;width:100%;height:100%;pointer-events:none;overflow:visible}\n.trail path{fill:none;stroke:#8A5A2B;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 0 2px #fff)}\n:host([data-mode=\"night\"]) .trail path{stroke:#FFC977}\n.env{position:absolute;left:0;top:0;width:56px;height:38px;margin:-19px 0 0 -28px;pointer-events:none;opacity:0;z-index:5000;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 8px 10px rgba(40,24,0,.4))}\n.stamp{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;opacity:0;z-index:5001;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}\n.stamp.go{animation:stamp 1.15s var(--ease) forwards}\n@keyframes stamp{0%{opacity:0;transform:scale(1.8) rotate(-18deg)}13%{opacity:1;transform:scale(.9) rotate(-12deg)}20%{transform:scale(1.05) rotate(-12deg)}26%{transform:scale(1) rotate(-12deg)}82%{opacity:1;transform:scale(1) rotate(-12deg)}100%{opacity:0;transform:scale(1) rotate(-12deg)}}\n.tok.tray .marks::after{content:\"\";position:absolute;left:-20px;top:calc(var(--sz) * -.5 - var(--lift) - 19px);width:40px;height:22px;\n  background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cellipse cx='20' cy='17' rx='19' ry='4.5' fill='%238B5E34'/%3E%3Cellipse cx='20' cy='15.5' rx='17' ry='3.6' fill='%23B98552'/%3E%3Crect x='10' y='3' width='20' height='12' rx='2' fill='%23D2AE84' stroke='%239C7448'/%3E%3Ccircle cx='20' cy='9.5' r='2.6' fill='%23B0245A'/%3E%3C/svg%3E\") center/contain no-repeat;animation:bob 1.2s ease-in-out infinite}\n.tip{position:fixed;z-index:30;pointer-events:none;background:var(--terrace);color:#fff;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}\n.tip.show{opacity:1}\n\n/* ---------- 6. 鏡頭控制（左下） ---------- */\n.cam{position:absolute;left:20px;bottom:20px;z-index:30;display:flex;gap:10px;align-items:center}\n.pill{display:flex;background:var(--surface);border-radius:16px;box-shadow:var(--sh-2);padding:4px;gap:2px}\n.pill button{border:0;background:none;height:44px;min-width:44px;padding:0 12px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;justify-content:center}\n.pill button:hover{background:#F2ECE2}\n.pill button[aria-pressed=\"true\"]{background:var(--terrace);color:#fff}\n.pill .sep{width:1px;background:var(--line);margin:8px 2px}\n:host([data-mode=\"night\"]) .pill{background:#1A1832} :host([data-mode=\"night\"]) .pill button{color:#E6E2F8}\n:host([data-mode=\"night\"]) .pill button:hover{background:#2C2950} :host([data-mode=\"night\"]) .pill button[aria-pressed=\"true\"]{background:#FFC977;color:#2A1C00}\n.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:25;background:rgba(30,27,58,.86);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;\n  pointer-events:none;transition:opacity .5s;white-space:nowrap}\n.hint.hide{opacity:0}\n\n/* 圖例 */\n.legend{position:absolute;left:50%;transform:translateX(-50%);top:8px;z-index:30;background:rgba(255,252,246,.94);border-radius:999px;box-shadow:var(--sh-1);padding:5px 8px 5px 16px;font-size:13px;color:var(--ink-2);\n  display:flex;align-items:center;gap:14px;white-space:nowrap}\n.legend h3{margin:0;font-size:12px;color:var(--ink-3);font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:10px;order:2}\n.legend h3 .t{display:none}\n.legend h3 button{border:0;background:none;font-size:12px;color:var(--bay);cursor:pointer;min-height:32px;font-weight:700;padding:0 8px}\n.legend ul{list-style:none;margin:0;padding:0;display:flex;gap:14px}\n.legend li{display:flex;align-items:center;gap:6px}\n.legend .lg{width:20px;height:20px}\n.legend.closed{padding:3px 4px;left:20px;top:12px;transform:none}\n\n.lg{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}\n.legend.closed ul{display:none}\n:host([data-mode=\"night\"]) .legend{background:rgba(26,24,50,.92);color:#D8D3EE} :host([data-mode=\"night\"]) .legend h3{color:#B9B3D6}\n:host([data-mode=\"night\"]) .legend h3 button{color:#7FE0E4}\n\n/* ---------- 9. 響應式 ---------- */\n@media (max-width:820px){\n  .legend{top:8px;left:10px;transform:none;flex-direction:column;align-items:flex-start;border-radius:16px;padding:10px 12px;white-space:normal;gap:8px}\n  .legend ul{flex-direction:column;gap:7px}\n  .legend h3{order:0}\n  .legend.closed{padding:2px 4px;border-radius:999px}\n  .cam .rot{display:none}\n  .cam{gap:6px} .cam .pill{padding:3px} .cam .pill button{min-width:42px;padding:0 8px}\n  /* 第 2 輪：手機全景也常駐房名（卓倫：房名常駐，太窄只留中文、再窄才隱藏），字小一號 */\n  .rlabel{font-size:11px;padding:4px 7px;gap:5px} .rlabel .dot{width:6px;height:6px}\n  .cam{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:center}\n  .cam .pill button .lbl{display:none}\n  .hint{bottom:84px;font-size:12px}\n  .bubble{max-width:230px;font-size:13px}\n}\n@media (max-width:1180px) and (min-width:821px){ .legend li:nth-child(n+5){display:none} }\n/* 精簡算圖：家具只留頂面（牆照常），水面動畫關閉。動起來低於 30fps 時自動開 */\n:host(.lite) .rm .box>.face,:host(.lite) .house>.box>.face{display:none}\n:host(.lite) .pool::before,:host(.lite) .wave{animation:none}\n.fps{position:absolute;left:50%;top:56px;transform:translateX(-50%);z-index:60;background:#000c;color:#7DFFB0;font:600 12px/1 ui-monospace,monospace;padding:6px 8px;border-radius:6px;pointer-events:none}\n@media (prefers-reduced-motion:reduce){\n  *,*::before,*::after{animation:none!important;transition:none!important}\n}\n:host(.no-motion) *,:host(.no-motion) *::before,:host(.no-motion) *::after{animation:none!important;transition:none!important}\n\n/* ---------- T204b 整合 ---------- */\n.hot .n{font-variant-numeric:tabular-nums}\n.rlabel.over{z-index:3000}\n.bubble.empty{display:none}\n:host(.handing) .hit{cursor:progress}\n.house .floor{touch-action:none}\n@media (max-width:820px){ .hot{width:44px;height:44px} .hot.mail{height:34px} }\n/* 減少動態時交棒改成淡入淡出（JS 用 Web Animations 做，不受上面 animation:none 影響） */\n");
 </script>
 
 <!-- =========================================================
@@ -3133,6 +4577,7 @@ function setView(v, scroll=true){
     document.querySelectorAll(".tab").forEach(b => b.dataset.tab === v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
     document.querySelectorAll("#wv [data-w-tab]").forEach(a => a.closest(".w-tabs-top") && (a.dataset.wTab === v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current")));
     if (v === "activity") { const a = $("#archive"); if (a) a.open = true; }
+    if (typeof houseOn === "function" && lastRaw && (HV || houseOn())) renderWorld(lastRaw);   // T204b：切分頁時房子跟著顯示／隱藏
     if (scroll) window.scrollTo({top:0});
     return;
   }
@@ -3255,7 +4700,8 @@ window.addEventListener("scroll", () => {
      其他捲到才載；載好淡入 240ms，不會空白或閃一下。
    ========================================================= */
 const WK = {mode:"team-dashboard-gh:mode", meeting:"team-dashboard-gh:meeting", seen:"team-dashboard-gh:story-seen", day:"team-dashboard-gh:last-open-day",
-  night:"team-dashboard-gh:night-off", motion:"team-dashboard-gh:no-motion", played:"team-dashboard-gh:handoff-played"};
+  night:"team-dashboard-gh:night-off", motion:"team-dashboard-gh:no-motion", played:"team-dashboard-gh:handoff-played",
+  house:"team-dashboard-gh:house", hplayed:"team-dashboard-gh:house-played"};
 const ROOM = {"xiaochen":"客廳","creative-director":"書房","art-director":"畫室","game-designer":"遊戲間","programmer":"頂樓工作室","data-analyst":"觀星露台",
   "people-culture":"茶室","service-manager":"調度間","auditor":"檔案閣樓","field-engineer":"車庫工作坊","product-specialist":"廚房實驗台"};
 const EAGER_ROOMS = 4;
@@ -3263,7 +4709,8 @@ const STORY_MS = 5000;
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* 無痕模式：只在這次有效 */ } };
 const WS = {mode: lsGet(WK.mode) === "list" ? "list" : "world", meeting: lsGet(WK.meeting) === "1", nightOff: lsGet(WK.night) === "1",
-  noMotion: lsGet(WK.motion) === "1", later: false, restOpen: false, w: null, done: ""};
+  noMotion: lsGet(WK.motion) === "1", later: false, restOpen: false, w: null, done: "",
+  house: lsGet(WK.house) !== "cards"};   // T204b：家的主畫面＝房子（「列表」＝T139 照片卡片版，記在這台裝置）
 const WORLD_OK = () => typeof TeamWorld !== "undefined";
 const worldOn = () => WORLD_OK() && WS.mode === "world";
 const motionOK = () => !WS.noMotion && !reduceMotion();
@@ -3289,6 +4736,9 @@ const IC = {
   cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   close:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg>',
+  house:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
   env:'<svg class="w-env" viewBox="0 0 72 48" aria-hidden="true"><rect x="1" y="1" width="70" height="46" rx="4" fill="#D2AE84" stroke="#9C7448" stroke-width="1.5"/><path d="M2 3 36 28 70 3" fill="#C49A6C" stroke="#9C7448" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 46 28 24M70 46 44 24" stroke="#A98257" stroke-width="1.2" opacity=".7"/><circle cx="36" cy="27" r="6.5" fill="#B0245A"/><path d="M33 27h6M36 24v6" stroke="#F7C6D3" stroke-width="1.4" stroke-linecap="round"/></svg>',
 };
 const LIGHT_TAPE = {green:["w-g","順利",'<path d="m5 12 4 4 10-10"/>'], yellow:["w-y","注意",'<path d="M12 7v6M12 16.5h.01"/>'], red:["w-r","緊急",'<path d="M12 6v8M12 17.5h.01"/>'],
@@ -3395,9 +4845,11 @@ function renderWorld(raw){
     wObserver && wObserver.disconnect();
     document.body.classList.remove("w-mode-night", "w-mode-resort");
     tabLabels(false);
+    houseSync(null, false);
     return;
   }
   const w = WS.w = TeamWorld.computeWorld(worldInput(raw));
+  const HOUSE = houseOn() && !!hvEnsure();   // T204b：房子是家的主畫面（列表＝T139 照片卡片版）；房子建不起來就用列表
   tabLabels(true, w.counts.decide);
   const C = w.counts, L = w.lead, md = w.mode;
   const mode = md.night ? "night" : md.vacation ? "resort" : "day";
@@ -3405,13 +4857,18 @@ function renderWorld(raw){
   root.classList.toggle("w-meeting", !!WS.meeting);
   root.classList.toggle("w-no-motion", !!WS.noMotion);
   root.classList.toggle("w-rest-open", !!WS.restOpen);
+  root.classList.toggle("w-house-on", HOUSE);
+  document.body.classList.toggle("house-on", HOUSE);
   document.body.classList.toggle("w-mode-night", mode === "night");
   document.body.classList.toggle("w-mode-resort", mode === "resort");
   const nowHM = new Date(w.now).toISOString().slice(11, 16);
   const v = document.body.dataset.view || "overview";
   // 主人露台
   const urgentBtn = (md.vacation && !C.red) ? "" :   // 小陳 12-04：緊急 0 平日顯示外框（位置固定），度假模式不顯示
-    `<button type="button" class="w-urgent ${C.red ? "" : "w-zero"}" data-goto="projects" data-filter-status="逾期" aria-label="緊急 ${C.red} 件">${IC.urgent}<span>緊急 <span class="w-n w-num">${C.red}</span></span></button>`;
+    `<button type="button" class="w-urgent ${C.red ? "" : "w-zero"}" data-goto="projects" data-filter-status="逾期" aria-label="緊急 ${C.red} 件">${IC.urgent}<span><span class="w-lbl">緊急 </span><span class="w-n w-num">${C.red}</span></span></button>`;
+  const seg = HOUSE_OK() ? `<div class="w-seg" role="group" aria-label="檢視方式">
+      <button type="button" data-w-view="house" aria-pressed="${WS.house}" title="房子">${IC.house}<span class="w-lbl">房子</span></button>
+      <button type="button" data-w-view="cards" aria-pressed="${!WS.house}" title="列表">${IC.grid}<span class="w-lbl">列表</span></button></div>` : "";
   const terrace = `<header class="w-terrace" id="w-terrace">
     <div class="w-wrap">
       <div class="w-brand"><b>倫居・藍灣</b><i>Lun House · Blue Bay</i></div>
@@ -3420,6 +4877,7 @@ function renderWorld(raw){
       </nav>
       <button type="button" class="w-mailbox ${C.decide ? "w-has" : "w-empty"} ${WS.lastDecide !== undefined && C.decide > WS.lastDecide ? "w-bump" : ""}" data-w-inbox="open" aria-label="待你決定 ${C.decide} 件">${IC.mailbox}<span class="w-lbl">待你決定</span><span class="w-n w-num">${C.decide}</span></button>
       ${urgentBtn}
+      ${seg}
       <button type="button" class="w-icon-btn" data-w-sheet aria-label="畫面設定（會議模式、列表版、深夜叮嚀、動畫）" aria-haspopup="dialog">${IC.sliders}</button>
     </div>
     <div class="w-meeting-chip" role="status"><span>會議模式中・情境照與泳池已隱藏，只顯示頭像</span><button type="button" data-world-meeting="off">結束</button></div>
@@ -3497,7 +4955,7 @@ function renderWorld(raw){
   const pjs = (M.projects || []).filter(p => p.status !== "已結案").slice(0, 6);
   setHTML($("#w-app"), `${terrace}
     <div class="w-sr" aria-live="polite" id="w-live">${esc(WS.note || "")}</div>
-    <div class="w-home">
+    ${HOUSE ? "" : `<div class="w-home">
       <nav class="w-ring-row" aria-label="團隊限動">${rings}</nav>
       <div class="w-wrap">${cancel}</div>
       <div class="w-wrap" id="w-main">
@@ -3530,7 +4988,7 @@ function renderWorld(raw){
         </div>
         <div class="w-footer-links"><button type="button" data-world-mode="list">切換成列表版</button><button type="button" data-world-meeting="${WS.meeting ? "off" : "on"}">${WS.meeting ? "結束會議模式" : "會議模式"}</button></div>
       </div>
-    </div>
+    </div>`}
     <div class="w-sheet-bg" id="w-sheet-bg"></div>
     <div class="w-sheet" id="w-sheet" role="dialog" aria-modal="true" aria-labelledby="w-sheet-h" tabindex="-1">
       <div class="w-grab"></div><h3 id="w-sheet-h">畫面設定</h3>
@@ -3544,6 +5002,7 @@ function renderWorld(raw){
   if (inbox) { inbox.append(alerts, decision); inbox.hidden = WS.later || WS.meeting; }
   wireScenes();
   wireHandoff();
+  houseSync(w, HOUSE);
 }
 const TAB_SVG = {home:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>', team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0121.5 19"/>'};
 function tabLabels(world, n){
@@ -3556,6 +5015,158 @@ function renderWorldSwitch(){
   const box = $("#w-switch"); if (!box) return;
   box.innerHTML = WORLD_OK() && WS.mode === "list" ? `<button type="button" data-world-mode="world">回到倫居</button>` : "";
 }
+/* =========================================================
+   T204b 大房子：家的主畫面（場景、人物、交棒動畫在 src/house.js 的 Shadow DOM；這裡接資料、畫房間面板、記交棒播過沒）
+   - 資料：TeamWorld.computeWorld() 的結果 → TeamHouse.fromWorld()（不寫死任何假資料）
+   - 交棒：world.handoffs 裡剛剛（20 分鐘內）的事件，這台裝置沒播過的才播（記在 localStorage），第一次打開只播最新一則
+   - 面板：點房間／頭像／房名 → 右側（手機底部）面板：情境照（會議模式只放頭像）、正在做、退回原因、待你決定、看限動
+   - 信箱（露台金色膠囊或玄關門口的信箱）→ 面板裡放原本的「待你決定」清單（同一份元件、同一套送出流程）
+   ========================================================= */
+const HOUSE_OK = () => typeof TeamHouse !== "undefined" && typeof TeamHouse.create === "function";
+const houseOn = () => worldOn() && WS.house && HOUSE_OK() && (document.body.dataset.view || "overview") === "overview";
+let HV = null, HV_FIRST = true;
+const HP = {kind: null, id: null, room: null, back: null};
+function hvPlayed(){ try { return new Set(JSON.parse(lsGet(WK.hplayed) || "[]")); } catch (e) { return new Set(); } }
+function hvEnsure(){
+  if (HV || !HOUSE_OK()) return HV;
+  try {
+    HV = TeamHouse.create($("#hv-host"), {
+      avatar: id => wAv(id),
+      onRoom: (id, room) => hvOpen("room", id, room),
+      onHot: kind => kind === "mail" ? hvOpen("mail") : wSetTab(kind === "projects" ? "projects" : "activity"),
+      onEscape: () => hvClose(),
+      onBump: () => { const mb = $("#wv .w-mailbox"); if (mb) { mb.classList.remove("w-bump"); void mb.offsetWidth; mb.classList.add("w-bump"); } },
+      blockKeys: e => !spEl.hidden || !!WS.sheetOpen || (e.target && e.target.closest && !!e.target.closest("#hv-panel, #w-sheet, .w-terrace")),
+    });
+  } catch (e) { console.error("房子畫不出來，先用列表：", e); HV = null; WS.house = false; }
+  return HV;
+}
+function hvGeom(){   // 房子畫面＝露台下方到手機分頁列上方
+  const t = $("#w-terrace"), tb = document.querySelector(".tabbar");
+  const top = t ? Math.max(0, Math.round(t.getBoundingClientRect().bottom)) : 64;
+  const bottom = tb && getComputedStyle(tb).display !== "none" ? Math.max(0, Math.round(innerHeight - tb.getBoundingClientRect().top)) : 0;
+  const root = $("#wv");
+  root.style.setProperty("--hv-top", top + "px"); root.style.setProperty("--hv-bottom", bottom + "px");
+}
+function hlB(text, words){   // 小陳泡泡：任務名稱加粗（原型的螢光筆底線）
+  let h = esc(text);
+  for (const w of words.filter(Boolean)) { const e = esc(w); if (h.includes(e)) { h = h.replace(e, `<b>${e}</b>`); break; } }
+  return h;
+}
+function houseSync(w, on){
+  const hv = on ? hvEnsure() : HV;
+  if (!hv) return;
+  if (!on) { if (HP.kind) hvClose(true); hv.show(false); document.body.classList.remove("house-on"); $("#wv").classList.remove("w-house-on"); return; }
+  if (window.scrollY) window.scrollTo(0, 0);
+  hvGeom();
+  hv.setMotion(!WS.noMotion);
+  const first = w.firstAsk && M.taskById[w.firstAsk] ? TeamWorld.taskName(M.taskById[w.firstAsk].title, w.firstAsk) : "";
+  const v = TeamHouse.fromWorld(w, {meeting: WS.meeting});
+  v.sayHtml = w.say ? hlB(w.say, [first]) : "";
+  // 交棒：沒播過的才播（第一次打開只播最新一則）。?handoff=off 不播（截圖用）
+  const played = hvPlayed();
+  const pk = TeamHouse.pickNew(w.handoffs, played, HV_FIRST);
+  HV_FIRST = false;
+  const play = new URLSearchParams(location.search).get("handoff") === "off" ? [] : pk.play;
+  if (pk.play.length || pk.skip.length) {
+    for (const e of [...pk.skip, ...pk.play]) played.add(TeamHouse.evKey(e));
+    lsSet(WK.hplayed, JSON.stringify([...played].slice(-60)));
+  }
+  hv.show(true);
+  const n = hv.play(play);
+  hv.update(v);
+  if (!n && play.length) hv.play(play);
+  if (HP.kind) hvRender();
+  else hvHold();
+}
+function hvHold(){ const h = $("#hv-hold"); if (h) h.append($("#alerts"), $("#decision")); }
+function hvChip(m, room){
+  if (!m) return "";
+  if (m.place === "pool") return `<span class="hv-chip hv-pool"><i></i>${esc((room && room.spotTxt) || m.label || "待命")}</span>`;
+  if (m.decide && !m.lead) return `<span class="hv-chip hv-gold"><i></i>待你決定</span>`;
+  if (m.pill === "back") return `<span class="hv-chip hv-red"><i></i>${esc(m.label)}</span>`;
+  if (m.lead) return `<span class="hv-chip ${m.decide ? "hv-gold" : "hv-gray"}"><i></i>${esc(m.decide ? `遞給你 ${m.decideN} 件` : m.label)}</span>`;
+  return `<span class="hv-chip ${m.live || m.bg ? "" : "hv-gray"}"><i></i>${esc(m.label)}</span>`;
+}
+const RING = {pool:"#7FD3D8", gold:"#F4C76B", back:"#F28AA0", live:"#22A05B", idle:"#D9D2C5"};
+function hvRender(){
+  const w = WS.w, head = $("#hv-head"), body = $("#hv-body"); if (!w || !head) return;
+  const backBtn = `<button type="button" class="hv-back" data-hv-close aria-label="返回全景">${IC.back}全景</button>`;
+  if (HP.kind === "mail") {
+    const C = w.counts;
+    setHTML(head, `<img src="${wAv("xiaochen")}" alt="" style="--ring:${RING.gold};--mc:var(--m-xiaochen)">
+      <div class="hv-who"><small>玄關信箱　<em>Mailbox</em></small><h2>卓倫的信箱</h2><span class="hv-chip hv-gold"><i></i>待你決定 ${C.decide}</span>${C.red ? `<span class="hv-chip hv-red"><i></i>緊急 ${C.red}</span>` : ""}</div>${backBtn}`);
+    if (!$("#hv-mail")) setHTML(body, `<div class="w-inbox" id="hv-mail"></div><p class="hv-note" id="hv-mail-empty"></p>`);
+    const box = $("#hv-mail"); box.append($("#alerts"), $("#decision"));
+    const none = !waitingTasks().length && !$("#alerts").children.length;
+    $("#hv-mail-empty").textContent = none ? "今天沒有要你決定的事，小陳都顧著。" : "";
+    return;
+  }
+  hvHold();
+  const m = w.members.find(x => x.id === HP.id);
+  if (!m) return hvClose();
+  const room = HP.room;
+  const ring = m.place === "pool" ? RING.pool : m.decide ? RING.gold : m.pill === "back" ? RING.back : m.live || m.bg ? RING.live : RING.idle;
+  setHTML(head, `<img src="${wAv(m.id)}" alt="" style="--ring:${ring};--mc:var(--m-${esc(m.id)},#55526A)">
+    <div class="hv-who"><small>${room ? `${esc(room.name)}　<em>${esc(room.en)}</em>` : "倫居"}</small><h2>${esc(m.name)}${m.x2 ? `（×${m.x2}）` : ""}</h2>${hvChip(m, room)}</div>${backBtn}`);
+  const ph = wPhoto(m.id, m.scene, {eager: true, alt: `${m.name}・${m.label}`, soon: false});
+  const kv = (k, v) => v ? `<div class="hv-kv"><b>${esc(k)}</b>${esc(v)}</div>` : "";
+  let h = `<div class="hv-photo"><div class="w-ph ${ph.cls}" style="--mc:var(--m-${esc(m.id)},#55526A)">${ph.html}</div></div>`;
+  const ask = !m.lead && m.decide ? M.tasks.find(t => t.status === "等待卓倫" && person(t.owner).id === m.id) : null;
+  if (m.lead) {
+    h += kv("小陳說", w.say) + (w.hint ? kv("另外", w.hint) : "");
+    if (w.counts.decide) h += `<div class="hv-acts"><button type="button" class="hv-btn hv-gold" data-hv-mail>看待你決定（${w.counts.decide}）</button></div>`;
+  } else if (m.place === "pool") {
+    h += `<div class="hv-kv"><b>待命中</b>${esc((room && room.spotTxt) || "在泳池邊休息")}。交辦新工作時，小陳會端著信封走到泳池邊叫${esc(m.name)}回來。</div>`;
+  } else {
+    if (m.pill === "back") h += kv("退回原因", m.back);
+    h += kv(m.pill === "back" ? "正在重改" : "正在做", m.doing || m.label);
+    if (m.bg) h += kv("背景工作", m.label);
+    if (ask) h += `<div class="hv-kv"><b>待你決定</b>${esc(ask.title)}</div><div class="hv-acts"><button type="button" class="hv-btn hv-gold" data-hv-decide="${esc(ask.id)}">去決定</button></div>`;
+  }
+  if (!WS.meeting) h += `<div class="hv-acts"><button type="button" class="hv-btn hv-line" data-story="${esc(m.id)}">${m.lead ? "看小陳的一天" : "看今天的限動"}</button></div>`;
+  else h += `<p class="hv-note">會議模式：情境照與限動先收起來。</p>`;
+  setHTML(body, h);
+  body.querySelectorAll("img[data-sid]").forEach(loadScene);
+}
+function hvOpen(kind, id, room){
+  const pn = $("#hv-panel");
+  if (!HP.kind) HP.back = document.activeElement;
+  HP.kind = kind; HP.id = id || null; HP.room = room || null;
+  hvRender();
+  pn.classList.add("hv-open"); pn.setAttribute("aria-hidden", "false");
+  pn.scrollTop = 0; $("#hv-body").scrollTop = 0;
+  setTimeout(() => { const b = pn.querySelector("[data-hv-close]"); b && b.focus({preventScroll:true}); }, motionOK() ? 460 : 0);
+}
+function hvClose(noFly){
+  const pn = $("#hv-panel"); if (!pn) return;
+  const was = HP.kind;
+  HP.kind = null; HP.id = null; HP.room = null;
+  pn.classList.remove("hv-open"); pn.setAttribute("aria-hidden", "true");
+  hvHold();
+  if (HV) HV.unfocus(!!noFly);
+  const b = HP.back; HP.back = null;
+  if (was && !noFly && b && b.isConnected && b !== $("#hv-host") && b.focus) b.focus({preventScroll:true});   // 從房子裡點開的：焦點由 house.js 還原
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-hv-close], [data-hv-mail], [data-hv-decide], [data-w-view]"); if (!b) return;
+  if (b.hasAttribute("data-hv-close")) return hvClose();
+  if (b.hasAttribute("data-hv-mail")) return hvOpen("mail");
+  if (b.dataset.hvDecide) { hvOpen("mail"); return jumpToDecision(b.dataset.hvDecide); }
+  if (b.dataset.wView) {
+    const on = b.dataset.wView === "house";
+    if (on === WS.house) return;
+    WS.house = on; lsSet(WK.house, on ? null : "cards");
+    if (!on && HP.kind) hvClose(true);
+    renderWorld(lastRaw);
+    const f = $(`#wv [data-w-view="${on ? "house" : "cards"}"]`); f && f.focus({preventScroll:true});
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || !HP.kind || !spEl.hidden || WS.sheetOpen) return;
+  e.preventDefault(); hvClose();
+});
+addEventListener("resize", () => { if (HV && houseOn()) { hvGeom(); } });
 /* ---------- 情境照載入 ---------- */
 let wObserver = null;
 function loadScene(img){
@@ -3737,6 +5348,7 @@ spEl.addEventListener("click", e => {
     closeStory();
     const st = dxState(t); st.choice = +b.dataset.i; if (cm) st.comment = cm; st.phase = "confirm";
     WS.later = false; const ib = $("#w-inbox"); if (ib) ib.hidden = false;
+    if (houseOn()) hvOpen("mail");   // T204b：房子版的待你決定在信箱面板裡
     jumpToDecision(t.id);
     const go = document.querySelector(`[data-dx-go="${CSS.escape(t.id)}"]`); go && go.focus({preventScroll:true});
   }
@@ -3797,6 +5409,7 @@ document.addEventListener("click", e => {
   if (D.wMotion !== undefined) { WS.noMotion = !WS.noMotion; lsSet(WK.motion, WS.noMotion ? "1" : null); renderWorld(lastRaw); const f = $("#w-sheet [data-w-motion]"); f && f.focus(); return; }
   if (D.wInbox) {
     if (document.body.dataset.view !== "overview") setView("overview", false);
+    if (houseOn()) { if (D.wInbox === "later") hvClose(); else hvOpen("mail"); return; }   // T204b：房子版＝打開信箱面板
     WS.later = D.wInbox === "later";
     const ib = $("#w-inbox"); if (!ib) return;
     ib.hidden = WS.later;
