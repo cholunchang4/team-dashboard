@@ -2,7 +2,7 @@
 <!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 github版/src/dashboard.html，登入與資料改 github版/src/fb-loader.js。 -->
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-ZRG5APZ7Qchd/DTUgIAmhKyyKKpfoacU9q7Dwy1ZEcw=' 'sha256-luqtL0VriLc+sBJFlhA89mwwrI9tdwj9R2lKo9zF5LE=' 'sha256-G4q6hiqEL9FGpg2huUI7LbIha3CdjagDa1hhN6+v7OQ=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-ZRG5APZ7Qchd/DTUgIAmhKyyKKpfoacU9q7Dwy1ZEcw=' 'sha256-Jz+1MehL18EHkClJOlICxX+gbbIbGg+Zp4RbmL2HU9o=' 'sha256-NXcI109tgjqWwKTf8K4VBwYrIxFavejJVk0Z45z3/pw=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -1497,11 +1497,11 @@ body.ghl-open{overflow:hidden}
 .gh-who{display:inline-block;margin-top:6px}
 .gh-signout{font:inherit;font-size:12px;background:none;border:0;padding:8px 4px;min-height:36px;color:var(--ink-2,#4A3D66);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
-<link rel="preload" as="image" href="photos/art-director.9ca54a9a86.webp">
+<link rel="preload" as="image" href="photos/art-director.48f11680e4.webp">
 <link rel="preload" as="image" href="photos/auditor.732e9831ee.webp">
 <link rel="preload" as="image" href="photos/creative-director.496e514c66.webp">
 <link rel="preload" as="image" href="photos/data-analyst.e2dc3d72ea.webp">
-<link rel="preload" as="image" href="photos/game-designer.566772af4f.webp">
+<link rel="preload" as="image" href="photos/game-designer.5aee8b9ce1.webp">
 <link rel="preload" as="image" href="photos/people-culture.07e5c43838.webp">
 <link rel="preload" as="image" href="photos/programmer.76a6ae6abd.webp">
 <link rel="preload" as="image" href="photos/service-manager.74198210e5.webp">
@@ -2088,8 +2088,8 @@ TeamWorld.setLines({"version": 1, "lines": {"greet.morning": ["早，{卓倫稱�
   const MEMBERS = {
     "xiaochen":          {color:"#D9567A", pool:"xcpool",   face:[.57,.34]},
     "creative-director": {color:"#D97A0F", pool:"lounger4", face:[.54,.27]},
-    "art-director":      {color:"#8656D1", pool:"umbrella", face:[.57,.34]},
-    "game-designer":     {color:"#B02E8F", pool:"beach",    face:[.51,.40]},
+    "art-director":      {color:"#8656D1", pool:"umbrella", face:[.50,.38]},
+    "game-designer":     {color:"#B02E8F", pool:"beach",    face:[.50,.38]},
     "programmer":        {color:"#3A5FC4", pool:"lounger3", face:[.48,.37]},
     "data-analyst":      {color:"#0A7480", pool:"float",    face:[.53,.38]},
     "people-culture":    {color:"#3B7838", pool:"edge",     face:[.51,.36]},
@@ -3627,7 +3627,7 @@ const sVars = key => `--fg:var(--s-${key});--bgc:var(--s-${key}-bg)`;
 const AV_URI = {}, AV_FACE = {};
 const SRC = (typeof AVATAR_SVG !== "undefined") ? AVATAR_SVG : {};
 const URL_OVERRIDE = (typeof AVATAR_URL !== "undefined") ? AVATAR_URL : {};
-const PHOTO = {"art-director": "photos/art-director.9ca54a9a86.webp", "auditor": "photos/auditor.732e9831ee.webp", "creative-director": "photos/creative-director.496e514c66.webp", "data-analyst": "photos/data-analyst.e2dc3d72ea.webp", "game-designer": "photos/game-designer.566772af4f.webp", "people-culture": "photos/people-culture.07e5c43838.webp", "programmer": "photos/programmer.76a6ae6abd.webp", "service-manager": "photos/service-manager.74198210e5.webp", "xiaochen": "photos/xiaochen.da19be36c1.webp"};   // T117d：build.py 產生的照片檔（photos/）
+const PHOTO = {"art-director": "photos/art-director.48f11680e4.webp", "auditor": "photos/auditor.732e9831ee.webp", "creative-director": "photos/creative-director.496e514c66.webp", "data-analyst": "photos/data-analyst.e2dc3d72ea.webp", "game-designer": "photos/game-designer.5aee8b9ce1.webp", "people-culture": "photos/people-culture.07e5c43838.webp", "programmer": "photos/programmer.76a6ae6abd.webp", "service-manager": "photos/service-manager.74198210e5.webp", "xiaochen": "photos/xiaochen.da19be36c1.webp"};   // T117d：build.py 產生的照片檔（photos/）
 function avatarSrc(id, face){
   if (PHOTO[id]) return PHOTO[id];   // 照片本身已是 256x256 的臉部構圖，大小圖共用
   if (URL_OVERRIDE[id]) return URL_OVERRIDE[id];
