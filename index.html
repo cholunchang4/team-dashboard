@@ -1652,7 +1652,7 @@ const AVATAR_SVG = {
 
   const LEAD = "xiaochen";
   const CHOLUN = "cholun";
-  const ILLUSTRATED = ["field-engineer", "product-specialist"];   // 目前是插畫頭像（卓倫之後補照片）
+  const ILLUSTRATED = [];   // 12-14 卓倫補齊照片，全部改照片頭像
   const MEMBER_SCENES = ["work", "decide", "give", "take", "pool"];
   const LEAD_SCENES = ["idle", "weekend", "morning", "night", "review", "handyou", "resort", "tray"];
   const VACATION_IDLE_MIN = 30;    // 全員待命超過幾分鐘 → 度假模式（卓倫 12-03 確認）
@@ -2087,16 +2087,16 @@ TeamWorld.setLines({"version": 1, "lines": {"greet.morning": ["早，{卓倫稱�
   /* ---------- 房間、格局（世界座標，1 單位＝縮放 1 時的 1px；設計規格 2.1） ---------- */
   const MEMBERS = {
     "xiaochen":          {color:"#D9567A", pool:"xcpool",   face:[.57,.34]},
-    "creative-director": {color:"#D97A0F", pool:"lounger4", face:[.54,.27]},
+    "creative-director": {color:"#D97A0F", pool:"lounger4", face:[.50,.38]},
     "art-director":      {color:"#8656D1", pool:"umbrella", face:[.50,.38]},
     "game-designer":     {color:"#B02E8F", pool:"beach",    face:[.50,.38]},
     "programmer":        {color:"#3A5FC4", pool:"lounger3", face:[.48,.37]},
-    "data-analyst":      {color:"#0A7480", pool:"float",    face:[.53,.38]},
+    "data-analyst":      {color:"#0A7480", pool:"float",    face:[.50,.38]},
     "people-culture":    {color:"#3B7838", pool:"edge",     face:[.51,.36]},
-    "service-manager":   {color:"#7A2533", pool:"lounger2", face:[.52,.36]},
+    "service-manager":   {color:"#7A2533", pool:"lounger2", face:[.50,.38]},
     "auditor":           {color:"#7F5F00", pool:"lounger1", face:[.53,.32]},
-    "field-engineer":    {color:"#4A5868", pool:"deckchair"},
-    "product-specialist":{color:"#0C8470", pool:"sunbed"},
+    "field-engineer":    {color:"#4A5868", pool:"deckchair", face:[.50,.38]},
+    "product-specialist":{color:"#0C8470", pool:"sunbed", face:[.50,.38]},
   };
   /* T205：頭像圓框裡以臉為中心放大。face＝臉（鼻樑）在照片裡的位置（寬、高的比例），照 gas/photos 的 512×512 照片量的。
      插畫（data:image/svg）已經是裁到臉的版本（dashboard avatarSrc face），不再放大；沒設定的照片用 FACE_DEFAULT。 */
@@ -3627,7 +3627,7 @@ const sVars = key => `--fg:var(--s-${key});--bgc:var(--s-${key}-bg)`;
 const AV_URI = {}, AV_FACE = {};
 const SRC = (typeof AVATAR_SVG !== "undefined") ? AVATAR_SVG : {};
 const URL_OVERRIDE = (typeof AVATAR_URL !== "undefined") ? AVATAR_URL : {};
-const PHOTO = {"art-director": "photos/art-director.48f11680e4.webp", "auditor": "photos/auditor.732e9831ee.webp", "creative-director": "photos/creative-director.496e514c66.webp", "data-analyst": "photos/data-analyst.e2dc3d72ea.webp", "game-designer": "photos/game-designer.5aee8b9ce1.webp", "people-culture": "photos/people-culture.07e5c43838.webp", "programmer": "photos/programmer.76a6ae6abd.webp", "service-manager": "photos/service-manager.74198210e5.webp", "xiaochen": "photos/xiaochen.da19be36c1.webp"};   // T117d：build.py 產生的照片檔（photos/）
+const PHOTO = {"art-director": "photos/art-director.48f11680e4.webp", "auditor": "photos/auditor.732e9831ee.webp", "creative-director": "photos/creative-director.7922565af2.webp", "data-analyst": "photos/data-analyst.986a210038.webp", "field-engineer": "photos/field-engineer.ef7ed7c43d.webp", "game-designer": "photos/game-designer.5aee8b9ce1.webp", "people-culture": "photos/people-culture.07e5c43838.webp", "product-specialist": "photos/product-specialist.6c79db1067.webp", "programmer": "photos/programmer.76a6ae6abd.webp", "service-manager": "photos/service-manager.fc657c6839.webp", "xiaochen": "photos/xiaochen.da19be36c1.webp"};   // T117d：build.py 產生的照片檔（photos/）
 function avatarSrc(id, face){
   if (PHOTO[id]) return PHOTO[id];   // 照片本身已是 256x256 的臉部構圖，大小圖共用
   if (URL_OVERRIDE[id]) return URL_OVERRIDE[id];
