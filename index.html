@@ -2,7 +2,7 @@
 <!-- 這個檔案由 github版/build.py 產生，請不要手動修改。畫面改 github版/src/dashboard.html，登入與資料改 github版/src/fb-loader.js。 -->
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-TxqogcFfqDWVt6krLYLdKqYAe4RFQj75zNf8b5mF+yQ=' 'sha256-Vl09M2JVPX7hnyiYxN5pcMwReyt22OfRsKNIXKcBbgw=' 'sha256-zWVGBGd20EHdT9n2bIoTuNXA/g4R1j/8rqbRBfTIC18=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-JO0YI5a+0o1wZc5vQRHJnfX4h7NGabJXm9mxp6NhYNU=' 'sha256-8FoqYGACWlNN9D9Hj+eOrVKmLY3FJgZtmx9OqiJSPCI=' 'sha256-TxqogcFfqDWVt6krLYLdKqYAe4RFQj75zNf8b5mF+yQ=' 'sha256-Vl09M2JVPX7hnyiYxN5pcMwReyt22OfRsKNIXKcBbgw=' 'sha256-oSZXQ0NkNhC5VtlQ/BPHzppgeSLOboz9Z/2DbWNoC5A=' 'sha256-oYmS6sO5C4SgIu/kT4trl/3iDX3aLaGWpy3TO7lqOe8=' https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://team-dashboard-ad184.asia-southeast1.firebasedatabase.app wss://team-dashboard-ad184.asia-southeast1.firebasedatabase.app https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -11,6 +11,28 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z' fill='%23F5B301' stroke='%23C98A00' stroke-width='1'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#F6F3EF">
 <title>團隊儀表板</title>
+<!-- T231 首屏（卓倫 12-15：「開起來就是房子，不要先顯示舊的儀表板再轉換成房子」）：最早的一刻就決定這次是不是直接進房子。
+     是 → <html> 加 hr-boot（舊儀表板的區塊一律不畫）、最優先下載房子底圖；畫面程式一跑就先畫房子（底圖＋熄燈），資料到了再補人。
+     條件和畫面程式相同：擬人世界、房子（不是列表）、寫實版（不是 ?house=v1）、不是會議模式、家（不是 ?view=）、這台裝置登入成功過。
+     底圖網址由 build.py 填進 HR_BOOT（開發用的 src 沒有網址＝不開機畫面）。 -->
+<script>
+(function(){
+  var HR_BOOT = {"day":"house/pano_day_work.2ea5bae14b.webp","night":"house/pano_night_work.522c180386.webp"}/*hr-boot-files*/;
+  try {
+    var g = function(k){ return localStorage.getItem("team-dashboard-gh:" + k); };
+    var q = new URLSearchParams(location.search), h = (q.get("house") || "").toLowerCase();
+    var impl = h === "v1" ? "v1" : h === "real" ? "" : g("house-impl");
+    if (!HR_BOOT.day || impl === "v1" || g("mode") === "list" || g("house") === "cards" || g("meeting") === "1" || q.get("view") || !g("last-ok")) return;
+    var qn = (q.get("now") || "").match(/\d{4}-\d\d-\d\d[ T](\d\d):/);
+    var hr = qn ? +qn[1] : new Date(Date.now() + 8 * 3600e3).getUTCHours();
+    var night = (hr >= 23 || hr < 5) && g("night-off") !== "1";
+    var d = document.documentElement;
+    d.classList.add("hr-boot"); if (night) d.classList.add("hr-boot-night");
+    var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.href = night ? HR_BOOT.night : HR_BOOT.day;
+    l.setAttribute("fetchpriority", "high"); document.head.appendChild(l);
+  } catch (e) { /* 無痕模式（localStorage 不能用）：照舊流程 */ }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -1263,6 +1285,21 @@ body.world-on{background:#F7F3EC}
 body.world-on.w-mode-resort{background:#F5EEE2}
 body.world-on.w-mode-night{background:#100F22}
 body.world-on #topbar{display:none}
+/* T231 首屏：開機畫面期間（<html class="hr-boot">，畫面程式還沒跑或資料還沒到）舊儀表板的區塊一律不畫 */
+/* 畫面程式跑起來之前的那一下：先畫露台的色帶與房子的天空色（和露台、寫實房子同色），中間放同一句「正在把燈打開…」 */
+html.hr-boot body{background:linear-gradient(90deg,#0B6F78 0%,#2FB4B8 30%,#9FE3DF 52%,#FFD9A0 72%,#F4A261 100%) 0 0/100% 5px no-repeat,linear-gradient(#1E1B3A,#1E1B3A) 0 5px/100% 60px no-repeat,#cfdbe6}
+html.hr-boot.hr-boot-night body{background:linear-gradient(90deg,#0A2A3A,#103E55 40%,#1E3D6B 70%,#3A2C63) 0 0/100% 5px no-repeat,linear-gradient(#0B0A1A,#0B0A1A) 0 5px/100% 60px no-repeat,#0e1228}
+html.hr-boot body:not(.hr-booting)::after{content:"正在把燈打開…";position:fixed;left:50%;top:calc(65px + (100vh - 129px) / 2);transform:translate(-50%,-50%);
+  background:rgba(251,248,243,.9);color:#4a4452;padding:14px 24px 16px;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:15px;white-space:nowrap}
+html.hr-boot.hr-boot-night body:not(.hr-booting)::after{background:rgba(20,26,51,.9);color:#e6e1f0}
+@media (min-width:960px){
+  html.hr-boot body{background-size:100% 5px,100% 68px,auto}
+  html.hr-boot body:not(.hr-booting)::after{top:calc(73px + (100vh - 73px) / 2)}
+}
+html.hr-boot #topbar,html.hr-boot #app,html.hr-boot .foot{display:none}
+html.hr-boot body:not(.hr-booting) .tabbar{visibility:hidden}
+body.hr-booting .tabbar{pointer-events:none}   /* 資料到之前分頁還不能切（畫面還沒有內容） */
+#wv .w-terrace.w-boot .w-mailbox,#wv .w-terrace.w-boot .w-seg,#wv .w-terrace.w-boot .w-icon-btn,#wv .w-terrace.w-boot .w-tabs-top{opacity:.55;pointer-events:none}
 body.world-on[data-view="overview"] #app{display:none}
 body.world-on:not([data-view="overview"]) #wv .w-home{display:none}
 body.world-on[data-view="projects"] #app [data-view-of]:not([data-view-of~="projects"]){display:none}
@@ -1366,7 +1403,7 @@ body.house-on .foot{display:none}
 #wv .hv-chip i{width:8px;height:8px;border-radius:50%;background:currentColor}
 #wv .hv-back{border:0;background:#EFE8DC;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--ink);flex:none}
 #wv .hv-back svg{width:18px;height:18px}
-#wv .hv-scroll{overflow:auto;padding:16px 20px 28px;display:grid;gap:14px;align-content:start;flex:1;overscroll-behavior:contain}
+#wv .hv-scroll{overflow:auto;padding:16px 20px 28px;display:grid;grid-auto-rows:max-content;gap:14px;align-content:start;flex:1;overscroll-behavior:contain}
 #wv .hv-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:440px;width:100%}
 #wv .hv-photo > .w-ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 #wv .hv-photo img.w-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -1379,6 +1416,15 @@ body.house-on .foot{display:none}
 #wv .hv-btn.hv-dark{background:var(--terrace);color:#fff}
 #wv .hv-note{font-size:12px;color:var(--ink-3);margin:0}
 #wv .hv-scroll .w-inbox{margin-top:0}
+/* T231b：屋頂泳池面板的名單 */
+#wv .hv-plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#wv .hv-plist li{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:14px;padding:8px 10px;box-shadow:var(--sh-1)}
+#wv .hv-plist li.hv-sel{box-shadow:inset 0 0 0 2px #2FB4B8,var(--sh-1)}
+#wv .hv-plist img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--mc,#ddd);flex:none}
+#wv .hv-plist div{flex:1;min-width:0}
+#wv .hv-plist b{display:block;font-size:15px} #wv .hv-plist span{font-size:12.5px;color:var(--ink-3)}
+#wv .hv-plist .hv-btn{min-height:44px;font-size:14px;padding:0 12px;flex:none}
+#wv[data-mode="night"] .hv-plist li{background:#232046}
 #wv[data-mode="night"] .hv-head > img{box-shadow:0 0 0 3px #1A1832,0 0 0 5px var(--ring,#3A3666)}
 #wv[data-mode="night"] .hv-back{background:#2C2950;color:#F3F0FF}
 #wv[data-mode="night"] .hv-btn.hv-line{color:#F3F0FF;box-shadow:inset 0 0 0 1.5px #3A3666}
@@ -1498,13 +1544,15 @@ body.ghl-open{overflow:hidden}
 .gh-signout{font:inherit;font-size:12px;background:none;border:0;padding:8px 4px;min-height:36px;color:var(--ink-2,#4A3D66);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <link rel="preload" as="image" href="photos/art-director.48f11680e4.webp">
-<link rel="preload" as="image" href="photos/auditor.732e9831ee.webp">
-<link rel="preload" as="image" href="photos/creative-director.496e514c66.webp">
-<link rel="preload" as="image" href="photos/data-analyst.e2dc3d72ea.webp">
+<link rel="preload" as="image" href="photos/auditor.c0c7be050b.webp">
+<link rel="preload" as="image" href="photos/creative-director.7922565af2.webp">
+<link rel="preload" as="image" href="photos/data-analyst.986a210038.webp">
+<link rel="preload" as="image" href="photos/field-engineer.ef7ed7c43d.webp">
 <link rel="preload" as="image" href="photos/game-designer.5aee8b9ce1.webp">
-<link rel="preload" as="image" href="photos/people-culture.07e5c43838.webp">
+<link rel="preload" as="image" href="photos/people-culture.05e5960540.webp">
+<link rel="preload" as="image" href="photos/product-specialist.6c79db1067.webp">
 <link rel="preload" as="image" href="photos/programmer.76a6ae6abd.webp">
-<link rel="preload" as="image" href="photos/service-manager.74198210e5.webp">
+<link rel="preload" as="image" href="photos/service-manager.fc657c6839.webp">
 <link rel="preload" as="image" href="photos/xiaochen.da19be36c1.webp">
 </head>
 <body data-view="overview">
@@ -1533,6 +1581,8 @@ body.ghl-open{overflow:hidden}
   <div id="w-app"></div>
   <!-- T204b：大房子（擬人世界的主畫面；場景在 Shadow DOM 裡，src/house.js）＋點房間的右側面板（面板內容由畫面程式畫） -->
   <div id="hv-host" hidden></div>
+  <!-- T231b：寫實剖面屋（預設；Shadow DOM 在 src/house-real.js）。?house=v1 切回上面的 T204b 大房子（記在這台裝置），?house=real 回到寫實版 -->
+  <div id="hr-host" hidden></div>
   <aside class="hv-panel" id="hv-panel" aria-label="房間詳情" aria-hidden="true" tabindex="-1">
     <header class="hv-head" id="hv-head"></header>
     <div class="hv-scroll" id="hv-body"></div>
@@ -3495,6 +3545,827 @@ function ensureDecal(r, kind) {
 
 TeamHouse.setCSS("/* 團隊儀表板「倫居・藍灣」大房子（T204b）：房子畫面的樣式（Shadow DOM 裡，不會影響儀表板其他畫面）。\n   從美術總監原型 design/擬人世界-房子/index.html 的 <style> 搬過來，數值照抄；改的只有：\n   - body／:root → :host（房子畫面本身）；舞台、疊加層、鏡頭列、圖例改成相對房子畫面（露台下方）定位\n   - 拿掉露台、原型控制、側邊面板、列表版佔位（這些在儀表板裡）\n   - 入口按鈕改成中心對齊＋夾在畫面內（T204b 小修：手機信箱不貼左緣）；房名被頭像壓到時換角（.over 浮到最上層） */\n\n/* ============================================================\n   倫居・藍灣｜大房子平面圖（2D↔3D）T141 原型｜美術總監 2026-12-07\n   - 純 CSS 3D transform，不載入任何外部函式庫或網路字型\n   - 場景（地板、牆、家具）在 .house（preserve-3d）；人物、房名、信封、標記是 2D 疊加層（JS 投影座標）\n   - 色票沿用 T137（design/擬人世界/設計規格.md 1.1）\n   ============================================================ */\n:host{\n  --paper:#F7F3EC; --surface:#FFFFFF; --ink:#1D1B2E; --ink-2:#4F4C63; --ink-3:#66637A;\n  --line:#E7DFD3; --terrace:#1E1B3A; --gold:#F4C76B; --gold-hi:#FFDF94; --gold-ink:#3D2A00;\n  --urgent:#D7263D; --bay:#0B6F78; --live:#22A05B; --focus:#2FB4B8;\n  --sh-1:0 1px 2px rgba(29,27,46,.06),0 4px 12px rgba(29,27,46,.06);\n  --sh-2:0 2px 6px rgba(29,27,46,.08),0 12px 28px rgba(29,27,46,.12);\n  --sh-3:0 8px 24px rgba(29,27,46,.16),0 24px 60px rgba(29,27,46,.18);\n  --ease:cubic-bezier(.2,.8,.2,1);\n  --font:\"PingFang TC\",\"Noto Sans TC\",\"Noto Sans CJK TC\",\"Microsoft JhengHei\",sans-serif;\n  --serif:\"Noto Serif Display\",\"Noto Serif\",Georgia,serif;\n\n  /* 場景色（平日） */\n  --sky-1:#EAF3F1; --sky-2:#F7F1E6;\n  --grass:#C7DDA6; --grass-2:#B5D18F; --hedge:#7FA86A; --street:#8D8B95; --walk:#E6DFD2;\n  --slab:#E9E1D3; --wall:#FBF7F0; --wall-2:#EDE4D5; --cap:#2E2A40;\n  --sand:#F1DFB6; --sand-2:#E8D2A1; --sea:#2C9DB0; --sea-2:#0B6F78; --water:#47C4CC; --water-2:#1E9BB0;\n  --deck:#C29466; --stone:#EEE7DB;\n  --tint:rgba(16,14,40,0);          /* 全景色罩（深夜用） */\n  --off:rgba(30,27,58,.30);          /* 熄燈房間罩 */\n  --wood:#B88A5A; --wood-2:#9A6E43; --white-f:#F4F1EA; --metal:#9AA3AE; --metal-2:#7C8692;\n}\n:host([data-mode=\"night\"]){\n  --sky-1:#0E0D24; --sky-2:#1A1638;\n  --grass:#1E2C33; --grass-2:#1A2730; --hedge:#17323A; --street:#1B1D29; --walk:#2A2A3C;\n  --slab:#2A2744; --wall:#3B3758; --wall-2:#2F2B4A; --cap:#0C0B19;\n  --sand:#3B3654; --sand-2:#332E4A; --sea:#0D2A44; --sea-2:#081A2E; --water:#1E8FA8; --water-2:#0E5C74;\n  --deck:#4A3B48; --stone:#35324D;\n  --tint:rgba(10,8,34,.58); --off:rgba(4,3,16,.84);\n}\n:host([data-mode=\"resort\"]){ --off:rgba(30,27,58,.46); }\n:host([data-mode=\"night\"]) .rm.on .face::after,:host([data-mode=\"night\"]) .rm.on .top::after{background:rgba(255,170,80,.07)}\n:host([data-mode=\"night\"]) .rm.on .floor{box-shadow:inset 0 0 0 1px rgba(255,200,120,.4),inset 0 0 40px rgba(255,170,60,.35)}\n\n*{box-sizing:border-box}\n:host{display:block;position:fixed;left:0;right:0;top:var(--hv-top,64px);bottom:var(--hv-bottom,0px);z-index:5;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font);\n  -webkit-font-smoothing:antialiased;font-feature-settings:\"tnum\";font-size:15px;line-height:1.5}\n:host([hidden]){display:none}\nbutton{font:inherit;color:inherit}\n:focus-visible{outline:3px solid var(--focus);outline-offset:2px}\n.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n\n/* ---------- 1. 舞台 ---------- */\n#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;\n  background:radial-gradient(120% 90% at 50% 10%,var(--sky-2),var(--sky-1));perspective:2200px}\n#stage.dragging{cursor:grabbing}\n:host([data-mode=\"night\"]) #stage{background:\n  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.4px 1.4px at 28% 9%,#fffa 50%,transparent 51%),\n  radial-gradient(1px 1px at 47% 22%,#fff7 50%,transparent 51%),radial-gradient(1.2px 1.2px at 66% 12%,#fff9 50%,transparent 51%),\n  radial-gradient(1px 1px at 83% 26%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 7%,#fffb 50%,transparent 51%),\n  radial-gradient(120% 90% at 50% 10%,var(--sky-2),var(--sky-1))}\n.house{position:absolute;left:0;top:0;width:1600px;height:1200px;transform-origin:0 0;transform-style:preserve-3d}\n.house *{transform-style:preserve-3d}\n.house div{position:absolute;pointer-events:none}\n.house .floor{pointer-events:auto;cursor:pointer}\n.house .floor,.house .floor *{transform-style:flat}\n.house .floor>div{pointer-events:none}\n\n/* 地面 */\n.ground{left:-1200px;top:-900px;width:4000px;height:3300px;\n  background:linear-gradient(180deg,var(--grass) 0,var(--grass-2) 1840px,var(--grass) 1855px,var(--sand-2) 1862px,var(--sand) 1880px,var(--sand) 1962px,#E9D6AC 1972px,var(--sea) 1980px,var(--sea-2) 2400px)}\n.ground::after{content:\"\";position:absolute;inset:0;background:var(--tint)}\n.flat{transform:translateZ(.6px)}\n.street{left:-1200px;top:0;width:4000px;height:66px;background:var(--street);transform:translateZ(.3px)}\n.street::before{content:\"\";position:absolute;left:0;right:0;top:31px;height:3px;\n  background:repeating-linear-gradient(90deg,#F4EBD0 0 34px,transparent 34px 70px);opacity:.75}\n.walk{left:-1200px;top:66px;width:4000px;height:16px;background:var(--walk);transform:translateZ(.4px)}\n.drive{left:160px;top:66px;width:220px;height:56px;background:linear-gradient(180deg,#CFCAC0,#C3BDB2);transform:translateZ(.5px)}\n.path{left:436px;top:82px;width:48px;height:40px;background:repeating-linear-gradient(180deg,#E7DCCB 0 10px,#D3C4AD 10px 12px);transform:translateZ(.5px)}\n.slab{left:132px;top:112px;width:1460px;height:596px;clip-path:polygon(0 0,1336px 0,1336px 240px,100% 240px,100% 100%,0 100%);background:var(--slab);transform:translateZ(.5px);box-shadow:0 0 0 2px rgba(0,0,0,.05)}\n.backdeck{left:132px;top:700px;width:1460px;height:70px;transform:translateZ(.5px);\n  background:repeating-linear-gradient(90deg,var(--deck) 0 22px,color-mix(in srgb,var(--deck) 82%,#000) 22px 24px)}\n.pooldeck{left:420px;top:760px;width:740px;height:200px;border-radius:26px;background:var(--stone);transform:translateZ(.5px);\n  box-shadow:inset 0 0 0 2px rgba(0,0,0,.05)}\n.pool{left:470px;top:785px;width:620px;height:112px;border-radius:24px;transform:translateZ(.8px);overflow:hidden;\n  background:linear-gradient(180deg,var(--water),var(--water-2));box-shadow:inset 0 0 0 5px #F8F4EC,inset 0 6px 14px rgba(0,40,60,.35)}\n:host([data-mode=\"night\"]) .pool{box-shadow:inset 0 0 0 5px #4B4766,inset 0 0 40px rgba(120,240,255,.55)}\n.pool::before{content:\"\";position:absolute;inset:-20px;opacity:.55;animation:caust 7s ease-in-out infinite alternate;\n  background:radial-gradient(40px 14px at 20% 40%,#fff6,transparent 70%),radial-gradient(60px 16px at 55% 65%,#fff5,transparent 70%),\n  radial-gradient(46px 12px at 80% 30%,#fff6,transparent 70%),radial-gradient(30px 10px at 38% 78%,#fff5,transparent 70%)}\n@keyframes caust{to{transform:translate(18px,6px)}}\n.hedge{background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--hedge) 80%,#fff),var(--hedge));border-radius:10px;transform:translateZ(10px)}\n.wave{left:-1200px;width:4000px;height:4px;transform:translateZ(.6px);opacity:.5;\n  background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 120px);animation:wave 6s linear infinite}\n@keyframes wave{to{background-position:120px 0}}\n\n/* ---------- 2. 房間地板（材質） ---------- */\n.floor{box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),inset 0 0 18px rgba(40,30,20,.16);transform:translateZ(1px)}\n.floor::before{content:\"\";position:absolute;inset:0;opacity:0;transition:opacity .6s;\n  background:radial-gradient(70% 70% at 50% 55%,rgba(255,214,140,.38),rgba(255,214,140,0) 72%)}\n.floor::after{content:\"\";position:absolute;inset:0;background:var(--off);opacity:0;transition:opacity .8s}\n.rm.on .floor::before{opacity:1}\n.rm.off .floor::after{opacity:1}\n:host([data-mode=\"night\"]) .rm.on .floor::before{background:radial-gradient(70% 70% at 50% 52%,rgba(255,214,120,.78),rgba(255,180,80,.28) 60%,rgba(255,170,60,.12) 100%)}\n.winglow{opacity:0;transition:opacity .8s;backface-visibility:visible;background:linear-gradient(180deg,#FFE7A8,#FFC062);box-shadow:0 0 22px 4px rgba(255,190,90,.75)}\n.spill{opacity:0;transition:opacity .8s}\n:host([data-mode=\"night\"]) .rm.on .winglow,:host([data-mode=\"night\"]) .rm.on .spill{opacity:1}\n.rm.decide .floor{box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 30px rgba(244,199,107,.55)}\n.f-concrete{background:radial-gradient(circle at 20% 30%,#0000000d 1px,transparent 2px) 0 0/14px 14px,linear-gradient(#C9C6C0,#C1BDB5)}\n.f-concrete i{position:absolute;left:0;right:0;bottom:20px;height:8px;background:repeating-linear-gradient(45deg,#F2C230 0 10px,#2B2B2B 10px 20px);opacity:.85}\n.f-tile{background:conic-gradient(#EFE6D8 25%,#E2D3BE 0 50%,#EFE6D8 0 75%,#E2D3BE 0) 0 0/28px 28px}\n.f-parquet{background:repeating-linear-gradient(90deg,#8E6D4C 0 16px,#7F6043 16px 17px),linear-gradient(#8E6D4C,#8E6D4C)}\n.f-parquet{background:linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px) 0 0/34px 100%,repeating-linear-gradient(180deg,#90704E 0 15px,#7E5F41 15px 16px)}\n.f-carpet{background:conic-gradient(#A9B9C8 25%,#9DAEBF 0 50%,#A9B9C8 0 75%,#9DAEBF 0) 0 0/40px 40px}\n.f-oak{background:linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/120px 100%,repeating-linear-gradient(180deg,#CFA06A 0 17px,#BD8D59 17px 18px)}\n.f-studio{background:radial-gradient(9px 6px at 22% 70%,#E46A6A88,transparent 70%),radial-gradient(7px 7px at 64% 48%,#4C7EE088,transparent 70%),\n  radial-gradient(10px 5px at 80% 82%,#F2B53488,transparent 70%),radial-gradient(6px 6px at 40% 30%,#3BAA7A88,transparent 70%),linear-gradient(#ECE7DF,#E3DDD3)}\n.f-lab{background:linear-gradient(90deg,#D5DED9 1px,transparent 1px) 0 0/24px 24px,linear-gradient(180deg,#D5DED9 1px,transparent 1px) 0 0/24px 24px,#F4F7F4}\n.f-herring{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%23B8935F' stroke-width='1'%3E%3Cpath d='M0 20 20 0M10 30 30 10M20 40 40 20M0 0l20 20M20 20l20 20M-10 30l20 20M30-10l20 20'/%3E%3C/g%3E%3C/svg%3E\") 0 0/40px 40px,#DDBF94}\n.f-tatami{background:linear-gradient(90deg,#5E6B3E 3px,transparent 3px) 0 0/60px 100%,linear-gradient(180deg,#5E6B3E 3px,transparent 3px) 0 0/100% 84px,\n  repeating-linear-gradient(90deg,#DCD39C 0 2px,#D3C98F 2px 4px)}\n.f-dark{background:linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(180deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/30px 30px,#3B3F4C}\n.f-dark i{position:absolute;inset:6px;border:2px solid #39D0E6;border-radius:4px;opacity:.25;box-shadow:0 0 10px #39D0E6;transition:opacity .6s}\n.rm.on .f-dark i{opacity:.8}\n.f-plum{background:radial-gradient(#0000000a 1px,transparent 1.5px) 0 0/8px 8px,#BFA6CF}\n.f-deck{background:linear-gradient(90deg,rgba(0,0,0,.12) 1px,transparent 1px) 0 0/100% 100%,repeating-linear-gradient(90deg,#C49A6C 0 18px,#A97F54 18px 20px)}\n.f-hall{background:repeating-linear-gradient(90deg,#E4CDA8 0 30px,#D7BE96 30px 31px)}\n.f-hall i{position:absolute;left:30px;right:30px;top:14px;bottom:14px;background:repeating-linear-gradient(90deg,#9C4A3A 0 6px,#8B3F31 6px 12px);border-radius:3px;opacity:.55}\n.rug{border-radius:8px;transform:translateZ(1.6px)}\n\n/* ---------- 3. 牆與家具 ---------- */\n.wall-g,.box{transform-style:preserve-3d}\n.face{backface-visibility:hidden;background:linear-gradient(180deg,var(--wall),var(--wall-2))}\n.face::after,.top::after{content:\"\";position:absolute;inset:0;background:var(--tint)}\n.cap{background:var(--cap)}\n.glass{background:linear-gradient(180deg,rgba(190,235,245,.38),rgba(150,210,230,.22));backface-visibility:visible;border-top:2px solid rgba(255,255,255,.7)}\n.glass::after{display:none}\n.garagedoor{background:repeating-linear-gradient(180deg,#D9D4CB 0 8px,#C7C0B4 8px 10px)}\n.rail{background:repeating-linear-gradient(90deg,#8A6440 0 3px,transparent 3px 12px),linear-gradient(180deg,transparent 0 3px,#8A6440 3px 5px,transparent 5px);backface-visibility:visible}\n.railcap{background:#5B3F27}\n.top{inset:0}\n.top svg,.face svg{position:absolute;inset:0;width:100%;height:100%;display:block}\n.c-wood{background:linear-gradient(135deg,#C79B68,#B0844F)} .c-wood-s{background:#94683E}\n.c-dwood{background:linear-gradient(135deg,#7A5636,#644427)} .c-dwood-s{background:#553A22}\n.c-white{background:#F4F1EA} .c-white-s{background:#DCD6CB}\n.c-metal{background:linear-gradient(135deg,#A9B2BC,#8E98A4)} .c-metal-s{background:#76808C}\n.c-green{background:linear-gradient(135deg,#7C9A86,#6A8875)} .c-green-s{background:#5A7664}\n.c-dark{background:#2A2D38} .c-dark-s{background:#1D1F28}\n.c-cream{background:#EFE3CF} .c-cream-s{background:#D7C6AA}\n.c-sofa{background:linear-gradient(135deg,#E8DCC8,#D8C8AE)} .c-sofa-s{background:#C2AF92}\n.c-rose{background:#D9567A} .c-rose-s{background:#B33F62}\n.c-bag{background:#7B5BA8} .c-teal{background:#2FA3A8}\n.screen{background:#1A1E2E;transition:box-shadow .6s,filter .6s}\n.screen svg{opacity:.35;transition:opacity .6s}\n.rm.on .screen{box-shadow:0 0 18px rgba(120,210,255,.75)}\n.rm.on .screen svg{opacity:1}\n.lamp{opacity:.15;transition:opacity .6s}\n.rm.on .lamp{opacity:1}\n.glowdot{border-radius:50%;opacity:0;transition:opacity .6s}\n.rm.on .glowdot{opacity:1}\n.canopy{border-radius:50%;background:radial-gradient(circle at 35% 30%,#9CCB7A,#5E9A4E 60%,#4B8040);box-shadow:0 0 0 2px rgba(0,0,0,.05)}\n:host([data-mode=\"night\"]) .canopy{background:radial-gradient(circle at 35% 30%,#2E5547,#1D3B33 60%,#16302A)}\n.palm{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%235E9A4E'%3E%3Cpath d='M50 50 8 34Q30 20 50 50ZM50 50 30 6Q55 18 50 50ZM50 50 78 8Q74 36 50 50ZM50 50 95 40Q72 60 50 50ZM50 50 70 94Q46 74 50 50ZM50 50 10 78Q28 52 50 50Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='6' fill='%237A5A33'/%3E%3C/svg%3E\") center/contain no-repeat}\n.shadow{border-radius:50%;background:radial-gradient(rgba(20,30,20,.28),transparent 70%)}\n.vac{opacity:0;transition:opacity .6s} :host([data-mode=\"resort\"]) .vac{opacity:1}\n.redo-decal,.hg-decal{opacity:0;transition:opacity .4s}\n.rm.back .redo-decal{opacity:1}\n.rm.bg .hg-decal{opacity:1}\n\n/* ---------- 4. 疊加層：人物、房名、標記 ---------- */\n#overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10}\n.tok{position:absolute;left:0;top:0;width:0;height:0;border:0;padding:0;background:none;pointer-events:none;will-change:transform}\n.tok .hit{position:absolute;left:calc(max(var(--sz),44px) * -.5);top:calc(max(var(--sz),44px) * -.5 - var(--lift));width:max(var(--sz),44px);height:max(var(--sz),44px);border-radius:50%;\n  pointer-events:auto;cursor:pointer;border:0;padding:0;background:none;touch-action:none}\n.tok .base{position:absolute;left:calc(var(--sz) * -.55);top:calc(var(--sz) * -.17);width:calc(var(--sz) * 1.1);height:calc(var(--sz) * .34);border-radius:50%;\n  background:radial-gradient(rgba(20,16,30,.38),rgba(20,16,30,0) 70%)}\n.tok .stick{position:absolute;left:-1.5px;width:3px;top:calc(var(--lift) * -1);height:var(--lift);background:linear-gradient(#fff,#cfc7b8);border-radius:2px;\n  box-shadow:0 0 0 1px rgba(0,0,0,.08)}\n.tok .head{position:absolute;left:calc(var(--sz) * -.5);top:calc(var(--sz) * -.5 - var(--lift));width:var(--sz);height:var(--sz);border-radius:50%;\n  background:#fff;padding:3px;box-shadow:0 3px 8px rgba(20,16,40,.35);pointer-events:none;transition:box-shadow .3s}\n.tok .head .avf{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--mc,#ddd)}\n.tok .head img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}   /* T205：照片的放大、置中由 house.js faceCrop 設定 */\n.tok[data-s=\"work\"] .head{background:var(--live);box-shadow:0 0 0 3px rgba(34,160,91,.25),0 3px 8px rgba(20,16,40,.35)}\n.tok[data-s=\"work\"] .head::after{content:\"\";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--live);animation:pulse 2.2s ease-out infinite}\n@keyframes pulse{from{transform:scale(.92);opacity:.9}to{transform:scale(1.35);opacity:0}}\n.tok[data-s=\"busy\"] .head{background:#9FD7B6}\n.tok[data-s=\"decide\"] .head{background:linear-gradient(135deg,var(--gold-hi),#E2A73C);box-shadow:0 0 0 4px rgba(244,199,107,.45),0 0 16px rgba(244,199,107,.9)}\n.tok[data-s=\"back\"] .head{background:#F28AA0}\n.tok[data-s=\"pool\"] .head{background:#7FD3D8}\n.tok[data-s=\"lead\"] .head{background:linear-gradient(135deg,#F7A6BC,#D9567A)}\n.tok.dim .head img{filter:saturate(.75)}\n/* 標記 */\n.mark{position:absolute;pointer-events:none;left:0;top:0}\n.m-gold{width:26px;height:26px;margin:0 0 0 -13px;top:calc(var(--sz) * -1 - var(--lift) - 22px);animation:bob 1.6s ease-in-out infinite}\n.m-gold svg{filter:drop-shadow(0 3px 4px rgba(120,80,0,.45))}\n@keyframes bob{50%{transform:translateY(-5px)}}\n.m-red{width:20px;height:22px;left:calc(var(--sz) * .22);top:calc(var(--sz) * -1 - var(--lift) + 2px);transform:rotate(10deg)}\n.m-hg{width:22px;height:22px;left:calc(var(--sz) * .26);top:calc(var(--sz) * -.2 - var(--lift));background:#fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25);\n  display:grid;place-items:center}\n.m-hg svg{animation:hg 2.4s ease-in-out infinite}\n@keyframes hg{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}\n.m-pool{width:20px;height:20px;left:calc(var(--sz) * .24);top:calc(var(--sz) * -.18 - var(--lift));background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}\n.m-two{left:calc(var(--sz) * .22);top:calc(var(--sz) * .14 - var(--lift));box-shadow:0 0 0 2px #fff;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:var(--terrace);color:#fff;\n  font-size:11px;font-weight:800;line-height:18px;text-align:center}\n.recv{position:absolute;left:-22px;top:calc(var(--sz) * -1.25 - var(--lift));background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;\n  box-shadow:var(--sh-2);transform:scale(.6);opacity:0;transition:transform .2s var(--ease),opacity .2s;white-space:nowrap}\n.recv.show{transform:scale(1);opacity:1}\n/* 走路 */\n.tok.walking .head{animation:step .36s ease-in-out infinite alternate}\n@keyframes step{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-4px) rotate(4deg)}}\n/* 小陳對話泡泡 */\n.bubble{position:absolute;left:0;top:0;width:max-content;max-width:300px;background:#FFFCF6;color:var(--ink);z-index:4000;\n  border-radius:14px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.45;box-shadow:var(--sh-2);pointer-events:none}\n.bubble b{background:linear-gradient(transparent 62%,rgba(244,199,107,.6) 62%)}\n:host(.panel-open) .bubble{display:none}\n.bubble::after{content:\"\";position:absolute;left:calc(50% - 7px);bottom:-6px;width:14px;height:14px;background:#FFFCF6;transform:rotate(45deg);border-radius:0 0 3px 0;display:var(--tail,block)}\n.bubble.hide{display:none}\n.saychip{position:absolute;left:calc(max(var(--sz),44px) * -1.05);top:calc(var(--sz) * -.75 - var(--lift));width:44px;height:44px;border:0;padding:0;background:none;pointer-events:auto;cursor:pointer;display:none}\n.saychip span{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50% 50% 50% 6px;background:#FFFCF6;box-shadow:0 2px 6px rgba(20,16,40,.3);display:grid;place-items:center}\n.saychip span::after{content:\"\";position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:var(--urgent);box-shadow:0 0 0 2px #fff}\n:host(.say-compact) .tok[data-id=\"xiaochen\"] .saychip{display:block}\n:host(.say-compact.say-open) .tok[data-id=\"xiaochen\"] .saychip span::after{display:none}\n/* 房名 */\n.rlabel{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;border:0;cursor:pointer;white-space:nowrap;transform-origin:0 0;\n  background:rgba(255,252,246,.9);color:var(--ink-2);font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.12);\n  transition:opacity .2s;display:flex;gap:6px;align-items:center}\n.rlabel .dot{width:7px;height:7px;border-radius:50%;background:#B9B3A6}\n.rlabel[data-st=\"on\"] .dot{background:var(--live)} .rlabel[data-st=\"decide\"] .dot{background:#E2A73C} .rlabel[data-st=\"back\"] .dot{background:var(--urgent)}\n.rlabel.short .en{display:none} .rlabel.nofit{opacity:0!important;pointer-events:none}\n.rlabel .en{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink-3);font-size:11px}\n:host(.labels-hover) .rlabel{opacity:0} :host(.labels-hover) .rlabel:hover,:host(.labels-hover) .rlabel:focus-visible{opacity:1}\n:host([data-mode=\"night\"]) .rlabel{background:rgba(26,24,50,.88);color:#E6E2F8}\n:host([data-mode=\"night\"]) .rlabel .en{color:#B9B3D6}\n.hot{position:absolute;left:0;top:0;width:44px;height:44px;margin:0;border-radius:50%;border:0;pointer-events:auto;cursor:pointer;\n  background:#FFFCF6;box-shadow:0 2px 8px rgba(20,16,40,.3);display:grid;place-items:center;color:var(--ink)}\n.hot::before{content:\"\";position:absolute;inset:-6px}\n.hot.mail{width:auto;height:32px;margin:0;padding:0 9px 0 6px;border-radius:999px;background:linear-gradient(135deg,var(--gold-hi),var(--gold));color:var(--gold-ink);\n  font-weight:900;font-size:15px;gap:4px;display:flex;align-items:center}\n.hot.mail .u{width:10px;height:10px;border-radius:50%;background:var(--urgent);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}\n@keyframes blink{50%{opacity:.25}}\n.hot.mail.empty{background:#FFFCF6;color:var(--ink-3)}\n.hot.mail.bump{animation:bump .6s var(--ease)}\n@keyframes bump{30%{transform:scale(1.3)}60%{transform:scale(.92)}}\n.trail{position:absolute;inset:0;z-index:4999;width:100%;height:100%;pointer-events:none;overflow:visible}\n.trail path{fill:none;stroke:#8A5A2B;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.9;filter:drop-shadow(0 0 2px #fff)}\n:host([data-mode=\"night\"]) .trail path{stroke:#FFC977}\n.env{position:absolute;left:0;top:0;width:56px;height:38px;margin:-19px 0 0 -28px;pointer-events:none;opacity:0;z-index:5000;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 8px 10px rgba(40,24,0,.4))}\n.stamp{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;opacity:0;z-index:5001;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}\n.stamp.go{animation:stamp 1.15s var(--ease) forwards}\n@keyframes stamp{0%{opacity:0;transform:scale(1.8) rotate(-18deg)}13%{opacity:1;transform:scale(.9) rotate(-12deg)}20%{transform:scale(1.05) rotate(-12deg)}26%{transform:scale(1) rotate(-12deg)}82%{opacity:1;transform:scale(1) rotate(-12deg)}100%{opacity:0;transform:scale(1) rotate(-12deg)}}\n.tok.tray .marks::after{content:\"\";position:absolute;left:-20px;top:calc(var(--sz) * -.5 - var(--lift) - 19px);width:40px;height:22px;\n  background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cellipse cx='20' cy='17' rx='19' ry='4.5' fill='%238B5E34'/%3E%3Cellipse cx='20' cy='15.5' rx='17' ry='3.6' fill='%23B98552'/%3E%3Crect x='10' y='3' width='20' height='12' rx='2' fill='%23D2AE84' stroke='%239C7448'/%3E%3Ccircle cx='20' cy='9.5' r='2.6' fill='%23B0245A'/%3E%3C/svg%3E\") center/contain no-repeat;animation:bob 1.2s ease-in-out infinite}\n.tip{position:fixed;z-index:30;pointer-events:none;background:var(--terrace);color:#fff;font-size:12px;font-weight:600;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .15s;white-space:nowrap}\n.tip.show{opacity:1}\n\n/* ---------- 6. 鏡頭控制（左下） ---------- */\n.cam{position:absolute;left:20px;bottom:20px;z-index:30;display:flex;gap:10px;align-items:center}\n.pill{display:flex;background:var(--surface);border-radius:16px;box-shadow:var(--sh-2);padding:4px;gap:2px}\n.pill button{border:0;background:none;height:44px;min-width:44px;padding:0 12px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;justify-content:center}\n.pill button:hover{background:#F2ECE2}\n.pill button[aria-pressed=\"true\"]{background:var(--terrace);color:#fff}\n.pill .sep{width:1px;background:var(--line);margin:8px 2px}\n:host([data-mode=\"night\"]) .pill{background:#1A1832} :host([data-mode=\"night\"]) .pill button{color:#E6E2F8}\n:host([data-mode=\"night\"]) .pill button:hover{background:#2C2950} :host([data-mode=\"night\"]) .pill button[aria-pressed=\"true\"]{background:#FFC977;color:#2A1C00}\n.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:25;background:rgba(30,27,58,.86);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;\n  pointer-events:none;transition:opacity .5s;white-space:nowrap}\n.hint.hide{opacity:0}\n\n/* 圖例 */\n.legend{position:absolute;left:50%;transform:translateX(-50%);top:8px;z-index:30;background:rgba(255,252,246,.94);border-radius:999px;box-shadow:var(--sh-1);padding:5px 8px 5px 16px;font-size:13px;color:var(--ink-2);\n  display:flex;align-items:center;gap:14px;white-space:nowrap}\n.legend h3{margin:0;font-size:12px;color:var(--ink-3);font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:10px;order:2}\n.legend h3 .t{display:none}\n.legend h3 button{border:0;background:none;font-size:12px;color:var(--bay);cursor:pointer;min-height:32px;font-weight:700;padding:0 8px}\n.legend ul{list-style:none;margin:0;padding:0;display:flex;gap:14px}\n.legend li{display:flex;align-items:center;gap:6px}\n.legend .lg{width:20px;height:20px}\n.legend.closed{padding:3px 4px;left:20px;top:12px;transform:none}\n\n.lg{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}\n.legend.closed ul{display:none}\n:host([data-mode=\"night\"]) .legend{background:rgba(26,24,50,.92);color:#D8D3EE} :host([data-mode=\"night\"]) .legend h3{color:#B9B3D6}\n:host([data-mode=\"night\"]) .legend h3 button{color:#7FE0E4}\n\n/* ---------- 9. 響應式 ---------- */\n@media (max-width:820px){\n  .legend{top:8px;left:10px;transform:none;flex-direction:column;align-items:flex-start;border-radius:16px;padding:10px 12px;white-space:normal;gap:8px}\n  .legend ul{flex-direction:column;gap:7px}\n  .legend h3{order:0}\n  .legend.closed{padding:2px 4px;border-radius:999px}\n  .cam .rot{display:none}\n  .cam{gap:6px} .cam .pill{padding:3px} .cam .pill button{min-width:42px;padding:0 8px}\n  /* 第 2 輪：手機全景也常駐房名（卓倫：房名常駐，太窄只留中文、再窄才隱藏），字小一號 */\n  .rlabel{font-size:11px;padding:4px 7px;gap:5px} .rlabel .dot{width:6px;height:6px}\n  .cam{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));justify-content:center}\n  .cam .pill button .lbl{display:none}\n  .hint{bottom:84px;font-size:12px}\n  .bubble{max-width:230px;font-size:13px}\n}\n/* T205：矮的桌機版畫面（手機轉橫）：提示列移到左邊、鏡頭列上面（房子全景往右挪，左邊是空的） */\n@media (max-height:520px) and (min-width:821px){ .hint{left:20px;transform:none;bottom:80px} }\n@media (max-width:1180px) and (min-width:821px){ .legend li:nth-child(n+5){display:none} }\n/* 精簡算圖：家具只留頂面（牆照常），水面動畫關閉。動起來低於 30fps 時自動開 */\n:host(.lite) .rm .box>.face,:host(.lite) .house>.box>.face{display:none}\n:host(.lite) .pool::before,:host(.lite) .wave{animation:none}\n.fps{position:absolute;left:50%;top:56px;transform:translateX(-50%);z-index:60;background:#000c;color:#7DFFB0;font:600 12px/1 ui-monospace,monospace;padding:6px 8px;border-radius:6px;pointer-events:none}\n@media (prefers-reduced-motion:reduce){\n  *,*::before,*::after{animation:none!important;transition:none!important}\n}\n:host(.no-motion) *,:host(.no-motion) *::before,:host(.no-motion) *::after{animation:none!important;transition:none!important}\n\n/* ---------- T204b 整合 ---------- */\n.hot .n{font-variant-numeric:tabular-nums}\n.rlabel.over{z-index:3000}\n.bubble.empty{display:none}\n:host(.handing) .hit{cursor:progress}\n.house .floor{touch-action:none}\n@media (max-width:820px){ .hot{width:44px;height:44px} .hot.mail{height:34px} }\n/* 減少動態時交棒改成淡入淡出（JS 用 Web Animations 做，不受上面 animation:none 影響） */\n");
 </script>
+<!-- T231b 寫實剖面屋呈現層（build.py 會把它、house-real.css、版面與圖檔網址一起併進來） -->
+<script>
+/* 團隊儀表板「倫居・藍灣」寫實剖面屋（T231b）：擬人世界的主畫面，取代 T204b 的 2D／3D 大房子（舊版保留，?house=v1 切回）。
+   呈現層，照美術總監 Blender 原型 design/擬人世界-寫實/blender/（index.html、設計規格.md）移植：
+   - 整棟房子是一張固定角度的寫實算圖；狀態變化＝疊上同角度、同像素位置的算圖圖層（待命房間熄燈、泳池裡的人），不在瀏覽器做 3D。
+   - 資料一律來自 world.js 的 computeWorld() → TeamHouseReal.fromWorld()（不寫死假資料、沒有原型的示範鈕與時段切換）。
+   - 和 house.js 同一組實例 API（create → update／play／unfocus／show…），儀表板只要換一個物件就能切換新舊版。
+   - 場景、房名、標記、鏡頭列、圖例在 Shadow DOM 裡；右側面板、信箱、限動在儀表板（onRoom／onPool／onEscape 回呼）。
+   - 版面（layout.js）與圖檔網址由 build.py 併進來：TeamHouseReal.setLayout(版面, {圖名: 網址})；樣式 setCSS(house-real.css)。
+   - 交棒：寫實版人不走路 → 信封（交給卓倫是金色文件夾）從交出的人飛到接手的人／露台信箱＋一行字幕；房間燈和泳池的人淡入淡出。
+   - 純函式（fromWorld、plan、hiKey、handoffKind、pickNew、figPick）在 node 測試也能用（tests/house-real.test.mjs）。
+   - T231b 追加「私密圖層」：卓倫登入後，有情境照的人改用情境照姿勢（依 world.js 的狀態換）。圖層和位置從 Firebase 來
+     （儀表板傳 opts.figures＝TeamFigures；會議模式、沒登入、還沒載到 → 沒有），網站裡永遠只有胸像版。
+     先顯示胸像版，私密圖層載好才淡入蓋上去（泳池的人淡入後才把胸像淡出）；沒有這個人這個情境的圖 → 照 FIG_CHAIN 往下找 → 胸像。
+*/
+(function (root) {
+  "use strict";
+  const LEAD = "xiaochen", CHOLUN = "cholun";
+  const EN = { garage: "Workshop", living: "Living Room", kitchen: "Lab Kitchen", archive: "Archive", dispatch: "Dispatch", tea: "Tea Room",
+    work: "Studio Lab", study: "Study", studio: "Atelier", game: "Game Room", deck: "Star Deck", pool: "Rooftop Pool" };
+  const FLOORS = [["roof", "泳池"], ["4", "4F"], ["3", "3F"], ["2", "2F"], ["1", "1F"]];
+
+  let L = null, FILES = {}, CSS_TEXT = "";
+  const DEV_BASE = "../design/擬人世界-寫實/blender/web/img/";   // 直接開 src/dashboard.html（沒經過 build）時的圖檔位置
+
+  /* ============================================================
+     純函式（node 測試也能用）
+     ============================================================ */
+  function setLayout(layout, files) {
+    if (!layout || !layout.rooms || !layout.people || !layout.img || !layout.img.pano) throw new Error("寫實房子的版面資料不完整");
+    L = layout; FILES = files || {};
+  }
+  const roomOf = (id, lay = L) => (lay && Object.keys(lay.rooms).find(r => lay.rooms[r].member === id)) || null;
+  /* 寫實版的狀態（設計規格 6 節）：在不在房間只看 place；其他狀態用 HTML 標記表現 */
+  function look(m) {
+    if (m.place === "pool") return "pool";
+    if (m.lead) return "lead";
+    if (m.decide || m.state === "decide") return "decide";
+    if (m.pill === "back") return "back";
+    if (m.bg) return "bg";
+    if (m.live) return "work";
+    return "busy";       // 手上有事、這一刻沒在跑
+  }
+  function dur(min) { return min < 60 ? `${min} 分鐘` : `${Math.floor(min / 60)} 小時${min % 60 ? ` ${min % 60} 分` : ""}`; }
+  function fromWorld(w, opts, lay = L) {
+    const o = opts || {}, md = (w && w.mode) || {}, list = (w && w.members) || [];
+    const members = {};
+    for (const m of list) {
+      if (!m || !m.id) continue;
+      members[m.id] = {
+        id: m.id, name: m.name || m.id, s: look(m), place: m.place === "pool" ? "pool" : "room", lead: !!m.lead, x2: +m.x2 || 0,
+        fs: m.state || (m.place === "pool" ? "pool" : "work"),   // 私密圖層用的情境＝world.js 的狀態
+        bg: m.bg ? (m.bgMin ? `背景執行・${dur(m.bgMin)}` : "背景執行中") : "", doing: m.doing || "", label: m.label || "",
+        back: m.back || "", decideN: +m.decideN || 0, known: !!roomOf(m.id, lay),
+      };
+    }
+    const counts = (w && w.counts) || {};
+    return { mode: md.night ? "night" : md.vacation ? "resort" : "day", meeting: !!md.meeting || !!o.meeting,
+             decide: +counts.decide || 0, red: +counts.red || 0, blocked: md.vacationBlocked || null, members };
+  }
+  /* 這個狀態要哪些圖：底圖、待命圖層（只載有人待命的那幾張）、每層樓的人數（鏡頭列的小數字） */
+  function plan(v, lay = L) {
+    const tod = v.mode === "night" ? "night" : "day", rooms = {}, ov = [], floors = { roof: { n: 0, g: 0 } };
+    for (const [rid, r] of Object.entries(lay.rooms)) {
+      const m = v.members[r.member], on = !!m && m.place === "room", f = String(r.floor);
+      rooms[rid] = { member: r.member, on, s: m ? m.s : "none" };
+      floors[f] = floors[f] || { n: 0, g: 0 };
+      if (on) { floors[f].n++; if (m.s === "decide") floors[f].g++; }
+      else ov.push(`${tod}_${rid}`);
+      if (m && m.place === "pool" && lay.people[r.member]) { ov.push(`${tod}_pool_${r.member}`); floors.roof.n++; }
+    }
+    return { tod, pano: `pano_${tod}_work`, rooms, floors, ov: ov.filter(k => lay.img.ov && lay.img.ov[k]) };
+  }
+  function hiKey(rid, v, lay = L) {
+    const tod = v.mode === "night" ? "night" : "day";
+    if (rid === "pool") return `pool_${tod}_idle`;
+    const m = v.members[lay.rooms[rid].member];
+    return `${rid}_${tod}_${m && m.place === "room" ? "work" : "idle"}`;
+  }
+  function roomInfo(id, v, lay = L) {
+    const rid = roomOf(id, lay); if (!rid) return null;
+    const r = lay.rooms[rid], vac = v && v.mode === "resort";
+    return { id: rid, name: r.name, en: EN[rid] || "", floor: r.floor, spotTxt: vac ? "度假中・在屋頂泳池" : "待命・在屋頂泳池",
+             idleTxt: "交辦新工作時，小陳會上屋頂泳池叫人回房間，房間的燈就會亮起來。" };
+  }
+  /* 交棒事件 → 種類（和 house.js 同一套規則；tests 會比對兩邊結果一樣） */
+  const NORMAL = ["交辦", "卓倫交辦", "回報", "審核通過", "卓倫決定"];
+  function handoffKind(ev) {
+    if (!ev || !ev.from || !ev.to || ev.from === ev.to) return null;
+    if (ev.to === CHOLUN) return "cholun";
+    if (ev.type === "退回修改") return "back";
+    if (ev.type === "提交卓倫") return "cholun";
+    if (ev.tray && ["交辦", "卓倫交辦"].includes(ev.type)) return "call";
+    if (NORMAL.includes(ev.type)) return "normal";
+    return null;
+  }
+  const evKey = ev => `${ev.at}|${ev.from}|${ev.to}|${ev.type}`;
+  function pickNew(evs, played, first) {
+    const cand = (evs || []).filter(e => e && e.fresh && handoffKind(e) && !played.has(evKey(e)));
+    cand.sort((a, b) => a.at - b.at);
+    return { skip: first ? cand.slice(0, -1) : cand.slice(0, Math.max(0, cand.length - 3)), play: first ? cand.slice(-1) : cand.slice(-3) };
+  }
+  function caption(ev, kind, v) {
+    const nm = id => id === CHOLUN ? "卓倫" : (v && v.members[id] && v.members[id].name) || id;
+    if (kind === "cholun") return `${nm(ev.from)}把文件交給卓倫，放進信箱`;
+    if (kind === "back") return `${nm(ev.from)}退回給${nm(ev.to)}重改`;
+    if (kind === "call") return `${nm(ev.from)}上屋頂泳池，請${nm(ev.to)}回房間`;
+    return `${nm(ev.from)} → ${nm(ev.to)}：${ev.type}`;
+  }
+  const url = key => FILES[key] || (DEV_BASE + key + ".webp");
+
+  /* 私密圖層（情境照人物）：狀態 → 依序找哪個情境的圖（github版/私密圖層格式.md 第 3 節）。
+     圖要在同一個時段（深夜不拿白天的圖）、圖裡的人要在成員現在的位置（room／pool）；都找不到 → null（用胸像版） */
+  const FIG_CHAIN = {
+    work: ["work"], decide: ["decide", "work"], give: ["give", "work"], take: ["take", "work"], pool: ["pool"],
+    handyou: ["handyou", "decide", "work"], review: ["review", "work"], tray: ["tray", "give", "work"],
+    morning: ["morning", "idle", "work"], night: ["night", "idle", "work"], idle: ["idle", "work"],
+    weekend: ["weekend", "idle", "work"], resort: ["resort", "pool"],
+  };
+  function figPick(m, tod, idx) {
+    const have = m && idx && idx[m.id];
+    if (!have) return null;
+    for (const sc of FIG_CHAIN[m.fs] || [m.fs, m.place === "pool" ? "pool" : "work"]) {
+      const sid = `${sc}-${tod}`, it = have[sid];
+      if (it && it.p === m.place && it.ov) return { sid, scene: sc, it };
+    }
+    return null;
+  }
+
+  const api = { EN, FLOORS, FIG_CHAIN, setLayout, roomOf, look, fromWorld, plan, hiKey, figPick, roomInfo: (id, v) => roomInfo(id, v), handoffKind, evKey, pickNew, caption, url,
+                get layout() { return L; } };
+  if (typeof document === "undefined") {   // node 測試：只要純函式
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+    return;
+  }
+
+  /* ============================================================
+     畫面（瀏覽器）
+     ============================================================ */
+  const SHELL = `
+<div id="view" role="region" aria-label="倫居・藍灣剖面屋（點房間拉近）">
+  <div id="stage">
+    <img class="base" id="base" alt="倫居・藍灣四層剖面屋與屋頂泳池的寫實算圖" draggable="false">
+    <div id="ovBox"><\/div>
+    <div id="figBox"><\/div>
+    <div id="hiBox"><\/div>
+    <svg class="hit" id="hit" role="group" aria-label="房間與泳池"><\/svg>
+    <div id="tags"><\/div>
+  <\/div>
+<\/div>
+<div class="loading" id="loading"><div><div id="loadTxt">正在把燈打開…<\/div><div class="bar"><i><\/i><\/div><\/div><\/div>
+<div class="vacbar" id="vacbar" hidden>度假中・大家都在屋頂泳池<\/div>
+<div class="hint" id="hint"><\/div>
+<nav class="cam" aria-label="鏡頭與樓層">
+  <button type="button" id="home" aria-label="回到全景（Esc）" title="回到全景（Esc）">⌂<\/button><span class="sep"><\/span>
+  <span id="floors" class="floors"><\/span>
+  <span class="sep zs"><\/span><button type="button" class="zb" id="zout" aria-label="縮小">−<\/button><button type="button" class="zb" id="zin" aria-label="放大">＋<\/button>
+  <button type="button" class="legbtn" id="legbtn" aria-expanded="false" aria-controls="legend" aria-label="圖例">?<\/button>
+<\/nav>
+<div class="legend" id="legend" aria-label="圖例">
+  <span><b style="background:#f3a531"><\/b>亮燈＝工作中<\/span>
+  <span><b style="background:#6f7c88"><\/b>熄燈＝待命（人在屋頂泳池）<\/span>
+  <span><b style="background:var(--gold)"><\/b>待你決定<\/span>
+  <span><b style="background:var(--red)"><\/b>退回修改<\/span>
+  <span><b style="background:#3c7fd6"><\/b>背景工作<\/span>
+<\/div>
+<div class="fly" id="fly" aria-hidden="true"><\/div>
+<div class="cap" id="cap" role="status" aria-live="polite"><\/div>`;
+  const SVG_ENV = `<svg viewBox="0 0 48 34" aria-hidden="true"><rect x="1" y="1" width="46" height="32" rx="4" fill="#fffaf0" stroke="#c9b48a" stroke-width="2"/><path d="M2 3 24 19 46 3" fill="none" stroke="#c9b48a" stroke-width="2"/><circle cx="24" cy="20" r="6" fill="var(--seal,#2f9e5b)"/><\/svg>`;
+  const SVG_FOLDER = `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h13l4 4h21a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="#e9b949" stroke="#9c7414" stroke-width="2"/><rect x="8" y="12" width="32" height="3" rx="1.5" fill="#fff6d8"/><\/svg>`;
+  const NS = "http://www.w3.org/2000/svg";
+
+  let inst = null, host = null, sr = null, opts = {};
+  let stage, viewEl, V = null, P = null, applied = false, built = false, PW = 0, PH = 0, HOUSE = null;
+  let view = { k: 1, tx: 0, ty: 0 }, home = null, zoomed = null, poolSel = null, lastFocus = null, motion = true, pending = null;
+  let running = false; const queue = [];
+  let booting = "";   // T231 首屏：資料還沒到時先畫的房子（"day"／"night"；空字串＝不是開機畫面）
+  const OV = {}, HI = {}, chipTag = {}, FIG = {};
+  const $id = id => sr.getElementById(id), $$ = s => [...sr.querySelectorAll(s)];
+  const Q = new URLSearchParams(location.search);
+  const motionOK = () => motion && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const mobile = () => viewEl.clientWidth <= 760;
+  const K = pxm => pxm / L.pxm;
+  const live = id => !!(V && V.members[id] && V.members[id].place === "room");
+  const nameOf = id => (V && V.members[id] && V.members[id].name) || id;
+
+  function panel() { return (opts.panelSize && opts.panelSize()) || (innerWidth <= 820 ? { bottom: Math.min(innerHeight * .58, 560) } : { right: Math.min(400, innerWidth * .9) }); }
+  function area() {   // 拉近時可用的畫面：桌機扣掉右側面板，手機扣掉下方面板
+    const VW = viewEl.clientWidth, VH = viewEl.clientHeight;
+    if (!zoomed) return { w: VW, h: VH };
+    const r = host.getBoundingClientRect(), p = panel();
+    if (p.bottom) return { w: VW, h: Math.max(120, Math.min(r.bottom, innerHeight - p.bottom) - r.top) };
+    return { w: Math.max(160, Math.min(r.right, innerWidth - (p.right || 0)) - r.left), h: VH };
+  }
+  function fitHome() {
+    const VW = viewEl.clientWidth, VH = viewEl.clientHeight, hw = (HOUSE[2] - HOUSE[0]) * L.pano_m[0];
+    // 房子寬度貼齊畫面；桌機至少 118.5 px/m（胸像 ≥110px），手機與平板至少 78 px/m；高度至少看得到兩層樓（設計規格 7 節）
+    const minP = VW >= 1100 ? 118.5 : 78, fitP = (VW - 16) / hw;
+    const p = Math.max(minP, Math.min(fitP, VH / 6.9)), k = K(p);
+    const xc = L.people[LEAD] ? L.people[LEAD].room.box : null;
+    const cx = mobile() && xc ? (xc[0] + xc[2]) / 2 : (HOUSE[0] + HOUSE[2]) / 2;
+    const by = L.floors["1"][1] * PH + 0.3 * L.pxm;    // 1F 地板下 30cm 貼齊畫面底（下方留給鏡頭列）
+    // 度假：屋頂泳池放上方；上緣留 60px 給左上的「度假中」橫幅，泳池名牌才不會被擋（T231b 390 截圖發現）
+    // T231 上線：第 5、6 輪泳池重排後後排的人比較高（稽核坐後池壁）→ 再確保最高的泳池名牌（高 26px）在橫幅（下緣約 43px）下面
+    const poolTop = V && V.mode === "resort" ? Math.min(...Object.keys(L.people).map(m => (poolBox(m, false) || [0, 1])[1])) : 1;
+    const ty = V && V.mode === "resort" ? Math.max(60 - L.floors.roof[0] * PH * k, 76 - poolTop * PH * k) : VH - (mobile() ? 64 : 72) - by * k;
+    home = clamp({ k, tx: VW / 2 - cx * PW * k, ty }, { w: VW, h: VH });
+  }
+  function clamp(v, a = area()) {
+    const sw = PW * v.k, sh = PH * v.k, fx = (lo, hi, x) => lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, x));
+    return { k: v.k, tx: fx(a.w - sw, 0, v.tx), ty: fx(a.h - sh, 0, v.ty) };
+  }
+  let wcT = 0;
+  function apply(v, anim) {
+    view = v; const a = !!anim && motionOK();
+    stage.classList.toggle("anim", a);
+    stage.style.transform = `translate(${v.tx}px,${v.ty}px) scale(${v.k})`;
+    stage.style.setProperty("--k", v.k);
+    host.dataset.anim = a ? "1" : "";
+    clearTimeout(wcT); if (a) wcT = setTimeout(() => { host.dataset.anim = ""; }, 1000);
+    updFloor(); stickChips();
+  }
+  /* 房子比畫面寬時（手機、平板），房名膠囊不要被左右邊切掉：房間還看得到，膠囊就貼著畫面邊緣（但不跑出自己的房間） */
+  const chipW = {};
+  function stickChips() {
+    if (!built || !viewEl) return;
+    const W = (zoomed ? area().w : viewEl.clientWidth), pad = 8, k = view.k;
+    // 鏡頭列的位置（相對於畫面）：被鏡頭列蓋住的房名也先藏（度假時鏡頭對齊屋頂，最下面那層的房名會落在鏡頭列後面）
+    const camEl = sr && sr.querySelector(".cam"), vb = viewEl.getBoundingClientRect();
+    const cr = camEl && getComputedStyle(camEl).display !== "none" ? camEl.getBoundingClientRect() : null;
+    const camTop = cr ? cr.top - vb.top : Infinity, camL = cr ? cr.left - vb.left : 0, camR = cr ? cr.right - vb.left : 0;
+    for (const [rid, r] of Object.entries(L.rooms)) {
+      const t = chipTag[rid], w = chipW[rid]; if (!t || !w) continue;
+      const ax = r.label[0] * PW * k + view.tx, bx0 = r.bbox[0] * PW * k + view.tx, bx1 = r.bbox[2] * PW * k + view.tx;
+      const m = mobile() ? 8 : 10, left = ax + m;
+      let dx = 0;
+      if (Math.min(bx1, W) - Math.max(bx0, 0) >= 48) {   // 房間在畫面裡露出 48px 以上才跟著貼邊（膠囊可以稍微超出自己的房間）
+        if (left < pad) dx = pad - left;
+        else if (left + w > W - pad) dx = Math.max(W - pad - (left + w), bx0 + 4 - left);
+      }
+      t.style.setProperty("--dx", (dx / k).toFixed(2) + "px");
+      const ly = r.label[1] * PH * k + view.ty, x0 = left + dx;
+      const under = ly - 4 > camTop && x0 + w > camL && x0 < camR;
+      t.classList.toggle("cut", ly - (mobile() ? 32 : 36) < 2 || under);   // 被畫面上緣切到一半、或被鏡頭列蓋住的房名先藏起來（捲動就出現）
+    }
+  }
+
+  /* ---------- 建圖層 ---------- */
+  function svgEl(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.appendChild(e); return e; }
+  const pct = (x, y, w, h, e) => Object.assign(e.style, { left: x * 100 + "%", top: y * 100 + "%", width: w * 100 + "%", height: h * 100 + "%" });
+  function img(src, cls) { const i = new Image(); i.decoding = "async"; i.alt = ""; i.draggable = false; if (cls) i.className = cls; i.src = src; return i; }
+  function clipRoom(el, rid, r) {
+    el.style.clipPath = `polygon(${L.rooms[rid].poly.map(p => `${((p[0] - r[0]) / r[2] * 100).toFixed(3)}% ${((p[1] - r[1]) / r[3] * 100).toFixed(3)}%`).join(",")})`;
+  }
+  function ovImg(key) {
+    const r = L.img.ov[key]; if (!r) return null;
+    if (OV[key]) return OV[key];
+    const i = img(url("ov/" + key), "ov"); pct(...r, i); i.dataset.key = key;
+    const pm = key.match(/^(?:day|night)_pool_(.+)$/);
+    if (pm) i.style.zIndex = L.people[pm[1]] && L.people[pm[1]].pool.idx % 2 ? 1 : 2;   // 前排（雙號）蓋在後排上面
+    else clipRoom(i, key.replace(/^(?:day|night)_/, ""), r);   // 只顯示房間剖口（不蓋到牆和樓板）
+    $id("ovBox").appendChild(i); OV[key] = i; return i;
+  }
+  function build() {
+    const hit = $id("hit"); hit.setAttribute("viewBox", `0 0 ${PW} ${PH}`); hit.setAttribute("preserveAspectRatio", "none");
+    const Pt = p => `${(p[0] * PW).toFixed(1)},${(p[1] * PH).toFixed(1)}`;
+    const pr = L.views.pool.rect;
+    const pg0 = svgEl("rect", { class: "h", x: pr[0] * PW, y: pr[1] * PH, width: pr[2] * PW, height: pr[3] * PH * 0.86, rx: 18, tabindex: 0, role: "button", "aria-label": "屋頂泳池（待命的成員）", "data-room": "pool" }, hit);
+    bindHit(pg0, () => openPool(null));
+    for (const [m, p] of Object.entries(L.people)) {
+      const b = p.pool.box;
+      const e = svgEl("rect", { class: "h pp", x: b[0] * PW, y: b[1] * PH, width: (b[2] - b[0]) * PW, height: (b[3] - b[1]) * PH, rx: 14, tabindex: -1, role: "button", "data-pool": m }, hit);
+      bindHit(e, () => openPool(m));
+    }
+    const rooms = Object.entries(L.rooms).sort((a, b) => b[1].floor - a[1].floor || a[1].poly[0][0] - b[1].poly[0][0]);   // 鍵盤順序：泳池 → 4F → 1F
+    for (const [rid, r] of rooms) {
+      const pg = svgEl("polygon", { class: "h", points: r.poly.map(Pt).join(" "), tabindex: 0, role: "button", "data-room": rid }, hit);
+      bindHit(pg, () => openRoom(rid));
+    }
+    const tags = $id("tags");
+    for (const [rid, r] of Object.entries(L.rooms)) {
+      const t = document.createElement("div"); t.className = "tag lab"; chipTag[rid] = t; t.style.left = r.label[0] * 100 + "%"; t.style.top = r.label[1] * 100 + "%";
+      t.innerHTML = `<span class="chip" data-chip="${rid}"><span class="dot"><\/span><span class="rn"><\/span><em><\/em><\/span>`; tags.appendChild(t);
+    }
+    for (const m of Object.keys(L.people)) {
+      for (const w of ["room", "pool"]) { const t = document.createElement("div"); t.className = "tag mark"; t.dataset.mark = m + "|" + w; t.hidden = true; tags.appendChild(t); }
+    }
+    const bub = document.createElement("div"); bub.className = "tag bubble"; bub.id = "bubble"; bub.hidden = true; tags.appendChild(bub);
+    const fl = $id("floors");
+    for (const [f, lab] of FLOORS) {
+      const b = document.createElement("button"); b.type = "button"; b.dataset.floor = f; b.innerHTML = `${lab}<span class="c z"><\/span>`;
+      b.addEventListener("click", () => goFloor(f)); fl.appendChild(b);
+    }
+    built = true;
+  }
+  let moved = false;
+  function bindHit(e, fn) {
+    e.addEventListener("click", () => { if (!moved) fn(); });
+    e.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fn(); } });
+  }
+
+  /* ---------- 依狀態更新畫面 ---------- */
+  function render() {
+    P = plan(V);
+    const base = $id("base"), src = url(P.pano);
+    if (base.getAttribute("src") !== src) base.src = src;
+    host.dataset.mode = V.mode;
+    $id("vacbar").hidden = V.mode !== "resort";
+    const want = new Set(P.ov);
+    for (const k of want) ovImg(k);
+    renderFigs();
+    for (const [k, i] of Object.entries(OV)) i.classList.toggle("on", want.has(k) && !figCovers(k));
+    for (const [rid, r] of Object.entries(L.rooms)) {
+      const m = V.members[r.member], st = P.rooms[rid], on = st.on, p = L.people[r.member];
+      const chip = $id("tags").querySelector(`[data-chip="${rid}"]`);
+      chip.className = "chip " + (!m ? "none" : !on ? "" : m.s === "decide" ? "decide" : m.s === "back" ? "back" : m.s === "bg" ? "bg live" : m.s === "busy" ? "busy" : "live");
+      chip.querySelector(".rn").textContent = r.name;
+      chip.querySelector("em").textContent = m ? m.name + (m.x2 ? ` ×${m.x2}` : "") : "空房";
+      const hp = $id("hit").querySelector(`[data-room="${rid}"]`);
+      hp.setAttribute("aria-label", `${r.floor}F ${r.name}，${m ? m.name : "空房"}：${!m ? "沒有人" : !on ? "待命，在屋頂泳池" : m.s === "decide" ? "待你決定" : m.s === "back" ? "退回修改中" : m.s === "bg" ? "背景工作中" : "工作中"}`);
+      if (!p) continue;
+      const mk = $id("tags").querySelector(`[data-mark="${r.member}|room"]`);
+      const kind = !m || !on ? "" : m.s === "decide" ? "decide" : m.s === "back" ? "back" : m.s === "bg" ? "bg" : "";
+      mk.className = "tag mark " + kind;
+      mk.innerHTML = kind === "decide" ? `<span>✦ 待你決定<\/span>` : kind === "back" ? `<span>✎ 退回修改<\/span>` : kind === "bg" ? `<span><i class="sp"><\/i>背景工作<\/span>` : "";
+      mk.hidden = !kind; mk.style.left = (p.room.box[0] + p.room.box[2]) / 2 * 100 + "%"; mk.style.top = p.room.box[1] * 100 + "%";
+      const inPool = !!m && m.place === "pool";
+      const mp = $id("tags").querySelector(`[data-mark="${r.member}|pool"]`);
+      mp.className = "tag mark pool"; mp.innerHTML = `<span>${esc(m ? m.name : "")}<\/span>`; mp.hidden = !inPool;
+      const ph = $id("hit").querySelector(`[data-pool="${r.member}"]`);
+      ph.style.display = inPool ? "" : "none"; ph.setAttribute("tabindex", inPool ? 0 : -1); ph.setAttribute("aria-label", `${m ? m.name : ""}（在屋頂泳池）`);
+      placePool(r.member);
+    }
+    for (const b of $$("#floors button")) {
+      const c = P.floors[b.dataset.floor] || { n: 0, g: 0 }, s = b.querySelector(".c");
+      s.textContent = c.g ? "✦" : c.n || ""; s.className = "c" + (c.g ? " g" : "") + (c.n || c.g ? "" : " z");
+      const lab = b.dataset.floor === "roof" ? "屋頂泳池" : b.dataset.floor + " 樓";
+      b.setAttribute("aria-label", b.dataset.floor === "roof" ? `${lab}，${c.n} 人待命` : `${lab}，${c.n} 人工作中${c.g ? `，${c.g} 件待你決定` : ""}`);
+    }
+    renderBubble();
+    for (const rid of Object.keys(L.rooms)) { const c = chipTag[rid].firstElementChild; chipW[rid] = c.offsetWidth; }
+    stickChips();
+    showHi();
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function renderBubble() {   // 小陳的一句話（儀表板傳來的 sayHtml，已經跳脫過）：只在桌機全景、小陳在客廳時
+    const b = $id("bubble"), p = L.people[LEAD];
+    const show = !!(V.sayHtml && p && live(LEAD) && !zoomed && viewEl.clientWidth > 760);
+    b.hidden = !show; if (!show) return;
+    if (b.dataset.html !== V.sayHtml) { b.innerHTML = `<span>${V.sayHtml}<\/span>`; b.dataset.html = V.sayHtml; }
+    b.style.left = p.room.box[0] * 100 + "%"; b.style.top = (p.room.box[1] + (p.room.box[3] - p.room.box[1]) * 0.12) * 100 + "%";
+  }
+
+  /* ---------- 私密圖層（情境照人物）：先胸像，載好才淡入；換情境時新圖蓋在舊圖上淡入，再拿掉舊圖（不閃） ----------
+     FIG[成員] = { key, sid, place, el, ready, cover, failed, under: [還看得到的舊圖] } */
+  const figIdx = () => (opts.figures && V && !V.meeting && opts.figures.index && opts.figures.index()) || null;
+  const FADE = () => motionOK() ? 480 : 0;
+  function figEl(it, part, rid, m) {   // 一張私密圖層的 <img>：房間的用房間多邊形裁切；泳池的照前後排
+    const el = img("", "fig"); pct(...part.r, el);
+    if (it.p === "room" && rid) { clipRoom(el, rid, part.r); el.style.zIndex = 2000; }   // 第 5 輪：房間情境照在泳池情境照之上
+    else el.style.zIndex = poolZ(m, it);
+    el.dataset.fig = m; return el;
+  }
+  /* 美術第 5 輪（設計規格「變更紀錄」）：泳池情境照的人有自己的位置（不在胸像排位上）
+     poolZ：胸像 後排 1／前排 2；情境照照全景圖層的下緣排（越下面越靠近鏡頭、越上層），一律在胸像之上
+     poolBox：泳池裡這個人的方框 [x0,y0,x1,y1]——情境照已經淡入、而且有 focus 就用照片裡的人，否則用胸像排位
+     figFocus：情境照的人物方框（ready＝只算已經淡入的；鏡頭用「選定的」就好，圖馬上就到） */
+  function poolZ(m, it) {
+    const r = it && it.p === "pool" && it.ov && it.ov.r;
+    return r ? 10 + Math.round((r[1] + r[3]) * 1000) : L.people[m] && L.people[m].pool.idx % 2 ? 1 : 2;
+  }
+  function figFocus(m, place, ready) {
+    const f = FIG[m];
+    if (!f || f.failed || f.place !== place || !f.f || (ready && !f.ready)) return null;
+    return [f.f[0], f.f[1], f.f[0] + f.f[2], f.f[1] + f.f[3]];
+  }
+  const poolBox = (m, ready = true) => figFocus(m, "pool", ready) || (L.people[m] && L.people[m].pool.box);
+  function placePool(m) {   // 泳池名牌與點擊範圍跟著畫面上看得到的人（胸像排位或情境照的人）
+    const mp = $id("tags").querySelector(`[data-mark="${m}|pool"]`), ph = $id("hit").querySelector(`[data-pool="${m}"]`), b = poolBox(m);
+    if (!mp || !ph || !b) return;
+    mp.style.left = (b[0] + b[2]) / 2 * 100 + "%"; mp.style.top = b[1] * 100 + "%";
+    ph.setAttribute("x", b[0] * PW); ph.setAttribute("y", b[1] * PH); ph.setAttribute("width", (b[2] - b[0]) * PW); ph.setAttribute("height", (b[3] - b[1]) * PH);
+  }
+  function figLoad(el, m, sid, kind, ok, fail) {   // peek（記憶體裡有就直接用，不閃）→ get（IndexedDB／Firebase）
+    const done = d => {
+      if (!d) { fail(); return; }
+      el.src = d;
+      (el.decode ? el.decode() : Promise.resolve()).catch(() => {}).then(() => { if (el.isConnected) ok(); });
+    };
+    const pk = opts.figures.peek && opts.figures.peek(m, sid, kind);
+    if (pk) done(pk); else opts.figures.get(m, sid, kind).then(done, () => fail());
+  }
+  function fadeOut(el, delay) {   // 淡出後拿掉
+    if (!el) return;
+    setTimeout(() => { el.classList.remove("on"); setTimeout(() => { if (!el.classList.contains("on")) el.remove(); }, FADE() + 40); }, delay || 0);
+  }
+  function renderFigs() {
+    const idx = figIdx();
+    for (const [rid, r] of Object.entries(L.rooms)) {
+      const id = r.member, m = V.members[id], pick = idx && m ? figPick(m, P.tod, idx) : null;
+      const key = pick ? `${pick.sid}|${pick.it.ov.h}` : "", cur = FIG[id];
+      if (cur && cur.key === key) continue;             // 同一張（讀不到過的也不重試，等目錄換了再說）
+      const shown = cur ? [...cur.under, ...(cur.ready ? [cur.el] : [])] : [];
+      if (cur && !cur.ready && cur.el) fadeOut(cur.el);
+      if (!pick) {                                       // 退回胸像：先讓胸像（泳池）淡入，再淡出私密圖層
+        if (cur) { delete FIG[id]; updPoolBust(); placePool(id); shown.forEach(e => fadeOut(e, FADE())); }
+        continue;
+      }
+      const el = figEl(pick.it, pick.it.ov, rid, id);
+      el.dataset.sid = pick.sid;
+      const ent = { key, sid: pick.sid, place: pick.it.p, f: pick.it.ov.f || null, el, ready: false, failed: false, under: shown,
+                    cover: !!(cur && cur.cover && cur.place === "pool" && pick.it.p === "pool") };
+      FIG[id] = ent; $id("figBox").appendChild(el);
+      figLoad(el, id, pick.sid, "ov", () => {
+        if (FIG[id] !== ent) return;
+        el.classList.add("on"); ent.ready = true;
+        setTimeout(() => {                               // 新圖淡入完，才拿掉舊圖、把泳池的胸像淡出
+          if (FIG[id] !== ent) return;
+          ent.under.forEach(e => fadeOut(e)); ent.under = []; ent.cover = ent.place === "pool"; updPoolBust(); placePool(id);
+          if (zoomed) showHi();
+        }, FADE());
+      }, () => {                                         // 讀不到 → 這次就用胸像版
+        if (FIG[id] !== ent) return;
+        el.remove(); ent.el = null; ent.failed = true; ent.cover = false; updPoolBust(); placePool(id);
+        ent.under.forEach(e => fadeOut(e, FADE())); ent.under = [];
+      });
+    }
+  }
+  function figCovers(k) {   // 泳池胸像圖層：這個人的私密圖層已經淡入 → 把胸像淡出
+    const pm = k.match(/^(?:day|night)_pool_(.+)$/), f = pm && FIG[pm[1]];
+    return !!(f && f.cover);
+  }
+  function updPoolBust() {
+    if (!P) return;
+    const want = new Set(P.ov);
+    for (const [k, i] of Object.entries(OV)) if (/_pool_/.test(k)) i.classList.toggle("on", want.has(k) && !figCovers(k));
+  }
+  /* 拉近時：私密圖層已經在全景淡入的人，特寫也換成私密圖層（沒有 hi 就用全景那張放大：姿勢一致比清楚重要） */
+  function figHi(d, rid) {
+    const want = {};
+    for (const [m, f] of Object.entries(FIG)) {
+      if (!f.ready || !figIdx()) continue;
+      const it = figIdx()[m] && figIdx()[m][f.sid]; if (!it || it.p !== f.place) continue;
+      if (rid === "pool" ? f.place === "pool" : (f.place === "room" && L.rooms[rid].member === m)) want[m] = { sid: f.sid, it };
+    }
+    for (const el of d.querySelectorAll("img.fh:not([data-dead])")) {
+      const w = want[el.dataset.fig];
+      if (!w || el.dataset.key !== `${w.sid}|${(w.it.hi || w.it.ov).h}`) { el.dataset.dead = "1"; el.dataset.ready = ""; fadeOut(el); }
+    }
+    for (const [m, w] of Object.entries(want)) {
+      const kind = w.it.hi ? "hi" : "ov", part = w.it[kind], key = `${w.sid}|${part.h}`;
+      if (d.querySelector(`img.fh[data-fig="${m}"][data-key="${key}"]:not([data-dead])`)) continue;
+      const el = figEl(w.it, part, rid === "pool" ? null : rid, m);
+      el.classList.add("fh"); el.dataset.key = key; el.dataset.kind = kind;
+      d.appendChild(el);
+      figLoad(el, m, w.sid, kind, () => {
+        if (el.dataset.dead) return;
+        el.classList.add("on");
+        setTimeout(() => { if (!el.dataset.dead) { el.dataset.ready = "1"; poolHiBust(d); } }, FADE());
+      }, () => { el.dataset.dead = "1"; el.remove(); });
+    }
+    poolHiBust(d);
+  }
+  function poolHiBust(d) {   // 泳池特寫的胸像版人物（data-m）：不在泳池、或私密圖層已經淡入 → 隱藏
+    for (const i of d.querySelectorAll("img[data-m]")) {
+      const m = i.dataset.m, inPool = !!(V.members[m] && V.members[m].place === "pool");
+      const cov = !!d.querySelector(`img.fh[data-fig="${m}"][data-ready="1"]:not([data-dead])`);
+      i.style.opacity = inPool && !cov ? 1 : 0;
+    }
+  }
+
+  /* ---------- 高解析特寫：拉近時才載入；先顯示全景（低解析），載好後淡入 ---------- */
+  function hiLayer(id) {
+    if (HI[id]) return HI[id];
+    const d = document.createElement("div"); d.className = "hi"; d.dataset.id = id; $id("hiBox").appendChild(d);
+    const [kind, tod, st] = id.split("|"), srcs = [];
+    if (kind === "pool") {
+      const n0 = `pool_${tod}_idle`; if (L.img.hi[n0]) srcs.push([url("hi/" + n0), L.views.pool.rect]);
+      for (const m of Object.keys(L.people)) { const n = `pool_${tod}_${m}`; if (L.img.hi[n]) srcs.push([url("hi/" + n), L.img.hi[n], m]); }
+    } else { const n = `${kind}_${tod}_${st}`; if (L.img.hi[n]) srcs.push([url("hi/" + n), L.views[kind].rect]); }
+    d.ready = Promise.all(srcs.map(([src, r, m]) => {
+      const i = img(src); pct(...r, i);
+      if (m) { i.dataset.m = m; i.style.zIndex = L.people[m].pool.idx % 2 ? 1 : 2; }
+      d.appendChild(i); return (i.decode ? i.decode() : Promise.resolve()).catch(() => {});
+    }));
+    d.ok = srcs.length > 0; HI[id] = d; return d;
+  }
+  function showHi() {
+    let want = null;
+    if (zoomed === "pool") want = `pool|${P.tod}|`;
+    else if (zoomed) want = `${zoomed}|${P.tod}|${P.rooms[zoomed].on ? "work" : "idle"}`;
+    for (const d of Object.values(HI)) if (d.dataset.id !== want) d.classList.remove("on");
+    if (!want) { host.dataset.hires = "none"; return; }
+    const d = hiLayer(want);
+    figHi(d, zoomed);
+    if (!d.ok) { host.dataset.hires = "missing"; return; }
+    if (d.classList.contains("on")) { host.dataset.hires = "ready"; return; }
+    host.dataset.hires = "loading";
+    d.ready.then(() => { if (d.dataset.id === want && zoomed) { d.classList.add("on"); setTimeout(() => { if (d.classList.contains("on")) host.dataset.hires = "ready"; }, motionOK() ? 480 : 0); } });
+  }
+  function hiPxm(rid) {   // 這張特寫每公尺幾像素（決定最多能放多大還清楚）
+    const r = L.views[rid].rect, s = L.img.hi[hiKey(rid, V)];
+    return s ? s[0] / (r[2] * L.pano_m[0]) : L.pxm * 1.2;
+  }
+
+  /* ---------- 拉近 ---------- */
+  function frame(rect, p, cx, cy) {     // rect＝要盡量留在畫面裡的範圍；p＝每公尺幾 CSS 像素；(cx,cy)＝想放在畫面中央的點
+    const a = area(), k = K(p), fx = (lo, hi, x) => lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, x));
+    const rx = rect[0] * PW * k, ry = rect[1] * PH * k, rw = rect[2] * PW * k, rh = rect[3] * PH * k;
+    return { k, tx: fx(a.w - rx - rw, -rx, a.w / 2 - cx * PW * k), ty: fx(a.h - ry - rh, -ry, a.h / 2 - cy * PH * k) };
+  }
+  function zoomUI(on) {
+    stage.classList.toggle("zoomed", on); host.classList.toggle("zoom", on);
+    host.classList.toggle("zoom-bottom", on && !!panel().bottom);
+    host.style.setProperty("--panel", (panel().right || 0) + "px");
+    if (on) hideHint();
+  }
+  function camRoom(rid) {
+    const r = L.views[rid].rect, a = area(), m = L.rooms[rid].member, mw = L.pano_m;
+    const pb = (live(m) && figFocus(m, "room", false)) || (L.people[m] && L.people[m].room.box);   // 第 4 輪：情境照有人物方框就以照片裡的人為中心
+    const fitP = Math.min(a.w / (r[2] * mw[0]), a.h / (r[3] * mw[1])) * 0.97, cap = hiPxm(rid) / 2;   // 上限：特寫圖至少是螢幕的 2 倍解析度
+    let p = Math.min(fitP, cap), cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
+    if (live(m) && pb) {    // 人在房間：以人為中心，胸像約佔畫面高度 34%（手機 45%）
+      p = Math.min(cap, Math.max(fitP, a.h * (mobile() ? 0.45 : 0.34) / ((pb[3] - pb[1]) * mw[1])));
+      cx = (pb[0] + pb[2]) / 2; cy = pb[1] + (pb[3] - pb[1]) * 0.6;
+    }
+    return frame(r, p, cx, cy);
+  }
+  function camPool(m) {
+    const r = L.views.pool.rect, a = area();
+    const p = Math.min(hiPxm("pool") / 2, a.h * (mobile() ? 0.5 : 0.36) / 0.93);
+    const pb = m && L.people[m] && poolBox(m, false);
+    const idle = Object.keys(L.people).filter(x => V.members[x] && V.members[x].place === "pool").map(x => poolBox(x, false));
+    const cx = pb ? (pb[0] + pb[2]) / 2 : idle.length ? idle.reduce((s, b) => s + b[0] + b[2], 0) / idle.length / 2 : r[0] + r[2] / 2;
+    const all = Object.values(L.people).map(x => x.pool.box);     // 垂直置中在兩排人頭（不留一大片天空）
+    const cy = (Math.min(...all.map(b => b[1])) + Math.max(...all.map(b => b[3]))) / 2;
+    return frame(r, p, cx, cy);
+  }
+  function rememberFocus() {
+    if (zoomed) return;
+    const a = sr.activeElement || document.activeElement;
+    lastFocus = a && a !== document.body ? a : null;
+  }
+  function openRoom(rid, silent) {
+    if (!L.rooms[rid]) return;
+    rememberFocus();
+    zoomed = rid; stage.classList.remove("zpool"); zoomUI(true);
+    apply(camRoom(rid), true);
+    for (const e of $$("#hit .h")) e.classList.toggle("sel", e.dataset.room === rid);
+    renderBubble(); showHi();
+    const m = L.rooms[rid].member;
+    if (!silent && opts.onRoom) opts.onRoom(m, roomInfo(m, V));
+  }
+  function openPool(m, silent) {
+    rememberFocus();
+    zoomed = "pool"; poolSel = m || null; stage.classList.add("zpool"); zoomUI(true);
+    apply(camPool(m), true);
+    for (const e of $$("#hit .h")) e.classList.toggle("sel", e.dataset.room === "pool" || e.dataset.pool === m);
+    renderBubble(); showHi();
+    if (!silent && opts.onPool) opts.onPool(m || null);
+  }
+  function unfocus(noFly) {   // 儀表板關面板時呼叫（Esc、‹ 全景、⌂）
+    if (!zoomed) return;
+    zoomed = null; poolSel = null; stage.classList.remove("zpool"); zoomUI(false);
+    for (const e of $$("#hit .h")) e.classList.remove("sel");
+    fitHome(); apply(home, !noFly); render();
+    const f = lastFocus; lastFocus = null;
+    if (!noFly && f && f.isConnected && f.focus) f.focus({ preventScroll: true });
+  }
+  function goFloor(f) {
+    if (zoomed) { opts.onEscape ? opts.onEscape() : unfocus(); }
+    const [y0, y1] = L.floors[f], VH = viewEl.clientHeight, k = view.k;
+    const ty = f === "1" ? VH - (mobile() ? 64 : 72) - (L.floors["1"][1] * PH + 0.3 * L.pxm) * k : VH / 2 - (y0 + y1) / 2 * PH * k - (f === "roof" ? 0 : 20);
+    apply(clamp({ k, tx: view.tx, ty }), true);
+  }
+  function curFloor() {   // 目前樓層＝畫面裡露出最多的那一層（扣掉下方鏡頭列）
+    const s = PH * view.k, y0 = -view.ty / s, y1 = ((zoomed ? area().h : viewEl.clientHeight) - 80 - view.ty) / s;
+    let cur = null, best = 0;
+    for (const [f] of FLOORS) { const [a, b] = L.floors[f], o = Math.min(b, y1) - Math.max(a, y0); if (o > best + 1e-4) { best = o; cur = f; } }
+    return cur;
+  }
+  function updFloor() {
+    if (!built) return;
+    const cur = curFloor();
+    for (const b of $$("#floors button")) b.setAttribute("aria-current", !zoomed && b.dataset.floor === cur ? "true" : "false");
+  }
+  function zoomTo(v0, f, cx, cy, anim) {
+    const lo = home.k * 0.8, hi = K(zoomed ? hiPxm(zoomed) / 1.6 : 420);
+    const k = Math.min(hi, Math.max(lo, v0.k * f)), r = k / v0.k;
+    apply(clamp({ k, tx: cx - (cx - v0.tx) * r, ty: cy - (cy - v0.ty) * r }), anim);
+  }
+  function hideHint() { const h = $id("hint"); if (h) h.style.opacity = 0; }
+  function hint(t, ms) { const h = $id("hint"); h.textContent = t; h.style.opacity = 1; clearTimeout(hint.t); hint.t = setTimeout(hideHint, ms || 4200); }
+
+  /* ---------- 交棒：信封飛過去＋字幕（寫實版人不走路；減少動態時只有字幕） ---------- */
+  function anchor(id) {   // 成員（或卓倫的信箱）在畫面上的位置（相對房子畫面）
+    const hr = host.getBoundingClientRect(), W = hr.width, H = hr.height;
+    const cl = (x, y) => [Math.max(28, Math.min(W - 28, x)), Math.max(28, Math.min(H - 28, y))];
+    if (id === CHOLUN) {
+      const r = opts.mailRect && opts.mailRect();
+      if (r && r.width) return [r.left + r.width / 2 - hr.left, r.top + r.height / 2 - hr.top];   // 露台信箱（在房子畫面上方，可以超出）
+      return cl(W - 40, 0);
+    }
+    const p = L.people[id];
+    if (!p) return cl(W / 2, H / 2);
+    const b = live(id) ? p.room.box : p.pool.box;
+    return cl(((b[0] + b[2]) / 2) * PW * view.k + view.tx, (b[1] + (b[3] - b[1]) * 0.4) * PH * view.k + view.ty);
+  }
+  function animate(ev, kind, done) {
+    const cap = $id("cap"), fly = $id("fly");
+    cap.textContent = caption(ev, kind, V); cap.dataset.kind = kind; cap.classList.add("show");
+    const end = () => { cap.classList.remove("show"); fly.classList.remove("go"); if (kind === "cholun" && opts.onBump) opts.onBump(); done(); };
+    if (!motionOK() || !fly.animate) { setTimeout(end, 1800); return; }
+    fly.innerHTML = kind === "cholun" ? SVG_FOLDER : SVG_ENV;
+    fly.style.setProperty("--seal", kind === "back" ? "#c8352e" : kind === "call" ? "#2fb4b8" : "#2f9e5b");
+    const [x0, y0] = anchor(ev.from), [x1, y1] = anchor(ev.to), mx = (x0 + x1) / 2, my = Math.min(y0, y1) - Math.max(60, Math.abs(x1 - x0) * 0.25);
+    fly.classList.add("go");
+    const a = fly.animate([
+      { transform: `translate(${x0}px,${y0}px) translate(-50%,-50%) scale(.6)`, opacity: 0 },
+      { transform: `translate(${x0}px,${y0}px) translate(-50%,-50%) scale(1)`, opacity: 1, offset: .12 },
+      { transform: `translate(${mx}px,${my}px) translate(-50%,-50%) scale(1.15) rotate(-8deg)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x1}px,${y1}px) translate(-50%,-50%) scale(.9)`, opacity: 1, offset: .9 },
+      { transform: `translate(${x1}px,${y1}px) translate(-50%,-50%) scale(.5)`, opacity: 0 },
+    ], { duration: 1500, easing: "cubic-bezier(.45,.05,.35,1)", fill: "forwards" });
+    a.onfinish = () => setTimeout(end, 650);
+  }
+  function runQueue() {
+    const ev = queue.shift();
+    if (!ev) {
+      running = false; host.dataset.hand = "";
+      if (pending) { const p = pending; pending = null; applyData(p); }
+      return;
+    }
+    running = true; const kind = handoffKind(ev); host.dataset.hand = kind;
+    animate(ev, kind, () => setTimeout(runQueue, 200));
+  }
+
+  /* ---------- 套資料 ---------- */
+  function applyData(v) {
+    const prevMode = V && V.mode;
+    V = v;
+    if (!built) build();
+    render();
+    if (!applied) { applied = true; if (!host.hidden) layoutNow(); return; }
+    if (zoomed) { zoomed === "pool" ? apply(camPool(poolSel), false) : apply(camRoom(zoomed), false); }
+    else if (prevMode !== v.mode && (prevMode === "resort" || v.mode === "resort")) { fitHome(); apply(home, true); }
+  }
+  let laid = false;
+  function layoutNow() {
+    if (!applied && booting && !host.hidden && viewEl.clientWidth) { fitHome(); apply(home, false); return; }   // 開機畫面：先放在全景位置
+    if (!applied || host.hidden || !viewEl.clientWidth) return;
+    const first = !laid; laid = true;
+    fitHome();
+    if (zoomed) zoomed === "pool" ? apply(camPool(poolSel), false) : apply(camRoom(zoomed), false);
+    else apply(first || !view.k ? home : clamp(view), false);
+    if (first) {
+      host.style.setProperty("--panel", (panel().right || 0) + "px");
+      hint(mobile() ? "點房間拉近｜上下拖曳看其他樓層" : "點房間拉近｜滾輪上下看樓層｜Ctrl＋滾輪縮放", 6000);
+      if (Q.get("room")) setTimeout(() => Q.get("room") === "pool" ? openPool(Q.get("who")) : openRoom(Q.get("room")), 60);
+      else if (Q.get("floor") && L.floors[Q.get("floor")]) goFloor(Q.get("floor"));
+    }
+    renderBubble();
+  }
+  function waitLoaded() {   // 底圖＋要顯示的待命圖層都解碼好才拿掉「正在把燈打開」
+    const base = $id("base"), ld = $id("loading");
+    const done = () => {
+      const ovs = Object.values(OV).filter(i => i.classList.contains("on"));
+      Promise.all(ovs.map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => {
+        ld.classList.add("done"); delete host.dataset.boot; booting = "";   // 開機畫面的「熄燈」跟著載入罩一起退掉＝把燈打開
+        setTimeout(() => { ld.hidden = true; host.dataset.ready = "1"; }, motionOK() ? 650 : 0);
+      });
+    };
+    if (base.complete && base.naturalWidth) done();
+    else { base.addEventListener("load", done, { once: true }); base.addEventListener("error", () => { $id("loadTxt").textContent = "房子的圖載入失敗：請檢查網路後重新整理，或在露台切到「列表」。"; ld.querySelector(".bar").hidden = true; }, { once: true }); }
+  }
+
+  /* ---------- 操作：拖曳、雙指縮放、滾輪、鍵盤 ---------- */
+  function wireInput() {
+    let drag = null; const pts = new Map();
+    const pinchD = () => { if (pts.size < 2) return 0; const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    viewEl.addEventListener("pointerdown", e => { if (e.button > 0) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); drag = { x: e.clientX, y: e.clientY, v: { ...view }, d: pinchD() }; moved = false; });
+    window.addEventListener("pointermove", e => {
+      if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size >= 2) {
+        const d = pinchD(); if (!drag.d) { drag = { ...drag, d, v: { ...view } }; return; }
+        const [a, b] = [...pts.values()], bb = viewEl.getBoundingClientRect(); moved = true;
+        zoomTo(drag.v, d / drag.d, (a.x + b.x) / 2 - bb.left, (a.y + b.y) / 2 - bb.top); return;
+      }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) > 5) { moved = true; viewEl.classList.add("drag"); hideHint(); }
+      if (moved) apply(clamp({ k: drag.v.k, tx: drag.v.tx + dx, ty: drag.v.ty + dy }), false);
+    });
+    const up = e => { pts.delete(e.pointerId); if (!pts.size) { drag = null; viewEl.classList.remove("drag"); setTimeout(() => { moved = false; }, 0); } else drag = null; };
+    window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+    viewEl.addEventListener("wheel", e => {   // 滾輪＝上下看樓層（觸控板橫向也可以）；Ctrl＋滾輪／觸控板捏合＝縮放
+      if (!home) return;
+      e.preventDefault(); const b = viewEl.getBoundingClientRect(); hideHint();
+      if (e.ctrlKey || e.metaKey) zoomTo(view, Math.exp(-e.deltaY * 0.004), e.clientX - b.left, e.clientY - b.top, false);
+      else apply(clamp({ k: view.k, tx: view.tx - (e.shiftKey ? e.deltaY : e.deltaX), ty: view.ty - (e.shiftKey ? 0 : e.deltaY) }), false);
+    }, { passive: false });
+    const mid = () => { const a = area(); return [a.w / 2, a.h / 2]; };
+    $id("zin").addEventListener("click", () => zoomTo(view, 1.35, ...mid(), true));
+    $id("zout").addEventListener("click", () => zoomTo(view, 1 / 1.35, ...mid(), true));
+    $id("home").addEventListener("click", () => { if (zoomed) { opts.onEscape ? opts.onEscape() : unfocus(); } else apply(home, true); });
+    $id("legbtn").addEventListener("click", () => { const s = $id("legend").classList.toggle("show"); $id("legbtn").setAttribute("aria-expanded", s); });
+    sr.addEventListener("focusin", e => {      // Tab 到畫面外的房間：鏡頭跟過去
+      const t = e.target; if (zoomed || !t.closest || !t.closest("#hit") || !t.getBBox) return;
+      const bb = t.getBBox(), a = area(), cx = (bb.x + bb.width / 2) * view.k + view.tx, cy = (bb.y + bb.height / 2) * view.k + view.ty;
+      if (cx < 60 || cx > a.w - 60 || cy < 40 || cy > a.h - 90) apply(clamp({ k: view.k, tx: a.w / 2 - (bb.x + bb.width / 2) * view.k, ty: a.h / 2 - (bb.y + bb.height / 2) * view.k }), true);
+    });
+    document.addEventListener("keydown", e => {
+      if (!host || host.hidden || !applied || e.defaultPrevented || (opts.blockKeys && opts.blockKeys(e))) return;
+      if (e.key === "Escape" && zoomed) { e.preventDefault(); opts.onEscape ? opts.onEscape() : unfocus(); return; }
+      const inSeg = e.target && e.target.closest && e.target.closest("input, textarea, select");
+      if (inSeg) return;
+      if (!zoomed && (e.key === "PageUp" || e.key === "PageDown")) { e.preventDefault(); apply(clamp({ ...view, ty: view.ty + (e.key === "PageUp" ? 1 : -1) * viewEl.clientHeight * 0.6 }), true); }
+      else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomTo(view, 1.35, ...mid(), true); }
+      else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomTo(view, 1 / 1.35, ...mid(), true); }
+    });
+    let rz = 0;
+    window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!host.hidden) { zoomUI(!!zoomed); layoutNow(); } }, 120); });
+  }
+
+  function create(el, o) {
+    if (inst) return inst;
+    if (!L) throw new Error("寫實房子沒有版面資料（build.py 沒有併進 layout）");
+    host = el; opts = o || {};
+    sr = host.attachShadow({ mode: "open" });
+    sr.innerHTML = (CSS_TEXT ? `<style>${CSS_TEXT}<\/style>` : `<link rel="stylesheet" href="house-real.css">`) + SHELL;
+    stage = $id("stage"); viewEl = $id("view");
+    [PW, PH] = L.img.pano.day;
+    stage.style.width = PW + "px"; stage.style.height = PH + "px";
+    const bx = Object.values(L.rooms).map(r => r.bbox);
+    HOUSE = [Math.min(...bx.map(b => b[0])), L.floors.roof[0], Math.max(...bx.map(b => b[2])), Math.max(...bx.map(b => b[3]))];
+    wireInput();
+    // 私密圖層目錄變了（登入後讀到、同步了新圖）→ 重挑圖層；資料沒變也要換
+    if (opts.figures && opts.figures.subscribe) opts.figures.subscribe(() => { if (V && built && P) { renderFigs(); if (zoomed) showHi(); } });
+    let once = false;
+    inst = {
+      /* v＝fromWorld() 的結果＋sayHtml。交棒動畫播放中先記著，播完再套（燈在信封到了之後才亮／熄） */
+      update(v) {
+        if (running) { pending = v; return; }
+        applyData(v);
+        if (!once) { once = true; waitLoaded(); }
+      },
+      play(evs) { const list = (evs || []).filter(e => handoffKind(e)); if (!list.length || !applied) return 0; queue.push(...list.slice(0, 5)); if (!running) runQueue(); return list.length; },
+      busy: () => running,
+      /* T231 首屏（卓倫 12-15：開起來就是房子）：資料還沒到就先畫房子——全景位置、底圖調暗＋「正在把燈打開…」半透明罩。
+         不放人名、房名、燈號（還不知道誰在哪）；資料到了 update() 照常畫，底圖與圖層都解碼好才把燈打開。 */
+      boot(mode) {
+        if (applied || V) return false;
+        if (!built) build();
+        booting = mode === "night" ? "night" : "day";
+        host.dataset.boot = "1"; host.dataset.mode = booting;
+        const base = $id("base"), src = url(`pano_${booting}_work`), ld = $id("loading");
+        if (src && base.getAttribute("src") !== src) base.src = src;
+        const veil = () => { if (booting) ld.classList.add("veil"); };
+        if (base.complete && base.naturalWidth) veil(); else base.addEventListener("load", veil, { once: true });
+        layoutNow(); requestAnimationFrame(layoutNow);
+        return true;
+      },
+      unfocus,
+      focusMember(id) { const rid = roomOf(id); if (!rid) return; if (V && V.members[id] && V.members[id].place === "pool" && !zoomed) openPool(id); else openRoom(rid); },
+      focusRoom: (rid, silent) => openRoom(rid, silent),
+      setMotion(on) { motion = !!on; host.classList.toggle("no-motion", !on); },
+      show(on) { host.hidden = !on; if (on) requestAnimationFrame(layoutNow); },
+      relayout: layoutNow,
+      setMode3d() { /* 寫實版沒有 3D 切換（相容 house.js 的介面） */ },
+      debug() {
+        const rect = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
+        const chips = {};
+        for (const c of $$("[data-chip]")) chips[c.dataset.chip] = { cls: c.className, text: c.textContent, ...rect(c), op: +getComputedStyle(c).opacity };
+        const marks = {};
+        for (const t of $$(".tag.mark")) if (!t.hidden) marks[t.dataset.mark] = { kind: t.className.replace("tag mark", "").trim(), text: t.textContent, ...rect(t) };
+        const floors = {};
+        for (const b of $$("#floors button")) floors[b.dataset.floor] = { c: b.querySelector(".c").textContent, cur: b.getAttribute("aria-current") === "true" };
+        return { ready: host.dataset.ready === "1", boot: host.dataset.boot === "1", veil: $id("loading").classList.contains("veil"), mode: V && V.mode, zoomed, hires: host.dataset.hires || "", view: { ...view }, homeK: home && home.k,
+                 pxPerM: view.k * L.pxm, base: $id("base").getAttribute("src") || "", ov: Object.keys(OV).filter(k => OV[k].classList.contains("on")),
+                 ovLoaded: Object.keys(OV), hiLoaded: Object.keys(HI),
+                 figs: Object.fromEntries(Object.entries(FIG).map(([m, f]) => [m, { sid: f.sid, ready: f.ready, place: f.place, failed: f.failed, cover: f.cover }])),
+                 figImgs: $$("#figBox img.fig").map(i => ({ m: i.dataset.fig, sid: i.dataset.sid, on: i.classList.contains("on"), data: /^data:image\/webp;base64,/.test(i.getAttribute("src") || "") /* 不寫成連續字串：頁面原始碼不能出現它（e2e「登入畫面看不到照片」） */ })),
+                 figHi: $$("#hiBox .hi.on img.fh:not([data-dead])").map(i => ({ m: i.dataset.fig, kind: i.dataset.kind, on: i.classList.contains("on"), ready: i.dataset.ready === "1" })),
+                 poolBust: Object.keys(OV).filter(k => /_pool_/.test(k) && OV[k].classList.contains("on")),
+                 privImgs: $$("img").filter(i => (i.getAttribute("src") || "").startsWith("data:")).length, rooms: P ? P.rooms : {}, chips, marks, floors, running, queue: queue.length, hand: host.dataset.hand || "",
+                 cap: $id("cap").classList.contains("show") ? $id("cap").textContent : "", fly: $id("fly").classList.contains("go"),
+                 cam: rect(sr.querySelector(".cam")), camShown: getComputedStyle(sr.querySelector(".cam")).display !== "none",
+                 hint: rect($id("hint")), hintOp: +getComputedStyle($id("hint")).opacity, vacbar: !$id("vacbar").hidden, vacRect: rect($id("vacbar")),
+                 bubble: $id("bubble").hidden ? "" : $id("bubble").textContent, bubbleRect: rect($id("bubble")), host: host.getBoundingClientRect().toJSON(),
+                 legendShown: getComputedStyle($id("legend")).display !== "none", legend: rect($id("legend")),
+                 people: Object.fromEntries(Object.entries(L.people).map(([m, p]) => { const b = live(m) ? p.room.box : poolBox(m);
+                   return [m, { place: V && V.members[m] ? V.members[m].place : "", x: Math.round(b[0] * PW * view.k + view.tx), y: Math.round(b[1] * PH * view.k + view.ty),
+                                w: Math.round((b[2] - b[0]) * PW * view.k), h: Math.round((b[3] - b[1]) * PH * view.k) }]; })) };
+      },
+    };
+    return inst;
+  }
+
+  /* 開頁就先抓底圖（登入畫面期間下載），進到房子時已在快取。列表版、卡片版、會議模式、舊版不抓 */
+  function prefetch() {
+    try {
+      const g = k => localStorage.getItem("team-dashboard-gh:" + k);
+      const q = (Q.get("house") || "").toLowerCase();
+      if (q === "v1" || (q !== "real" && g("house-impl") === "v1") || g("mode") === "list" || g("house") === "cards" || g("meeting") === "1") return;
+      const qn = (Q.get("now") || "").match(/\d{4}-\d\d-\d\d[ T](\d\d):/);   // 測試用的 ?now=（和 world.js 同一個時間）
+      const tw = qn ? +qn[1] : new Date(Date.now() + 8 * 3600e3).getUTCHours(), night = tw >= 23 || tw < 5;
+      const k = `pano_${night ? "night" : "day"}_work`;
+      if (FILES[k]) { const i = new Image(); i.decoding = "async"; i.src = FILES[k]; }
+    } catch (e) { /* 無痕模式：不預載 */ }
+  }
+
+  root.TeamHouseReal = Object.assign(api, {
+    create, setCSS: s => { CSS_TEXT = String(s || ""); },
+    setLayout(layout, files) { setLayout(layout, files); prefetch(); },
+  });
+  Object.defineProperty(root.TeamHouseReal, "instance", { get: () => inst });
+  if (!L && root.LAYOUT) { try { setLayout(root.LAYOUT, {}); } catch (e) { /* 開發用：沒有版面就算了 */ } }
+})(typeof window !== "undefined" ? window : globalThis);
+
+TeamHouseReal.setCSS("/* 團隊儀表板「倫居・藍灣」寫實剖面屋（T231b）：Shadow DOM 裡的樣式（不影響儀表板其他畫面）。\n   從美術總監原型 design/擬人世界-寫實/blender/index.html 的 <style> 搬過來，數值照抄；改的只有：\n   - body／:root → :host（房子畫面＝露台下方到手機分頁列上方）；鏡頭列、圖例、提示改成相對房子畫面定位\n   - 拿掉露台、時段切換、示範鈕、側邊面板（這些在儀表板裡，面板沿用 T204b 的 #hv-panel）\n   - 提示列移到畫面上方（原型 r3 退回：提示會擋到 1F 房名）；加：背景工作標記、小陳的一句話、交棒信封與字幕、度假橫幅 */\n@property --k { syntax: \"<number>\"; inherits: true; initial-value: 1; }\n:host {\n  --ink: #1d1a22; --ink-2: #4a4452; --paper: #fbf8f3; --line: rgba(29,26,34,.12);\n  --gold: #e9b949; --gold-ink: #3b2a05; --red: #c8352e; --teal: #2fb4b8; --night: #141a33;\n  --ease: cubic-bezier(.65,.02,.25,1); --dur: 950ms; --panel: 0px;\n  display: block; position: fixed; left: 0; right: 0; top: var(--hv-top, 64px); bottom: var(--hv-bottom, 0px); z-index: 5; overflow: hidden;\n  background: #cfdbe6; color: var(--ink); font-family: var(--font, \"PingFang TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif);\n  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;\n}\n:host([hidden]) { display: none; }\n:host([data-mode=\"night\"]) { background: #0e1228; }\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\nbutton { font: inherit; color: inherit; }\n:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }\n\n/* ---------- 舞台：stage 的 1 像素＝全景算圖 1 像素，用 transform 縮放 ---------- */\n#view { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }\n#view.drag { cursor: grabbing; }\n#stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }\n#stage.anim { transition: transform var(--dur) var(--ease), --k var(--dur) var(--ease); }\n#stage img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }\n#stage img.base { left: 0; top: 0; width: 100%; height: 100%; }\n#ovBox { position: absolute; inset: 0; z-index: 0; }\n#stage img.ov { opacity: 0; transition: opacity .9s ease; }\n#stage img.ov.on { opacity: 1; }\n/* T231b 追加：私密圖層（情境照人物）：載好才淡入，蓋在胸像版上面 */\n#stage img.fig, .hi img.fh { position: absolute; opacity: 0; transition: opacity .45s ease; pointer-events: none; }\n#stage img.fig.on, .hi img.fh.on { opacity: 1; }\n.hi { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease; }\n.hi.on { opacity: 1; }\n.hi img { transition: opacity .9s ease; }\nsvg.hit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }\nsvg.hit .h { fill: transparent; stroke: transparent; stroke-width: 2.5; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .2s, stroke .2s; }\nsvg.hit .h:hover, svg.hit .h:focus-visible { fill: rgba(255,240,200,.10); stroke: rgba(255,255,255,.95); outline: none; }\nsvg.hit .h.sel { stroke: rgba(255,255,255,.9); }\n#stage.zoomed svg.hit .h.sel:not(:focus-visible) { stroke: transparent; fill: transparent; }\nsvg.hit .pp { stroke-width: 2; }\n\n/* 房名、標記：放在舞台裡，用 --k 反向縮放，固定大小 */\n.tag { position: absolute; transform-origin: 0 0; pointer-events: none; }\n.tag.lab { transform: translate(var(--dx, 0px), -100%) scale(calc(1 / var(--k))); transform-origin: 0 100%; }\n.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px 0 9px; border-radius: 13px; background: rgba(251,248,243,.94);\n  color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 6px rgba(0,0,0,.22); margin: 0 0 10px 10px; transition: opacity .3s; }\n.chip em { font-style: normal; font-weight: 500; color: var(--ink-2); }\n.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: #8d96a0; flex: none; }\n.chip.live .dot { background: #f3a531; box-shadow: 0 0 0 3px rgba(243,165,49,.28); }\n.chip.busy .dot { background: #f3a531; }\n.chip.bg .dot { background: #3c7fd6; box-shadow: 0 0 0 3px rgba(60,127,214,.25); }\n.chip.decide { background: var(--gold); color: var(--gold-ink); } .chip.decide em { color: var(--gold-ink); }\n.chip.decide .dot { background: var(--gold-ink); }\n.chip.back .dot { background: var(--red); box-shadow: 0 0 0 3px rgba(200,53,46,.2); }\n.chip.none { opacity: .75; }\n:host([data-mode=\"night\"]) .chip:not(.decide) { background: rgba(28,32,60,.92); color: #f1ecf7; }\n:host([data-mode=\"night\"]) .chip:not(.decide) em { color: #b9b2c8; }\n.mark { transform: translate(-50%, -100%) scale(calc(1 / var(--k))); transform-origin: 50% 100%; }\n.mark span { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; height: 30px; border-radius: 15px; font-size: 13.5px; font-weight: 700; white-space: nowrap; margin-bottom: 6px; }\n.mark.decide span { background: var(--gold); color: var(--gold-ink); animation: pulse 2.2s infinite; }\n.mark.back span { background: #fff4c7; color: #7d1d17; border: 2px solid var(--red); transform: rotate(-3deg); }\n.mark.bg span { background: rgba(232,241,253,.95); color: #1d4f91; height: 26px; font-size: 12.5px; padding: 0 10px; box-shadow: 0 1px 5px rgba(0,0,0,.2); }\n.mark.bg .sp { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #3c7fd6; border-right-color: transparent; animation: spin 1.2s linear infinite; }\n.mark.pool span { background: rgba(251,248,243,.92); color: var(--ink); height: 24px; font-size: 12.5px; padding: 0 9px; margin-bottom: 2px; box-shadow: 0 1px 5px rgba(0,0,0,.2); }\n:host([data-mode=\"night\"]) .mark.pool span { background: rgba(28,32,60,.9); color: #f1ecf7; }\n@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(233,185,73,.65); } 70% { box-shadow: 0 0 0 14px rgba(233,185,73,0); } 100% { box-shadow: 0 0 0 0 rgba(233,185,73,0); } }\n@keyframes spin { to { transform: rotate(360deg); } }\n#stage.zoomed .chip, #stage.zoomed .mark.pool, .tag.lab.cut .chip { opacity: 0; }\n#stage.zoomed.zpool .mark.pool { opacity: 1; }\n\n/* 小陳的一句話：客廳裡、小陳左邊的對話框（只在桌機全景） */\n.bubble { transform: translate(-100%, 0) scale(calc(1 / var(--k))); transform-origin: 100% 0; }\n.bubble span { display: block; width: max-content; max-width: 280px; margin-right: 18px; background: rgba(255,253,248,.96); color: var(--ink); border-radius: 16px 16px 4px 16px;\n  padding: 9px 14px; font-size: 14px; line-height: 1.55; font-weight: 500; box-shadow: 0 3px 14px rgba(0,0,0,.2); }\n.bubble b { font-weight: 800; background: linear-gradient(transparent 62%, rgba(233,185,73,.55) 0); }\n:host([data-mode=\"night\"]) .bubble span { background: rgba(28,32,60,.94); color: #f1ecf7; }\n\n/* ---------- 鏡頭列＋樓層 ---------- */\n.cam { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 20; display: flex; gap: 4px; align-items: center; background: rgba(251,248,243,.96);\n  border-radius: 16px; padding: 5px; box-shadow: 0 4px 20px rgba(0,0,0,.18); transition: left .45s var(--ease); }\n.floors { display: contents; }\n.cam button { position: relative; white-space: nowrap; height: 44px; min-width: 44px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; font-size: 15px; padding: 0 11px; font-weight: 600; }\n.cam button:hover { background: rgba(29,26,34,.07); }\n.cam button[aria-current=\"true\"] { background: var(--ink); color: #fff; }\n.cam .sep { width: 1px; height: 26px; background: var(--line); margin: 0 3px; }\n.cam .c { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; border-radius: 8px; font-size: 10.5px; line-height: 16px; font-weight: 700; background: #f3a531; color: #3a2200; padding: 0 4px; }\n.cam .c.g { background: var(--gold); box-shadow: 0 0 0 2px #fff; color: var(--gold-ink); }\n.cam .c.z { display: none; }\n:host([data-mode=\"night\"]) .cam { background: rgba(20,24,48,.93); color: #eee; }\n:host([data-mode=\"night\"]) .cam .sep { background: rgba(255,255,255,.15); }\n:host([data-mode=\"night\"]) .cam button[aria-current=\"true\"] { background: #f1ecf7; color: var(--night); }\n.legend { position: absolute; right: 16px; bottom: 16px; z-index: 20; background: rgba(251,248,243,.95); border-radius: 14px; padding: 10px 14px; font-size: 13px; color: var(--ink-2);\n  display: grid; gap: 5px; box-shadow: 0 4px 20px rgba(0,0,0,.12); }\n.legend b { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }\n:host([data-mode=\"night\"]) .legend { background: rgba(20,24,48,.92); color: #d9d4e4; }\n.hint { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 19; background: rgba(29,26,34,.8); color: #fff; font-size: 13px; padding: 6px 14px;\n  border-radius: 14px; pointer-events: none; transition: opacity .6s; white-space: nowrap; opacity: 0; }\n.vacbar { position: absolute; left: 14px; top: 12px; z-index: 19; background: #d7f0ef; color: #1f6a6d; font-weight: 700; font-size: 13px; border-radius: 12px; padding: 5px 12px;\n  box-shadow: 0 2px 10px rgba(0,0,0,.12); pointer-events: none; }\n:host(.zoom) .legend { display: none; }\n:host(.zoom) .cam, :host(.zoom) .hint { left: calc(50% - var(--panel) / 2); }\n:host(.zoom-bottom) .cam, :host(.zoom-bottom) .hint, :host(.zoom-bottom) .vacbar { display: none; }\n/* 度假：屋頂泳池在畫面上方，提示改到鏡頭列上方，才不會蓋到泳池名牌 */\n:host([data-mode=\"resort\"]) .hint { top: auto; bottom: 84px; }\n\n/* ---------- 交棒：信封（交給卓倫是金色文件夾）＋字幕 ---------- */\n.fly { position: absolute; left: 0; top: 0; z-index: 24; width: 46px; height: 34px; pointer-events: none; opacity: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }\n.fly.go { opacity: 1; }\n.fly svg { width: 100%; height: 100%; display: block; }\n.cap { position: absolute; left: 50%; bottom: 76px; transform: translate(-50%, 8px); z-index: 23; max-width: min(92%, 520px); background: rgba(29,26,34,.86); color: #fff;\n  font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 16px; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; text-align: center; }\n.cap.show { opacity: 1; transform: translate(-50%, 0); }\n.cap[data-kind=\"back\"] { box-shadow: inset 4px 0 0 var(--red); }\n.cap[data-kind=\"cholun\"] { box-shadow: inset 4px 0 0 var(--gold); }\n.cap[data-kind=\"call\"] { box-shadow: inset 4px 0 0 var(--teal); }\n.cap[data-kind=\"normal\"] { box-shadow: inset 4px 0 0 #2f9e5b; }\n:host(.zoom) .cap { left: calc(50% - var(--panel) / 2); }\n:host(.zoom-bottom) .cap { bottom: auto; top: 12px; }\n\n/* 載入中、錯誤 */\n.loading { position: absolute; inset: 0; display: grid; place-items: center; z-index: 18; background: #cfdbe6; color: var(--ink-2); font-size: 15px; transition: opacity .6s; text-align: center; padding: 20px; }\n:host([data-mode=\"night\"]) .loading { background: #0e1228; color: #d9d4e4; }\n.loading.done { opacity: 0; pointer-events: none; }\n.loading .bar { width: 220px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.1); overflow: hidden; margin: 12px auto 0; }\n.loading .bar i { display: block; height: 100%; width: 40%; background: var(--teal); animation: load 1.2s infinite ease-in-out; }\n@keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }\n/* T231 首屏（卓倫 12-15：開起來就是房子）：資料還沒到時，房子先出來、燈先關著——底圖調暗，載入罩變半透明；\n   房名、名牌、點擊範圍等資料到了才出現。底圖與圖層解碼好時 data-boot 和載入罩一起退掉（＝把燈打開） */\n#stage img.base { transition: filter .6s ease; }\n:host([data-boot]) #stage img.base { filter: brightness(.62) saturate(.75); }\n:host([data-mode=\"night\"][data-boot]) #stage img.base { filter: brightness(.7) saturate(.8); }\n:host([data-boot]) #tags, :host([data-boot]) #hit { visibility: hidden; }\n.loading.veil { background: rgba(207,219,230,.16); }\n:host([data-mode=\"night\"]) .loading.veil { background: rgba(14,18,40,.28); }\n.loading.veil > div { background: rgba(251,248,243,.9); color: var(--ink-2); padding: 14px 24px 16px; border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }\n:host([data-mode=\"night\"]) .loading.veil > div { background: rgba(20,26,51,.9); color: #e6e1f0; }\n@media (prefers-reduced-motion: reduce) { #stage img.base { transition: none; } }\n.cam .legbtn { display: none; font-size: 14px; }\n\n/* ---------- 窄螢幕 ---------- */\n@media (max-width: 1100px) {\n  .cam .legbtn { display: block; }\n  .legend:not(.show) { display: none; }\n  .legend { left: auto; bottom: 76px; right: 10px; }\n}\n@media (max-width: 760px) {\n  .hint { max-width: 92%; white-space: normal; text-align: center; }\n  .legend { right: 10px; bottom: 70px; font-size: 12.5px; padding: 8px 12px; }\n  .cam { bottom: 10px; padding: 4px; gap: 2px; }\n  .cam .zb, .cam .sep.zs { display: none; }\n  .cam button { padding: 0 9px; }\n  .chip { height: 24px; font-size: 12px; margin: 0 0 8px 8px; }\n  .cap { bottom: 70px; font-size: 13px; }\n  :host([data-mode=\"resort\"]) .hint { display: none; }   /* 手機度假：提示放哪都會蓋到泳池名牌或房名，乾脆不放 */\n}\n@media (max-width: 370px) { .cam button { padding: 0 7px; min-width: 40px; } .cam { gap: 1px; } }\n@media (prefers-reduced-motion: reduce) { #stage.anim { transition: none; } #stage img.ov, #stage img.fig, .hi, .hi img, .cap, .cam { transition: none; } .mark.decide span, .mark.bg .sp { animation: none; } }\n:host(.no-motion) #stage.anim { transition: none; }\n:host(.no-motion) #stage img.ov, :host(.no-motion) #stage img.fig, :host(.no-motion) .hi, :host(.no-motion) .hi img, :host(.no-motion) .cap { transition: none; }\n:host(.no-motion) .mark.decide span, :host(.no-motion) .mark.bg .sp { animation: none; }\n");
+TeamHouseReal.setLayout({"pano_m":[12.8153,16.2221],"pxm":225.0,"rooms":{"garage":{"member":"field-engineer","name":"車庫工作坊","floor":1,"poly":[[0.09141,0.9182],[0.37797,0.91148],[0.37797,0.7446],[0.09141,0.75132]],"bbox":[0.09141,0.7446,0.37797,0.9182],"label":[0.10535,0.91428]},"living":{"member":"xiaochen","name":"客廳","floor":1,"poly":[[0.37797,0.91148],[0.9511,0.89803],[0.9511,0.73115],[0.37797,0.7446]],"bbox":[0.37797,0.73115,0.9511,0.91148],"label":[0.39191,0.90756]},"archive":{"member":"auditor","name":"檔案室","floor":2,"poly":[[0.09141,0.74175],[0.37797,0.73503],[0.37797,0.56815],[0.09141,0.57487]],"bbox":[0.09141,0.56815,0.37797,0.74175],"label":[0.10535,0.73784]},"kitchen":{"member":"product-specialist","name":"廚房實驗台","floor":2,"poly":[[0.37797,0.73503],[0.66454,0.7283],[0.66454,0.56142],[0.37797,0.56815]],"bbox":[0.37797,0.56142,0.66454,0.73503],"label":[0.39191,0.73111]},"dispatch":{"member":"service-manager","name":"調度間","floor":2,"poly":[[0.66454,0.7283],[0.9511,0.72158],[0.9511,0.5547],[0.66454,0.56142]],"bbox":[0.66454,0.5547,0.9511,0.7283],"label":[0.67848,0.72439]},"tea":{"member":"people-culture","name":"茶室","floor":3,"poly":[[0.09141,0.5653],[0.37797,0.55858],[0.37797,0.3917],[0.09141,0.39842]],"bbox":[0.09141,0.3917,0.37797,0.5653],"label":[0.10535,0.56139]},"work":{"member":"programmer","name":"工作室","floor":3,"poly":[[0.37797,0.55858],[0.66454,0.55185],[0.66454,0.38498],[0.37797,0.3917]],"bbox":[0.37797,0.38498,0.66454,0.55858],"label":[0.39191,0.55466]},"game":{"member":"game-designer","name":"遊戲間","floor":3,"poly":[[0.66454,0.55185],[0.9511,0.54513],[0.9511,0.37825],[0.66454,0.38498]],"bbox":[0.66454,0.37825,0.9511,0.55185],"label":[0.67848,0.54794]},"study":{"member":"creative-director","name":"書房","floor":4,"poly":[[0.09141,0.38885],[0.37797,0.38213],[0.37797,0.21525],[0.09141,0.22198]],"bbox":[0.09141,0.21525,0.37797,0.38885],"label":[0.10535,0.38494]},"studio":{"member":"art-director","name":"畫室","floor":4,"poly":[[0.37797,0.38213],[0.66454,0.37541],[0.66454,0.20853],[0.37797,0.21525]],"bbox":[0.37797,0.20853,0.66454,0.38213],"label":[0.39191,0.37821]},"deck":{"member":"data-analyst","name":"觀星露台","floor":4,"poly":[[0.66454,0.37541],[0.9511,0.36868],[0.9511,0.2018],[0.66454,0.20853]],"bbox":[0.66454,0.2018,0.9511,0.37541],"label":[0.67848,0.37149]}},"people":{"field-engineer":{"room":{"top":[0.21053,0.76419],"bottom":[0.21053,0.82162],"photo":true,"box":[0.16924,0.76419,0.25183,0.82162],"room":"garage"},"pool":{"top":[0.36898,0.10094],"bottom":[0.36898,0.15826],"photo":true,"box":[0.32764,0.10094,0.41031,0.15826],"idx":4}},"xiaochen":{"room":{"top":[0.70621,0.76094],"bottom":[0.70621,0.81836],"photo":true,"box":[0.64964,0.76094,0.76279,0.81836],"room":"living"},"pool":{"top":[0.39691,0.06047],"bottom":[0.39691,0.11779],"photo":true,"box":[0.34027,0.06047,0.45354,0.11779],"idx":5}},"auditor":{"room":{"top":[0.21053,0.59612],"bottom":[0.21053,0.65354],"photo":true,"box":[0.14147,0.59612,0.2796,0.65354],"room":"archive"},"pool":{"top":[0.60943,0.05548],"bottom":[0.60943,0.11281],"photo":true,"box":[0.54029,0.05548,0.67857,0.11281],"idx":9}},"product-specialist":{"room":{"top":[0.4971,0.58102],"bottom":[0.4971,0.63844],"photo":true,"box":[0.45511,0.58102,0.53909,0.63844],"room":"kitchen"},"pool":{"top":[0.47524,0.09845],"bottom":[0.47524,0.15577],"photo":true,"box":[0.43321,0.09845,0.51727,0.15577],"idx":6}},"service-manager":{"room":{"top":[0.78366,0.58267],"bottom":[0.78366,0.64009],"photo":true,"box":[0.73452,0.58267,0.83281,0.64009],"room":"dispatch"},"pool":{"top":[0.29064,0.06297],"bottom":[0.29064,0.12029],"photo":true,"box":[0.24145,0.06297,0.33984,0.12029],"idx":3}},"people-culture":{"room":{"top":[0.21006,0.42879],"bottom":[0.21006,0.48621],"photo":true,"box":[0.15595,0.42879,0.26417,0.48621],"room":"tea"},"pool":{"top":[0.18438,0.06546],"bottom":[0.18438,0.12278],"photo":true,"box":[0.13022,0.06546,0.23855,0.12278],"idx":1}},"programmer":{"room":{"top":[0.48161,0.41331],"bottom":[0.48161,0.47073],"photo":true,"box":[0.41797,0.41331,0.54525,0.47073],"room":"work"},"pool":{"top":[0.5815,0.09596],"bottom":[0.5815,0.15328],"photo":true,"box":[0.51792,0.09596,0.64508,0.15328],"idx":8}},"game-designer":{"room":{"top":[0.78343,0.40585],"bottom":[0.78343,0.46327],"photo":true,"box":[0.74446,0.40585,0.8224,0.46327],"room":"game"},"pool":{"top":[0.68776,0.09346],"bottom":[0.68776,0.15078],"photo":true,"box":[0.64875,0.09346,0.72677,0.15078],"idx":10}},"creative-director":{"room":{"top":[0.21053,0.24322],"bottom":[0.21053,0.30064],"photo":true,"box":[0.16325,0.24322,0.25782,0.30064],"room":"study"},"pool":{"top":[0.15645,0.10593],"bottom":[0.15645,0.16325],"photo":true,"box":[0.10912,0.10593,0.20378,0.16325],"idx":0}},"art-director":{"room":{"top":[0.50484,0.23632],"bottom":[0.50484,0.29374],"photo":true,"box":[0.45882,0.23632,0.55087,0.29374],"room":"studio"},"pool":{"top":[0.26271,0.10344],"bottom":[0.26271,0.16076],"photo":true,"box":[0.21664,0.10344,0.30879,0.16076],"idx":2}},"data-analyst":{"room":{"top":[0.77229,0.23161],"bottom":[0.77229,0.28903],"photo":true,"box":[0.73555,0.23161,0.80903,0.28903],"room":"deck"},"pool":{"top":[0.50317,0.05798],"bottom":[0.50317,0.1153],"photo":true,"box":[0.46639,0.05798,0.53994,0.1153],"idx":7}}},"views":{"garage":{"rect":[0.04364,0.736,0.34837,0.19079],"pxm":600},"living":{"rect":[0.33021,0.72255,0.63494,0.19752],"pxm":600},"archive":{"rect":[0.04364,0.55956,0.34837,0.19079],"pxm":600},"kitchen":{"rect":[0.33021,0.55283,0.34837,0.19079],"pxm":600},"dispatch":{"rect":[0.61677,0.54611,0.34837,0.19079],"pxm":600},"tea":{"rect":[0.04364,0.38311,0.34837,0.19079],"pxm":600},"work":{"rect":[0.33021,0.37638,0.34837,0.19079],"pxm":600},"game":{"rect":[0.61677,0.36966,0.34837,0.19079],"pxm":600},"study":{"rect":[0.04364,0.20666,0.34837,0.19079],"pxm":600},"studio":{"rect":[0.33021,0.19993,0.34837,0.19079],"pxm":600},"deck":{"rect":[0.61677,0.19321,0.34837,0.19079],"pxm":600},"pool":{"rect":[0.04509,0.03572,0.9254,0.18501],"pxm":520}},"floors":{"1":[0.73996,0.9176],"2":[0.56351,0.74115],"3":[0.38706,0.5647],"4":[0.21061,0.38826],"roof":[0.05093,0.21061]},"poolcrop":{"creative-director":[0.10097,0.0989,0.11191,0.08194],"people-culture":[0.12144,0.05825,0.12684,0.08229],"art-director":[0.2086,0.09644,0.10917,0.08188],"service-manager":[0.23313,0.05588,0.11597,0.08204],"field-engineer":[0.32004,0.09406,0.09882,0.08163],"xiaochen":[0.33127,0.0532,0.13222,0.08242],"product-specialist":[0.42554,0.09155,0.10034,0.08167],"data-analyst":[0.45921,0.05121,0.08887,0.0814],"programmer":[0.50828,0.08851,0.14739,0.08277],"auditor":[0.53014,0.04789,0.15953,0.08306],"game-designer":[0.64137,0.08664,0.09374,0.08151]},"img":{"pano":{"day":[2883,3650],"night":[2883,3650]},"ov":{"day_garage":[0.09053069719042664,0.7438356164383562,0.2882414151925078,0.17506849315068493],"day_living":[0.37703780783905655,0.7304109589041096,0.5750953867499133,0.18164383561643835],"day_archive":[0.09053069719042664,0.5673972602739726,0.2882414151925078,0.17506849315068493],"day_kitchen":[0.37703780783905655,0.5608219178082192,0.2882414151925078,0.1747945205479452],"day_dispatch":[0.6635449184876865,0.553972602739726,0.2885882761012834,0.17506849315068493],"day_tea":[0.09053069719042664,0.39095890410958906,0.2882414151925078,0.17506849315068493],"day_work":[0.37703780783905655,0.38438356164383564,0.2882414151925078,0.1747945205479452],"day_game":[0.6635449184876865,0.37753424657534246,0.2885882761012834,0.17506849315068493],"day_study":[0.09053069719042664,0.21452054794520548,0.2882414151925078,0.17506849315068493],"day_studio":[0.37703780783905655,0.20794520547945206,0.2882414151925078,0.1747945205479452],"day_deck":[0.6635449184876865,0.2010958904109589,0.2885882761012834,0.17506849315068493],"day_pool_people-culture":[0.12140131807145335,0.05808219178082192,0.12660423170308707,0.0821917808219178],"day_pool_service-manager":[0.23309053069719043,0.05561643835616439,0.11585154353104406,0.0821917808219178],"day_pool_xiaochen":[0.33125216788067985,0.05315068493150685,0.13215400624349635,0.08246575342465753],"day_pool_data-analyst":[0.4588969823100936,0.05095890410958904,0.08914325355532432,0.08164383561643836],"day_pool_auditor":[0.5300034686090878,0.04767123287671233,0.15955601803676725,0.08301369863013698],"day_pool_creative-director":[0.10093652445369407,0.09863013698630137,0.11168921262573708,0.0821917808219178],"day_pool_art-director":[0.20846340617412418,0.09643835616438357,0.10926118626430802,0.08164383561643836],"day_pool_field-engineer":[0.3198057578910857,0.09397260273972603,0.09885535900104059,0.08164383561643836],"day_pool_product-specialist":[0.4252514741588623,0.09150684931506849,0.10058966354491848,0.08164383561643836],"day_pool_programmer":[0.5081512313562262,0.0884931506849315,0.14741588622962193,0.08273972602739726],"day_pool_game-designer":[0.6413458203260493,0.08657534246575342,0.09365244536940687,0.08136986301369863],"night_garage":[0.09053069719042664,0.7438356164383562,0.2882414151925078,0.17506849315068493],"night_living":[0.37703780783905655,0.7304109589041096,0.5750953867499133,0.18164383561643835],"night_archive":[0.09053069719042664,0.5673972602739726,0.2882414151925078,0.17506849315068493],"night_kitchen":[0.37703780783905655,0.5608219178082192,0.2882414151925078,0.1747945205479452],"night_dispatch":[0.6635449184876865,0.553972602739726,0.2885882761012834,0.17506849315068493],"night_tea":[0.09053069719042664,0.39095890410958906,0.2882414151925078,0.17506849315068493],"night_work":[0.37703780783905655,0.38438356164383564,0.2882414151925078,0.1747945205479452],"night_game":[0.6635449184876865,0.37753424657534246,0.2885882761012834,0.17506849315068493],"night_study":[0.09053069719042664,0.21452054794520548,0.2882414151925078,0.17506849315068493],"night_studio":[0.37703780783905655,0.20794520547945206,0.2882414151925078,0.1747945205479452],"night_deck":[0.6635449184876865,0.2010958904109589,0.2885882761012834,0.17506849315068493],"night_pool_people-culture":[0.12140131807145335,0.05808219178082192,0.12660423170308707,0.0821917808219178],"night_pool_service-manager":[0.23309053069719043,0.05561643835616439,0.11585154353104406,0.0821917808219178],"night_pool_xiaochen":[0.33125216788067985,0.05315068493150685,0.13215400624349635,0.08246575342465753],"night_pool_data-analyst":[0.4588969823100936,0.05095890410958904,0.08914325355532432,0.08164383561643836],"night_pool_auditor":[0.5300034686090878,0.04767123287671233,0.15955601803676725,0.08301369863013698],"night_pool_creative-director":[0.10093652445369407,0.09863013698630137,0.11168921262573708,0.0821917808219178],"night_pool_art-director":[0.20846340617412418,0.09643835616438357,0.10926118626430802,0.08164383561643836],"night_pool_field-engineer":[0.3198057578910857,0.09397260273972603,0.09885535900104059,0.08164383561643836],"night_pool_product-specialist":[0.4252514741588623,0.09150684931506849,0.10058966354491848,0.08164383561643836],"night_pool_programmer":[0.5081512313562262,0.0884931506849315,0.14741588622962193,0.08273972602739726],"night_pool_game-designer":[0.6413458203260493,0.08657534246575342,0.09365244536940687,0.08136986301369863]},"hi":{"archive_day_idle":[2322,1609],"archive_day_work":[3572,2476],"archive_night_idle":[1786,1238],"archive_night_work":[2322,1609],"deck_day_idle":[2322,1609],"deck_day_work":[3572,2476],"deck_night_idle":[1786,1238],"deck_night_work":[2322,1609],"dispatch_day_idle":[2322,1609],"dispatch_day_work":[3572,2476],"dispatch_night_idle":[1786,1238],"dispatch_night_work":[2322,1609],"game_day_idle":[2322,1609],"game_day_work":[3572,2476],"game_night_idle":[1786,1238],"game_night_work":[2322,1609],"garage_day_idle":[2322,1609],"garage_day_work":[3572,2476],"garage_night_idle":[1786,1238],"garage_night_work":[2322,1609],"kitchen_day_idle":[2322,1609],"kitchen_day_work":[3572,2476],"kitchen_night_idle":[1786,1238],"kitchen_night_work":[2322,1609],"living_day_idle":[4231,1666],"living_day_work":[6510,2563],"living_night_idle":[3255,1282],"living_night_work":[4231,1666],"pool_day_idle":[6167,1561],"pool_night_idle":[6167,1561],"studio_day_idle":[2322,1609],"studio_day_work":[3572,2476],"studio_night_idle":[1786,1238],"studio_night_work":[2322,1609],"study_day_idle":[2322,1609],"study_day_work":[3572,2476],"study_night_idle":[1786,1238],"study_night_work":[2322,1609],"tea_day_idle":[2322,1609],"tea_day_work":[3572,2476],"tea_night_idle":[1786,1238],"tea_night_work":[2322,1609],"work_day_idle":[2322,1609],"work_day_work":[3572,2476],"work_night_idle":[1786,1238],"work_night_work":[2322,1609],"pool_day_people-culture":[0.12139855942376951,0.05819604124688871,0.12680072028811526,0.08225672632452294],"pool_day_service-manager":[0.23304321728691477,0.05582553040180159,0.11599639855942377,0.08201967524001422],"pool_day_xiaochen":[0.3311824729891957,0.053099442929951404,0.13220288115246098,0.08249377740903165],"pool_day_data-analyst":[0.45918367346938777,0.05120303425388171,0.08883553421368548,0.0813085219864881],"pool_day_auditor":[0.5300120048019208,0.04788431907075975,0.1595138055222089,0.08296787957804908],"pool_day_creative-director":[0.10084033613445378,0.09885030224013275,0.11194477791116447,0.08190114969775987],"pool_day_art-director":[0.20858343337334934,0.09636126585279127,0.10909363745498199,0.08190114969775987],"pool_day_field-engineer":[0.3199279711884754,0.09399075500770417,0.09888955582232893,0.08166409861325115],"pool_day_product-specialist":[0.4254201680672269,0.09150171862036269,0.10039015606242498,0.08166409861325115],"pool_day_programmer":[0.5082533013205283,0.08842005452174943,0.14735894357743098,0.08284935403579471],"pool_day_game-designer":[0.6413565426170468,0.08652364584567974,0.0936374549819928,0.0815455730709968],"pool_night_people-culture":[0.12139855942376951,0.05819604124688871,0.12680072028811526,0.08225672632452294],"pool_night_service-manager":[0.23304321728691477,0.05582553040180159,0.11599639855942377,0.08201967524001422],"pool_night_xiaochen":[0.3311824729891957,0.053099442929951404,0.13220288115246098,0.08249377740903165],"pool_night_data-analyst":[0.45918367346938777,0.05120303425388171,0.08883553421368548,0.0813085219864881],"pool_night_auditor":[0.5300120048019208,0.04788431907075975,0.1595138055222089,0.08296787957804908],"pool_night_creative-director":[0.10084033613445378,0.09885030224013275,0.11194477791116447,0.08190114969775987],"pool_night_art-director":[0.20858343337334934,0.09636126585279127,0.10909363745498199,0.08190114969775987],"pool_night_field-engineer":[0.3199279711884754,0.09399075500770417,0.09888955582232893,0.08166409861325115],"pool_night_product-specialist":[0.4254201680672269,0.09150171862036269,0.10039015606242498,0.08166409861325115],"pool_night_programmer":[0.5082533013205283,0.08842005452174943,0.14735894357743098,0.08284935403579471],"pool_night_game-designer":[0.6413565426170468,0.08652364584567974,0.0936374549819928,0.0815455730709968]}}}, {"pano_day_work":"house/pano_day_work.2ea5bae14b.webp","pano_night_work":"house/pano_night_work.522c180386.webp","ov/day_garage":"house/ov/day_garage.4add6daa52.webp","ov/day_living":"house/ov/day_living.79d46556a4.webp","ov/day_archive":"house/ov/day_archive.6e56f38d88.webp","ov/day_kitchen":"house/ov/day_kitchen.3ef2c8e68e.webp","ov/day_dispatch":"house/ov/day_dispatch.e209387197.webp","ov/day_tea":"house/ov/day_tea.03d2bb9122.webp","ov/day_work":"house/ov/day_work.b73b0f2138.webp","ov/day_game":"house/ov/day_game.738e89f291.webp","ov/day_study":"house/ov/day_study.20560fdcca.webp","ov/day_studio":"house/ov/day_studio.4e78b60d4d.webp","ov/day_deck":"house/ov/day_deck.8cf8b200cc.webp","ov/day_pool_people-culture":"house/ov/day_pool_people-culture.01c58f3b61.webp","ov/day_pool_service-manager":"house/ov/day_pool_service-manager.7ff2e16bd6.webp","ov/day_pool_xiaochen":"house/ov/day_pool_xiaochen.78c284a400.webp","ov/day_pool_data-analyst":"house/ov/day_pool_data-analyst.d584f0ded4.webp","ov/day_pool_auditor":"house/ov/day_pool_auditor.97333c6dad.webp","ov/day_pool_creative-director":"house/ov/day_pool_creative-director.c05dcf634e.webp","ov/day_pool_art-director":"house/ov/day_pool_art-director.87db7f1445.webp","ov/day_pool_field-engineer":"house/ov/day_pool_field-engineer.6eb76e519e.webp","ov/day_pool_product-specialist":"house/ov/day_pool_product-specialist.fad9238518.webp","ov/day_pool_programmer":"house/ov/day_pool_programmer.bf1f3d0180.webp","ov/day_pool_game-designer":"house/ov/day_pool_game-designer.e911f9837e.webp","ov/night_garage":"house/ov/night_garage.3ab1b597cd.webp","ov/night_living":"house/ov/night_living.54131a4f6d.webp","ov/night_archive":"house/ov/night_archive.02eb9f74db.webp","ov/night_kitchen":"house/ov/night_kitchen.71a4ffe4d7.webp","ov/night_dispatch":"house/ov/night_dispatch.3c6434e995.webp","ov/night_tea":"house/ov/night_tea.927ef0c10f.webp","ov/night_work":"house/ov/night_work.145c7aad06.webp","ov/night_game":"house/ov/night_game.7237200785.webp","ov/night_study":"house/ov/night_study.78ba4d2099.webp","ov/night_studio":"house/ov/night_studio.a9eab635e3.webp","ov/night_deck":"house/ov/night_deck.54e9ded3b0.webp","ov/night_pool_people-culture":"house/ov/night_pool_people-culture.3ea11823c6.webp","ov/night_pool_service-manager":"house/ov/night_pool_service-manager.2827155309.webp","ov/night_pool_xiaochen":"house/ov/night_pool_xiaochen.229b129241.webp","ov/night_pool_data-analyst":"house/ov/night_pool_data-analyst.fb07c973ea.webp","ov/night_pool_auditor":"house/ov/night_pool_auditor.abc169f1f8.webp","ov/night_pool_creative-director":"house/ov/night_pool_creative-director.9275d5ac61.webp","ov/night_pool_art-director":"house/ov/night_pool_art-director.ecde2b628a.webp","ov/night_pool_field-engineer":"house/ov/night_pool_field-engineer.9f3ab44480.webp","ov/night_pool_product-specialist":"house/ov/night_pool_product-specialist.330133598c.webp","ov/night_pool_programmer":"house/ov/night_pool_programmer.ecca2e5bd4.webp","ov/night_pool_game-designer":"house/ov/night_pool_game-designer.cf6e019bb2.webp","hi/archive_day_idle":"house/hi/archive_day_idle.9d72030dfc.webp","hi/archive_day_work":"house/hi/archive_day_work.078a32acea.webp","hi/archive_night_idle":"house/hi/archive_night_idle.c5c0fac635.webp","hi/archive_night_work":"house/hi/archive_night_work.7106a5d89f.webp","hi/deck_day_idle":"house/hi/deck_day_idle.49fcca2c03.webp","hi/deck_day_work":"house/hi/deck_day_work.0c388f7da9.webp","hi/deck_night_idle":"house/hi/deck_night_idle.59d80ea828.webp","hi/deck_night_work":"house/hi/deck_night_work.cc5b18d9c3.webp","hi/dispatch_day_idle":"house/hi/dispatch_day_idle.4e14e143f5.webp","hi/dispatch_day_work":"house/hi/dispatch_day_work.2b035d97e7.webp","hi/dispatch_night_idle":"house/hi/dispatch_night_idle.bd7068cfec.webp","hi/dispatch_night_work":"house/hi/dispatch_night_work.57f8408abf.webp","hi/game_day_idle":"house/hi/game_day_idle.103636b1a0.webp","hi/game_day_work":"house/hi/game_day_work.deee9b5aa5.webp","hi/game_night_idle":"house/hi/game_night_idle.e793126166.webp","hi/game_night_work":"house/hi/game_night_work.ad3b1d11b6.webp","hi/garage_day_idle":"house/hi/garage_day_idle.f562e07f29.webp","hi/garage_day_work":"house/hi/garage_day_work.384eb6cab2.webp","hi/garage_night_idle":"house/hi/garage_night_idle.11040eb32a.webp","hi/garage_night_work":"house/hi/garage_night_work.b33bc321b6.webp","hi/kitchen_day_idle":"house/hi/kitchen_day_idle.315ebd5c93.webp","hi/kitchen_day_work":"house/hi/kitchen_day_work.13f5de8f8d.webp","hi/kitchen_night_idle":"house/hi/kitchen_night_idle.d9d2493098.webp","hi/kitchen_night_work":"house/hi/kitchen_night_work.ee0a09226c.webp","hi/living_day_idle":"house/hi/living_day_idle.462ffb7f61.webp","hi/living_day_work":"house/hi/living_day_work.856a7f4bbf.webp","hi/living_night_idle":"house/hi/living_night_idle.13f1f6a89d.webp","hi/living_night_work":"house/hi/living_night_work.cd3abae082.webp","hi/pool_day_idle":"house/hi/pool_day_idle.6270554e0d.webp","hi/pool_night_idle":"house/hi/pool_night_idle.32a031b438.webp","hi/studio_day_idle":"house/hi/studio_day_idle.12c0d83f55.webp","hi/studio_day_work":"house/hi/studio_day_work.ed7aef8868.webp","hi/studio_night_idle":"house/hi/studio_night_idle.60c7a97c3c.webp","hi/studio_night_work":"house/hi/studio_night_work.0682886d32.webp","hi/study_day_idle":"house/hi/study_day_idle.7451039a55.webp","hi/study_day_work":"house/hi/study_day_work.f07317c5a6.webp","hi/study_night_idle":"house/hi/study_night_idle.82f5e7c60b.webp","hi/study_night_work":"house/hi/study_night_work.7132d20837.webp","hi/tea_day_idle":"house/hi/tea_day_idle.7f9aef633a.webp","hi/tea_day_work":"house/hi/tea_day_work.32b07b6b68.webp","hi/tea_night_idle":"house/hi/tea_night_idle.15b45dde9e.webp","hi/tea_night_work":"house/hi/tea_night_work.9e0e7bbbaa.webp","hi/work_day_idle":"house/hi/work_day_idle.86b5c40cea.webp","hi/work_day_work":"house/hi/work_day_work.fbf44d6952.webp","hi/work_night_idle":"house/hi/work_night_idle.ff4fb4aa28.webp","hi/work_night_work":"house/hi/work_night_work.b8de0598c9.webp","hi/pool_day_people-culture":"house/hi/pool_day_people-culture.76baf4a086.webp","hi/pool_day_service-manager":"house/hi/pool_day_service-manager.411b676f70.webp","hi/pool_day_xiaochen":"house/hi/pool_day_xiaochen.27afbcfe5a.webp","hi/pool_day_data-analyst":"house/hi/pool_day_data-analyst.54b698fcc3.webp","hi/pool_day_auditor":"house/hi/pool_day_auditor.cc2145f6c4.webp","hi/pool_day_creative-director":"house/hi/pool_day_creative-director.a03423fc1f.webp","hi/pool_day_art-director":"house/hi/pool_day_art-director.7a6df22bc5.webp","hi/pool_day_field-engineer":"house/hi/pool_day_field-engineer.ab09d4e9f2.webp","hi/pool_day_product-specialist":"house/hi/pool_day_product-specialist.c7d1b674f9.webp","hi/pool_day_programmer":"house/hi/pool_day_programmer.818567b1d5.webp","hi/pool_day_game-designer":"house/hi/pool_day_game-designer.8393d7b494.webp","hi/pool_night_people-culture":"house/hi/pool_night_people-culture.ad05fc1a46.webp","hi/pool_night_service-manager":"house/hi/pool_night_service-manager.959b728569.webp","hi/pool_night_xiaochen":"house/hi/pool_night_xiaochen.917b0cde85.webp","hi/pool_night_data-analyst":"house/hi/pool_night_data-analyst.0d59a2cfca.webp","hi/pool_night_auditor":"house/hi/pool_night_auditor.722edee462.webp","hi/pool_night_creative-director":"house/hi/pool_night_creative-director.9e4ab08e46.webp","hi/pool_night_art-director":"house/hi/pool_night_art-director.6e9e36f94e.webp","hi/pool_night_field-engineer":"house/hi/pool_night_field-engineer.1a95b73ed6.webp","hi/pool_night_product-specialist":"house/hi/pool_night_product-specialist.df1c24b121.webp","hi/pool_night_programmer":"house/hi/pool_night_programmer.3555baa895.webp","hi/pool_night_game-designer":"house/hi/pool_night_game-designer.d213a014ac.webp"});
+</script>
 
 <!-- =========================================================
      畫面程式：只讀 TEAM_DATA，不含任何資料。
@@ -4752,7 +5623,7 @@ window.addEventListener("scroll", () => {
    ========================================================= */
 const WK = {mode:"team-dashboard-gh:mode", meeting:"team-dashboard-gh:meeting", seen:"team-dashboard-gh:story-seen", day:"team-dashboard-gh:last-open-day",
   night:"team-dashboard-gh:night-off", motion:"team-dashboard-gh:no-motion", played:"team-dashboard-gh:handoff-played",
-  house:"team-dashboard-gh:house", hplayed:"team-dashboard-gh:house-played"};
+  house:"team-dashboard-gh:house", hplayed:"team-dashboard-gh:house-played", himpl:"team-dashboard-gh:house-impl"};
 const ROOM = {"xiaochen":"客廳","creative-director":"書房","art-director":"畫室","game-designer":"遊戲間","programmer":"頂樓工作室","data-analyst":"觀星露台",
   "people-culture":"茶室","service-manager":"調度間","auditor":"檔案閣樓","field-engineer":"車庫工作坊","product-specialist":"廚房實驗台"};
 const EAGER_ROOMS = 4;
@@ -4918,8 +5789,8 @@ function renderWorld(raw){
   const urgentBtn = (md.vacation && !C.red) ? "" :   // 小陳 12-04：緊急 0 平日顯示外框（位置固定），度假模式不顯示
     `<button type="button" class="w-urgent ${C.red ? "" : "w-zero"}" data-goto="projects" data-filter-status="逾期" aria-label="緊急 ${C.red} 件">${IC.urgent}<span><span class="w-lbl">緊急 </span><span class="w-n w-num">${C.red}</span></span></button>`;
   const seg = HOUSE_OK() ? `<div class="w-seg" role="group" aria-label="檢視方式">
-      <button type="button" data-w-view="house" aria-pressed="${WS.house}" title="房子">${IC.house}<span class="w-lbl">房子</span></button>
-      <button type="button" data-w-view="cards" aria-pressed="${!WS.house}" title="列表">${IC.grid}<span class="w-lbl">列表</span></button></div>` : "";
+      <button type="button" data-w-view="house" aria-pressed="${WS.house && !(HIMPL.real && WS.meeting)}" title="${HIMPL.real && WS.meeting ? "會議模式中先用列表（不顯示寫實房子）" : "房子"}">${IC.house}<span class="w-lbl">房子</span></button>
+      <button type="button" data-w-view="cards" aria-pressed="${!WS.house || (HIMPL.real && WS.meeting)}" title="列表">${IC.grid}<span class="w-lbl">列表</span></button></div>` : "";
   const terrace = `<header class="w-terrace" id="w-terrace">
     <div class="w-wrap">
       <div class="w-brand"><b>倫居・藍灣</b><i>Lun House · Blue Bay</i></div>
@@ -5073,21 +5944,53 @@ function renderWorldSwitch(){
    - 面板：點房間／頭像／房名 → 右側（手機底部）面板：情境照（會議模式只放頭像）、正在做、退回原因、待你決定、看限動
    - 信箱（露台金色膠囊或玄關門口的信箱）→ 面板裡放原本的「待你決定」清單（同一份元件、同一套送出流程）
    ========================================================= */
-const HOUSE_OK = () => typeof TeamHouse !== "undefined" && typeof TeamHouse.create === "function";
-const houseOn = () => worldOn() && WS.house && HOUSE_OK() && (document.body.dataset.view || "overview") === "overview";
+/* T231b：預設是寫實剖面屋（house-real.js）；?house=v1 切回 T204b 大房子（記在這台裝置，?house=real 改回）。寫實版建不起來（沒有版面）就用舊版 */
+const HIMPL = (function(){
+  const q = (new URLSearchParams(location.search).get("house") || "").toLowerCase();
+  if (q === "v1") lsSet(WK.himpl, "v1"); else if (q === "real") lsSet(WK.himpl, null);
+  const realOK = typeof TeamHouseReal !== "undefined" && typeof TeamHouseReal.create === "function" && !!TeamHouseReal.layout;
+  if (lsGet(WK.himpl) !== "v1" && realOK) return {real: true, H: TeamHouseReal, host: "#hr-host"};
+  return {real: false, H: typeof TeamHouse !== "undefined" ? TeamHouse : null, host: "#hv-host"};
+})();
+const HOUSE_OK = () => !!HIMPL.H && typeof HIMPL.H.create === "function";
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__wsDebug = () => ({w: WS.w, meeting: WS.meeting, house: WS.house, real: HIMPL.real});   // 只有本機測試用（正式網址沒有）
+const hvHost = () => $(HIMPL.host);
+const houseOn = () => worldOn() && WS.house && HOUSE_OK() && !(HIMPL.real && WS.meeting) && (document.body.dataset.view || "overview") === "overview";   // T231b：寫實版在會議模式改回列表（避免分享螢幕時出現人物照）
 let HV = null, HV_FIRST = true;
 const HP = {kind: null, id: null, room: null, back: null};
 function hvPlayed(){ try { return new Set(JSON.parse(lsGet(WK.hplayed) || "[]")); } catch (e) { return new Set(); } }
+/* T231b 追加：私密圖層（情境照人物圖層）來源＝fb-loader 的 TeamFigures。會議模式、沒登入、還沒讀到 → index() 是 null（房子用胸像版） */
+const HV_FIGS = {
+  index: () => (!WS.meeting && window.TeamFigures) ? window.TeamFigures.index() : null,
+  get: (m, sid, kind) => (!WS.meeting && window.TeamFigures) ? window.TeamFigures.get(m, sid, kind) : Promise.resolve(null),
+  peek: (m, sid, kind) => (!WS.meeting && window.TeamFigures) ? window.TeamFigures.peek(m, sid, kind) : null,
+  subscribe: f => { HV_FIG_SUBS.add(f); hvFigHook(); return () => HV_FIG_SUBS.delete(f); },
+};
+/* T231 上線：開機畫面在 fb-loader（TeamFigures）載入前就建好房子，房子當下訂閱會落空 → 先記在這裡，TeamFigures 出現時（render）才接上；
+   接上時目錄已經讀到了就補通知一次 */
+const HV_FIG_SUBS = new Set();
+let hvFigHooked = false;
+function hvFigNotify(){ HV_FIG_SUBS.forEach(f => { try { f(); } catch (e) { console.warn(e); } }); }
+function hvFigHook(){
+  if (hvFigHooked || !window.TeamFigures) return;
+  hvFigHooked = true;
+  window.TeamFigures.subscribe(hvFigNotify);
+  if (HV_FIG_SUBS.size && window.TeamFigures.index()) hvFigNotify();
+}
 function hvEnsure(){
   if (HV || !HOUSE_OK()) return HV;
   try {
-    HV = TeamHouse.create($("#hv-host"), {
+    HV = HIMPL.H.create(hvHost(), {
       avatar: id => wAv(id),
       onRoom: (id, room) => hvOpen("room", id, room),
+      onPool: id => hvOpen("pool", id || null),                        // T231b：點屋頂泳池
+      panelSize: () => innerWidth <= 820 ? {bottom: Math.min(innerHeight * .58, 560)} : {right: Math.min(400, innerWidth * .9)},   // 和 .hv-panel 的 CSS 同一組數字
+      mailRect: () => { const mb = $("#wv .w-mailbox"); return mb ? mb.getBoundingClientRect() : null; },
       onHot: kind => kind === "mail" ? hvOpen("mail") : wSetTab(kind === "projects" ? "projects" : "activity"),
       onEscape: () => hvClose(),
       onBump: () => { const mb = $("#wv .w-mailbox"); if (mb) { mb.classList.remove("w-bump"); void mb.offsetWidth; mb.classList.add("w-bump"); } },
       blockKeys: e => !spEl.hidden || !!WS.sheetOpen || (e.target && e.target.closest && !!e.target.closest("#hv-panel, #w-sheet, .w-terrace")),
+      figures: HV_FIGS,   // T231b 追加：寫實版的情境照人物圖層（登入後從 Firebase 讀；會議模式一律不給）
     });
   } catch (e) { console.error("房子畫不出來，先用列表：", e); HV = null; WS.house = false; }
   return HV;
@@ -5112,15 +6015,15 @@ function houseSync(w, on){
   hvGeom();
   hv.setMotion(!WS.noMotion);
   const first = w.firstAsk && M.taskById[w.firstAsk] ? TeamWorld.taskName(M.taskById[w.firstAsk].title, w.firstAsk) : "";
-  const v = TeamHouse.fromWorld(w, {meeting: WS.meeting});
+  const H = HIMPL.H, v = H.fromWorld(w, {meeting: WS.meeting});
   v.sayHtml = w.say ? hlB(w.say, [first]) : "";
   // 交棒：沒播過的才播（第一次打開只播最新一則）。?handoff=off 不播（截圖用）
   const played = hvPlayed();
-  const pk = TeamHouse.pickNew(w.handoffs, played, HV_FIRST);
+  const pk = H.pickNew(w.handoffs, played, HV_FIRST);
   HV_FIRST = false;
   const play = new URLSearchParams(location.search).get("handoff") === "off" ? [] : pk.play;
   if (pk.play.length || pk.skip.length) {
-    for (const e of [...pk.skip, ...pk.play]) played.add(TeamHouse.evKey(e));
+    for (const e of [...pk.skip, ...pk.play]) played.add(H.evKey(e));
     lsSet(WK.hplayed, JSON.stringify([...played].slice(-60)));
   }
   hv.show(true);
@@ -5154,6 +6057,7 @@ function hvRender(){
     return;
   }
   hvHold();
+  if (HP.kind === "pool") return hvRenderPool(w, head, body, backBtn);
   const m = w.members.find(x => x.id === HP.id);
   if (!m) return hvClose();
   const room = HP.room;
@@ -5168,7 +6072,7 @@ function hvRender(){
     h += kv("小陳說", w.say) + (w.hint ? kv("另外", w.hint) : "");
     if (w.counts.decide) h += `<div class="hv-acts"><button type="button" class="hv-btn hv-gold" data-hv-mail>看待你決定（${w.counts.decide}）</button></div>`;
   } else if (m.place === "pool") {
-    h += `<div class="hv-kv"><b>待命中</b>${esc((room && room.spotTxt) || "在泳池邊休息")}。交辦新工作時，小陳會端著信封走到泳池邊叫${esc(m.name)}回來。</div>`;
+    h += `<div class="hv-kv"><b>待命中</b>${esc((room && room.spotTxt) || "在泳池邊休息")}。${room && room.idleTxt ? esc(room.idleTxt) : `交辦新工作時，小陳會端著信封走到泳池邊叫${esc(m.name)}回來。`}</div>`;
   } else {
     if (m.pill === "back") h += kv("退回原因", m.back);
     h += kv(m.pill === "back" ? "正在重改" : "正在做", m.doing || m.label);
@@ -5179,6 +6083,18 @@ function hvRender(){
   else h += `<p class="hv-note">會議模式：情境照與限動先收起來。</p>`;
   setHTML(body, h);
   body.querySelectorAll("img[data-sid]").forEach(loadScene);
+}
+function hvRenderPool(w, head, body, backBtn){   // T231b：屋頂泳池面板（待命的人；點一位看她的房間）
+  const H = HIMPL.H, list = w.members.filter(m => m.place === "pool" && (!H.roomOf || H.roomOf(m.id)));
+  const vac = w.mode.vacation;
+  setHTML(head, `<img src="${wAv(HP.id || (list[0] && list[0].id) || "xiaochen")}" alt="" style="--ring:${RING.pool};--mc:var(--m-${esc(HP.id || "xiaochen")},#55526A)">
+    <div class="hv-who"><small>屋頂　<em>Rooftop Pool</em></small><h2>屋頂泳池</h2><span class="hv-chip hv-pool"><i></i>${vac ? "度假中" : "待命"} ${list.length} 人</span></div>${backBtn}`);
+  let h = `<p class="hv-note">${vac ? "度假模式：大家都在泳池，房間全部熄燈。" : "做完手上的事就來泳池待命；有新交辦時，小陳會上來叫人回房間，燈就會亮起來。"}</p>`;
+  const vv = H.fromWorld(w);
+  h += list.length ? `<ul class="hv-plist">${list.map(m => { const r = H.roomInfo ? H.roomInfo(m.id, vv) : null;
+      return `<li class="${m.id === HP.id ? "hv-sel" : ""}"><img src="${wAv(m.id)}" alt="" style="--mc:var(--m-${esc(m.id)},#55526A)"><div><b>${esc(m.name)}</b><span>${esc(r ? r.name : "")}・${esc(m.label || "待命")}</span></div><button type="button" class="hv-btn hv-line" data-hv-member="${esc(m.id)}">看房間</button></li>`; }).join("")}</ul>`
+    : `<div class="hv-kv">現在泳池沒有人，大家都在房間工作。</div>`;
+  setHTML(body, h);
 }
 function hvOpen(kind, id, room){
   const pn = $("#hv-panel");
@@ -5197,11 +6113,12 @@ function hvClose(noFly){
   hvHold();
   if (HV) HV.unfocus(!!noFly);
   const b = HP.back; HP.back = null;
-  if (was && !noFly && b && b.isConnected && b !== $("#hv-host") && b.focus) b.focus({preventScroll:true});   // 從房子裡點開的：焦點由 house.js 還原
+  if (was && !noFly && b && b.isConnected && b !== hvHost() && b.focus) b.focus({preventScroll:true});   // 從房子裡點開的：焦點由 house.js 還原
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest("[data-hv-close], [data-hv-mail], [data-hv-decide], [data-w-view]"); if (!b) return;
+  const b = e.target.closest && e.target.closest("[data-hv-close], [data-hv-mail], [data-hv-decide], [data-hv-member], [data-w-view]"); if (!b) return;
   if (b.hasAttribute("data-hv-close")) return hvClose();
+  if (b.dataset.hvMember) { if (HV && HV.focusRoom && HIMPL.H.roomOf) HV.focusRoom(HIMPL.H.roomOf(b.dataset.hvMember)); return; }   // T231b：泳池面板 → 拉到那個人的房間（面板跟著換）
   if (b.hasAttribute("data-hv-mail")) return hvOpen("mail");
   if (b.dataset.hvDecide) { hvOpen("mail"); return jumpToDecision(b.dataset.hvDecide); }
   if (b.dataset.wView) {
@@ -5475,6 +6392,7 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => { if (e.target && e.target.id === "w-sheet-bg") closeSheetW(); });
 let lastRaw = null;
 function render(raw){
+  hvFigHook();   // T231 上線：開機畫面先建的房子在這裡接上私密圖層的更新通知
   const q = new URLSearchParams(location.search);
   const today = parseDate(q.get("today")) || new Date();
   // 自動更新時保留焦點與游標位置（例如卓倫正在打決定的留言）
@@ -5482,7 +6400,8 @@ function render(raw){
   M = normalize(raw, dayStart(today));
   renderTop(); renderDecision(); renderStats(); renderProjects(); renderMembers(); renderFlow(); renderActivity(); renderFoot();
   lastRaw = raw;
-  try { renderWorld(raw); } catch (e) { console.error("擬人世界畫不出來，先用列表版：", e); document.body.classList.remove("world-on"); $("#wv").hidden = true; }
+  try { renderWorld(raw); } catch (e) { console.error("擬人世界畫不出來，先用列表版：", e); document.body.classList.remove("world-on", "house-on"); $("#wv").hidden = true; }
+  endBoot();   // T231：資料畫好了，開機畫面結束（房子的燈由 house-real 在圖解碼好時打開）
   if (fid && document.activeElement !== a) {
     const n = document.getElementById(fid);
     if (n) { n.focus({preventScroll:true}); if (sel) try { n.setSelectionRange(sel[0], sel[1]); } catch (e) { /* radio 等不支援選取範圍 */ } }
@@ -5509,12 +6428,54 @@ document.addEventListener("error", e => {   // 照片解不開：拿掉那一張
   const k = Object.keys(P).find(id => P[id] === img.getAttribute("src"));
   if (k) { delete P[k]; if (M) { renderTop(); renderDecision(); renderMembers(); renderFlow(); renderProjects(); renderActivity(); } }
 }, true);
-window.TeamDashboard = {render, isBusy, updatePresence, openMember: id => openMember(id), openTask: id => openTask(id), setView,
+/* ---------- T231 首屏：開機畫面（卓倫 12-15：「開起來就是房子，不要先顯示舊的儀表板再轉換成房子」） ----------
+   <head> 的小程式判斷這次會直接進寫實房子（<html class="hr-boot">）→ 畫面程式一跑就先畫：露台（數字還沒有）＋房子（底圖熄燈）。
+   資料到了 render() 照常重畫、結束開機畫面；讀不到資料／要登入 → fb-loader 呼叫 unboot() 回到原本的錯誤或登入畫面。 */
+function bootHouse(){
+  const de = document.documentElement;
+  if (!de.classList.contains("hr-boot")) return;
+  if (M || !(houseOn() && HIMPL.real)) { de.classList.remove("hr-boot", "hr-boot-night"); return; }
+  try {
+    const night = de.classList.contains("hr-boot-night"), root = $("#wv");
+    root.hidden = false; root.dataset.mode = night ? "night" : "day";
+    root.classList.add("w-house-on");
+    document.body.classList.add("world-on", "house-on", "hr-booting");
+    document.body.classList.toggle("w-mode-night", night);
+    tabLabels(true, 0);
+    setHTML($("#w-app"), `<header class="w-terrace w-boot" id="w-terrace" aria-busy="true">
+    <div class="w-wrap">
+      <div class="w-brand"><b>倫居・藍灣</b><i>Lun House · Blue Bay</i></div>
+      <nav class="w-tabs-top" aria-label="主要分頁"><a href="#" data-w-tab="overview" aria-current="page">家</a><a href="#" data-w-tab="projects">專案</a><a href="#" data-w-tab="activity">紀錄</a></nav>
+      <button type="button" class="w-mailbox w-empty" disabled aria-label="待你決定（讀取中）">${IC.mailbox}<span class="w-lbl">待你決定</span><span class="w-n w-num">–</span></button>
+      <div class="w-seg" role="group" aria-label="檢視方式"><button type="button" aria-pressed="true" disabled>${IC.house}<span class="w-lbl">房子</span></button><button type="button" aria-pressed="false" disabled>${IC.grid}<span class="w-lbl">列表</span></button></div>
+      <button type="button" class="w-icon-btn" disabled aria-label="畫面設定（讀取中）">${IC.sliders}</button>
+    </div></header><div class="w-sr" role="status">正在把燈打開…</div>`);
+    hvGeom();
+    const hv = hvEnsure();
+    if (!hv || typeof hv.boot !== "function") throw new Error("寫實房子沒有開機畫面");
+    hv.setMotion(!WS.noMotion);
+    hv.show(true);
+    hv.boot(night ? "night" : "day");
+    try { performance.mark("hr-boot"); } catch (e) { /* 舊瀏覽器 */ }
+  } catch (e) { console.warn("開機畫面畫不出來，照原本流程：", e); unbootHouse(); }
+}
+function endBoot(){ document.documentElement.classList.remove("hr-boot", "hr-boot-night"); document.body.classList.remove("hr-booting"); }
+function unbootHouse(){   // 還沒有資料就要改顯示別的（登入、讀取失敗）：收掉開機畫面
+  if (!document.body.classList.contains("hr-booting") && !document.documentElement.classList.contains("hr-boot")) return;
+  endBoot();
+  if (M) return;   // 已經畫過資料：畫面由 render() 決定
+  if (HV) HV.show(false);
+  document.body.classList.remove("world-on", "house-on", "w-mode-night");
+  const root = $("#wv"); root.hidden = true; root.classList.remove("w-house-on"); setHTML($("#w-app"), "");
+  tabLabels(false);
+}
+window.TeamDashboard = {render, isBusy, updatePresence, unboot: unbootHouse, openMember: id => openMember(id), openTask: id => openTask(id), setView,
   openProjectDecision: name => { const p = M && M.projects.find(x => x.name === name); if (p) { setView("projects", false); pxState(p).open = true; renderProjects(); } },
   openDecision: id => { if (DX[id]) { DX[id].open = true; renderDecision(); } }};
 
 // 正式版：資料由 loader 向伺服器讀取後呼叫 TeamDashboard.render(data)
 const v = new URLSearchParams(location.search).get("view"); if (v) setView(v, false);
+bootHouse();
 })();
 </script>
 

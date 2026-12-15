@@ -9,6 +9,9 @@
    - T139「倫居・藍灣」情境照：登入後才讀。先讀很小的目錄 dash/scene_index（成員→情境→雜湊），畫面要哪一張才讀
      dash/scenes/<成員>/<情境>（一張一個節點）；讀到的存進這台裝置的 IndexedDB（以雜湊當 key），同一張只下載一次。
      登出時清掉快取。會議模式時畫面不會要任何一張。
+   - T231b 追加：寫實房子的情境照人物圖層（私密圖層）同一套做法：登入後讀目錄 dash/figure_index（成員→情境-日夜→
+     位置與雜湊），房子要哪一張才讀 dash/figures/<成員>/<情境-日夜-ov|hi>，存進另一個 IndexedDB（以雜湊當 key）。
+     讀不到（舊規則、離線、還沒同步）就是沒有 → 房子用網站裡的胸像版圖層。登出時清掉。
    - 安全：網址公開，但資料只有卓倫的登入身分讀得到（Firebase 規則）。這個檔案沒有任何資料或金鑰。
    ========================================================= */
 import {
@@ -119,6 +122,7 @@ function setBusy(busy){
 
 /* ---------- 讀取失敗／沒有權限 ---------- */
 function blockPage(html){
+  unboot();
   document.body.classList.remove("gas-loading");
   document.body.classList.add("gas-blocked");
   const el = $("#gas-state");
@@ -180,7 +184,10 @@ function loginShell(){
   document.body.appendChild(loginEl);
   return loginEl;
 }
+/* T231 首屏：開機畫面（資料還沒到就先畫的房子）要改顯示登入或錯誤時收掉，回到原本的畫面 */
+const unboot = () => { try { if (window.TeamDashboard && TeamDashboard.unboot) TeamDashboard.unboot(); } catch (e) { console.warn(e); } };
 function showLogin(html, focusSel){
+  unboot();
   const el = loginShell();
   el.innerHTML = `<div class="ghl-box"><div class="ghl-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>${html}</div>`;
   el.hidden = false;
@@ -311,6 +318,7 @@ async function doSignOut(){
   stopListening();
   try { await signOut(auth); } catch (e) { /* 離線時也照樣回登入頁 */ }
   await sceneCacheClear();   // T139：情境照快取只給登入中的卓倫
+  await figCacheClear();     // T231b 追加：私密圖層快取也是
   sheets = {}; pending = {}; results = {}; hasData = false; sheetsReady = false;
   location.reload();
 }
@@ -344,6 +352,9 @@ function startListening(){
   // T139：情境照目錄（很小）。讀不到（舊規則、離線）只是退回頭像，不影響儀表板
   unsubs.push(onValue(R("scene_index"), snap => { setSceneIndex(snap.val()); scheduleRender(); },
     err => { console.warn("情境照目錄讀不到，先用頭像：", err && err.code); setSceneIndex(null); }));
+  // T231b 追加：寫實房子私密圖層目錄（很小）。讀不到只是退回胸像版
+  unsubs.push(onValue(R("figure_index"), snap => { setFigIndex(snap.val()); figNotify(); },
+    err => { console.warn("私密圖層目錄讀不到，房子先用胸像版：", err && err.code); setFigIndex(null); figNotify(); }));
   unsubs.push(onValue(R("decisions_in"), snap => { pending = snap.val() || {}; scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(R("results"), snap => { results = snap.val() || {}; announceResults(); scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(ref(db, ".info/connected"), snap => {
@@ -629,21 +640,23 @@ let sceneIndex = null;
 const sceneMem = new Map(), sceneInflight = new Map();
 const sceneStats = { fetches: 0, cacheHits: 0, failures: 0 };
 let sceneDbP = null;
-function sceneDb(){
-  if (sceneDbP) return sceneDbP;
-  sceneDbP = new Promise(resolve => {
+function openImgDb(name){   // 情境照、私密圖層各用一個資料庫（同一套程式）
+  return new Promise(resolve => {
     try {
-      const rq = indexedDB.open(SCENE_DB, 1);
+      const rq = indexedDB.open(name, 1);
       rq.onupgradeneeded = () => rq.result.createObjectStore(SCENE_STORE);
       rq.onsuccess = () => resolve(rq.result);
       rq.onerror = () => resolve(null);
       rq.onblocked = () => resolve(null);
     } catch (e) { resolve(null); }   // 無痕模式等：只用記憶體
   });
+}
+function sceneDb(){
+  if (!sceneDbP) sceneDbP = openImgDb(SCENE_DB);
   return sceneDbP;
 }
-function idbDo(mode, fn){
-  return sceneDb().then(db => db ? new Promise(resolve => {
+function idbDo(mode, fn, dbP){
+  return (dbP || sceneDb()).then(db => db ? new Promise(resolve => {
     try {
       const tx = db.transaction(SCENE_STORE, mode), st = tx.objectStore(SCENE_STORE);
       const rq = fn(st);
@@ -706,7 +719,85 @@ window.TeamScenes = Object.freeze({
   peek: h => sceneMem.get(h) || null,        // 已經在記憶體的直接畫（重畫時不閃）
 });
 
-if (USE_EMULATOR) window.__ghDebug = () => ({ pending, results, decisions: decisionsWithPending(), virtualIds, sceneStats: { ...sceneStats }, sceneIndex });   // 只有本機模擬器測試時才有
+/* =========================================================
+   T231b 追加：寫實房子的情境照人物圖層（私密圖層）：目錄 → 需要時才下載 → IndexedDB 快取（key＝雜湊）
+   ========================================================= */
+const FIG_DB = "team-dashboard-gh-figures";
+const FIG_SID = /^[a-z]{2,10}-(day|night)$/, FIG_MID = /^[a-z][a-z0-9-]{1,39}$/;
+let figIndex = null, figDbP = null, figVer = 0;
+const figMem = new Map(), figInflight = new Map(), figSubs = new Set();
+const figStats = { fetches: 0, cacheHits: 0, failures: 0 };
+const figDb = () => (figDbP = figDbP || openImgDb(FIG_DB));
+const figIdb = (mode, fn) => idbDo(mode, fn, figDb());
+const num = x => typeof x === "number" && isFinite(x);
+function figPart(v){   // {h, r:[x,y,w,h], s:[寬,高], f?:[x,y,w,h]} 格式不對 → null（那一種就當沒有）；f 格式不對只是不用
+  if (!v || typeof v.h !== "string" || !HASH_OK.test(v.h)) return null;
+  if (!Array.isArray(v.r) || v.r.length !== 4 || !v.r.every(num) || !Array.isArray(v.s) || v.s.length !== 2 || !v.s.every(num)) return null;
+  const out = { h: v.h, r: v.r.slice(), s: v.s.slice() };
+  if (Array.isArray(v.f) && v.f.length === 4 && v.f.every(num) && v.f[2] > 0 && v.f[3] > 0) out.f = v.f.slice();   // T231 上線：人物方框（美術第 5 輪 focus）
+  return out;
+}
+function setFigIndex(v){
+  const clean = {};
+  if (v && typeof v === "object") for (const [m, items] of Object.entries(v)) {
+    if (!FIG_MID.test(m) || !items || typeof items !== "object") continue;
+    for (const [sid, it] of Object.entries(items)) {
+      if (!FIG_SID.test(sid) || !it || (it.p !== "room" && it.p !== "pool")) continue;
+      const ov = figPart(it.ov); if (!ov) continue;
+      const hi = figPart(it.hi);
+      (clean[m] = clean[m] || {})[sid] = hi ? { p: it.p, ov, hi } : { p: it.p, ov };
+    }
+  }
+  figIndex = clean; figVer++;   // {}＝已經知道沒有任何私密圖層
+  clearTimeout(setFigIndex.t);
+  setFigIndex.t = setTimeout(() => {   // 換過的舊圖從快取刪掉（不急）
+    if (!figIndex) return;
+    const keep = new Set(Object.values(figIndex).flatMap(x => Object.values(x)).flatMap(it => [it.ov.h, it.hi && it.hi.h].filter(Boolean)));
+    for (const h of [...figMem.keys()]) if (!keep.has(h)) figMem.delete(h);
+    figIdb("readonly", st => st.getAllKeys()).then(keys => {
+      const old = (keys || []).filter(k => !keep.has(k));
+      if (old.length) figIdb("readwrite", st => { old.forEach(k => st.delete(k)); return null; });
+    });
+  }, 3000);
+}
+function figNotify(){ for (const f of figSubs) { try { f(); } catch (e) { console.warn(e); } } }
+function figCacheClear(){
+  figMem.clear(); figIndex = null; figVer++;
+  return figIdb("readwrite", st => st.clear()).then(() => {}, () => {});
+}
+/* 房子呼叫：回傳 data URL；沒有這張、沒登入、讀失敗 → null（房子繼續用胸像版） */
+function figGet(m, sid, kind){
+  const it = figIndex && figIndex[m] && figIndex[m][sid], part = it && it[kind];
+  if (!part || !auth.currentUser) return Promise.resolve(null);
+  const h = part.h;
+  if (figMem.has(h)) return Promise.resolve(figMem.get(h));
+  if (figInflight.has(h)) return figInflight.get(h);
+  const p = (async () => {
+    let d = await figIdb("readonly", st => st.get(h));
+    if (typeof d === "string" && d.startsWith("data:image/webp;base64,")) figStats.cacheHits++;
+    else {
+      figStats.fetches++;
+      const v = (await get(R(`figures/${m}/${sid}-${kind}`))).val();
+      if (!v || typeof v.d !== "string" || !v.d.startsWith("data:image/webp;base64,")) { figStats.failures++; return null; }
+      d = v.d;
+      if (v.h === h) figIdb("readwrite", st => st.put(d, h));   // 目錄和圖對得上才快取
+    }
+    figMem.set(h, d);
+    return d;
+  })().catch(e => { figStats.failures++; console.warn("私密圖層讀不到，先用胸像版：", m, sid, kind, e && (e.code || e.message)); return null; })
+     .finally(() => figInflight.delete(h));
+  figInflight.set(h, p);
+  return p;
+}
+window.TeamFigures = Object.freeze({
+  index: () => (auth.currentUser ? figIndex : null),   // null＝還沒讀到（或沒登入）
+  version: () => figVer,
+  get: figGet,
+  peek: (m, sid, kind) => { const it = figIndex && figIndex[m] && figIndex[m][sid]; return (it && it[kind] && figMem.get(it[kind].h)) || null; },
+  subscribe: f => { figSubs.add(f); return () => figSubs.delete(f); },
+});
+
+if (USE_EMULATOR) window.__ghDebug = () => ({ pending, results, decisions: decisionsWithPending(), virtualIds, sceneStats: { ...sceneStats }, sceneIndex, figStats: { ...figStats }, figIndex });   // 只有本機模擬器測試時才有
 
 window.TeamDashboardLoader = {
   reload: () => manualRefresh(),
