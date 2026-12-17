@@ -357,6 +357,7 @@ function startListening(){
     err => { console.warn("私密圖層目錄讀不到，房子先用胸像版：", err && err.code); setFigIndex(null); figNotify(); }));
   unsubs.push(onValue(R("decisions_in"), snap => { pending = snap.val() || {}; scheduleRender(); }, deniedOr(() => {})));
   unsubs.push(onValue(R("results"), snap => { results = snap.val() || {}; announceResults(); scheduleRender(); }, deniedOr(() => {})));
+  rpListen();   // T237 回報卡＋成品卡（沒資料就不顯示）
   unsubs.push(onValue(ref(db, ".info/connected"), snap => {
     connected = !!snap.val();
     clearTimeout(offlineTimer);
@@ -797,7 +798,128 @@ window.TeamFigures = Object.freeze({
   subscribe: f => { figSubs.add(f); return () => figSubs.delete(f); },
 });
 
-if (USE_EMULATOR) window.__ghDebug = () => ({ pending, results, decisions: decisionsWithPending(), virtualIds, sceneStats: { ...sceneStats }, sceneIndex, figStats: { ...figStats }, figIndex });   // 只有本機模擬器測試時才有
+/* =========================================================
+   T237 回報卡＋成品卡（卓倫 12-16 選 A）
+   讀：dash/reports（摘要：遮罩後的標題、件數、對應編號）、dash/report_body（全文；只在「完整」模式才訂閱，
+       會議模式／分享螢幕一切到精簡就取消訂閱並清掉記憶體）、dash/cards 裡 kind=delivery 的成品卡、dash/report_acts（自己送出的成品決定）。
+   寫：只新增 dash/report_acts/<push id> {k:"card", card, choice:"approve"|"return", comment?, at}（規則只限卓倫、只能新增）。
+   這些節點沒資料（後端開關關著）→ 畫面不顯示信封。
+   ========================================================= */
+const RP_ID = /^r[0-9]{14}[0-9a-f]{4}$/, RP_CARD = /^R[0-9]{1,6}$/;
+const RP_SEC = ["title", "concl", "body", "decide", "know", "self"];
+let rpSum = {}, rpBody = {}, rpCards = {}, rpActs = {}, rpReady = false, rpCompact = true, rpBodyUnsub = null;
+const rpSubs = new Set(), rpShotMem = new Map();
+let rpQueued = false;
+function rpNotify(){
+  if (rpQueued) return;
+  rpQueued = true;
+  setTimeout(() => { rpQueued = false; for (const f of rpSubs) { try { f(); } catch (e) { console.warn(e); } } }, 0);
+}
+function rpCleanSum(v){
+  const out = {};
+  for (const [k, r] of Object.entries(v && typeof v === "object" ? v : {})) {
+    if (!RP_ID.test(k) || !r || typeof r !== "object" || typeof r.title !== "string" || typeof r.at !== "number") continue;
+    out[k] = { id: k, at: r.at, title: r.title.slice(0, 120), nd: Math.max(0, Math.min(99, r.nd | 0)), ns: Math.max(0, Math.min(99, r.ns | 0)),
+               refs: (Array.isArray(r.refs) ? r.refs : Object.values(r.refs || {})).filter(x => typeof x === "string" && /^[TD][0-9]{3,5}$/.test(x)).slice(0, 12),
+               conf: r.conf === true };
+  }
+  return out;
+}
+function rpCleanBody(v){
+  const out = {};
+  for (const [k, b] of Object.entries(v && typeof v === "object" ? v : {})) {
+    if (!RP_ID.test(k) || !b || typeof b !== "object") continue;
+    const o = {};
+    for (const f of RP_SEC) if (typeof b[f] === "string") o[f] = b[f].slice(0, 12000);
+    out[k] = o;
+  }
+  return out;
+}
+function rpCleanCards(v){
+  const out = {};
+  for (const [k, c] of Object.entries(v && typeof v === "object" ? v : {})) {
+    if (!RP_CARD.test(k) || !c || c.kind !== "delivery") continue;
+    const str = (x, n) => (typeof x === "string" ? x.slice(0, n) : "");
+    out[k] = { id: k, status: str(c.status, 10), title: str(c.title, 200), lines: (Array.isArray(c.lines) ? c.lines : []).map(x => str(x, 200)).filter(Boolean).slice(0, 3),
+               opinion: str(c.opinion, 1000), agent: str(c.agent, 40), bg: str(c.bg, 40), conf: c.conf === true, tier: str(c.tier, 10),
+               action: c.action && typeof c.action === "object" ? { summary: str(c.action.summary, 300) } : null,
+               shots: (Array.isArray(c.shots) ? c.shots : []).filter(s => s && Number.isInteger(s.n) && s.n >= 0 && s.n < 4).map(s => ({ n: s.n, w: +s.w || 480, h: +s.h || 320 })),
+               created: +c.created || 0, updated: +c.updated || 0,
+               decided: c.decided && typeof c.decided === "object" ? { label: str(c.decided.label, 60), comment: str(c.decided.comment, 500), at: +c.decided.at || 0 } : null };
+  }
+  return out;
+}
+function rpListen(){
+  unsubs.push(onValue(R("reports"), snap => { rpSum = rpCleanSum(snap.val()); rpReady = true; rpNotify(); },
+    err => { console.warn("回報卡讀不到：", err && err.code); rpSum = {}; rpReady = true; rpNotify(); }));
+  unsubs.push(onValue(R("cards"), snap => { rpCards = rpCleanCards(snap.val()); rpNotify(); },
+    err => { console.warn("成品卡讀不到：", err && err.code); rpCards = {}; rpNotify(); }));
+  unsubs.push(onValue(R("report_acts"), snap => { const v = snap.val(); rpActs = v && typeof v === "object" ? v : {}; rpNotify(); },
+    () => { rpActs = {}; rpNotify(); }));
+  unsubs.push(() => { rpSum = {}; rpCards = {}; rpActs = {}; rpReady = false; rpSetCompact(true); });   // 停止監聽（登出、權限不符）時清掉記憶體、收掉全文
+  rpSetCompact(rpCompact, true);
+}
+function rpSetCompact(on, force){
+  on = !!on;
+  if (on === rpCompact && !force) return;
+  rpCompact = on;
+  if (on) {
+    if (rpBodyUnsub) { try { rpBodyUnsub(); } catch (e) { /* 忽略 */ } rpBodyUnsub = null; }
+    rpBody = {}; rpShotMem.clear();
+  } else if (!rpBodyUnsub && auth.currentUser) {
+    rpBodyUnsub = onValue(R("report_body"), snap => { if (!rpCompact) { rpBody = rpCleanBody(snap.val()); rpNotify(); } },
+      err => { console.warn("回報全文讀不到：", err && err.code); rpBody = {}; rpNotify(); });
+  }
+  rpNotify();
+}
+function rpActOf(cid){   // 這張卡最新的一筆送出（小陳還沒處理前都留在 report_acts）
+  let best = null;
+  for (const [k, a] of Object.entries(rpActs)) if (a && a.card === cid && (!best || (a.at || 0) >= (best.at || 0))) best = { key: k, ...a };
+  return best;
+}
+function rpAct(cid, choice, comment = ""){
+  return once(`card:${cid}`, async () => {
+    if (!auth.currentUser) throw writeError("NO_AUTH", "登入已經過期，請重新整理後再登入。");
+    const c = rpCards[cid];
+    if (!c) throw writeError("CARD_NOT_FOUND", "找不到這張成品卡，可能已經清掉了，請重新整理。");
+    if (c.status !== "待決定") throw writeError("NOT_OPEN", `這張成品卡目前是「${c.status || "未設定"}」，不用再決定。`);
+    if (rpActOf(cid)) throw writeError("ALREADY_SENT", "這張卡已經送過決定，等小陳處理。");
+    if (choice !== "approve" && choice !== "return") throw writeError("INVALID_CHOICE", "看不懂的選擇。");
+    const note = String(comment ?? "").replace(/\r\n?/g, "\n").trim();
+    if (choice === "return" && note.length < 2) throw writeError("COMMENT_REQUIRED", "退回要寫原因（至少 2 個字），小陳會轉告負責的夥伴。");
+    if (note.length > 500) throw writeError("COMMENT_TOO_LONG", "原因最多 500 字。");
+    const body = { k: "card", card: cid, choice, at: serverTimestamp() };
+    if (note) body.comment = note;
+    const node = push(R("report_acts"));
+    try { await withTimeout(update(node, body)); } catch (e) { throw writeFailure(e); }
+    rpActs = { ...rpActs, [node.key]: { ...body, at: Date.now() } };
+    rpNotify();
+    return { ok: true, key: node.key };
+  });
+}
+function rpShot(cid, n){
+  const k = `${cid}/${n}`;
+  if (rpCompact || !RP_CARD.test(cid) || !Number.isInteger(n) || n < 0 || n > 3 || !auth.currentUser) return Promise.resolve(null);
+  if (rpShotMem.has(k)) return rpShotMem.get(k);
+  const p = get(R(`shots/${cid}/${n}`)).then(s => { const v = s.val(); return v && typeof v.d === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v.d) && !rpCompact ? v.d : null; })
+    .catch(e => { console.warn("成品截圖讀不到：", cid, n, e && e.code); rpShotMem.delete(k); return null; });
+  rpShotMem.set(k, p);
+  return p;
+}
+window.TeamReportsFeed = Object.freeze({
+  ready: () => rpReady && !!auth.currentUser,
+  compact: () => rpCompact,
+  setCompact: on => rpSetCompact(on),
+  reports: () => Object.values(rpSum).sort((a, b) => (b.at - a.at) || (a.id < b.id ? 1 : -1)),
+  body: id => (rpCompact ? null : rpBody[id] || null),
+  cards: () => Object.values(rpCards).sort((a, b) => (b.created - a.created) || (a.id < b.id ? 1 : -1)),
+  actOf: rpActOf,
+  act: rpAct,
+  shot: rpShot,
+  subscribe: f => { rpSubs.add(f); return () => rpSubs.delete(f); },
+});
+
+if (USE_EMULATOR) window.__ghDebug = () => ({ rp: { sum: rpSum, body: rpBody, cards: rpCards, acts: rpActs, compact: rpCompact }, pending, results, decisions: decisionsWithPending(), virtualIds, sceneStats: { ...sceneStats }, sceneIndex, figStats: { ...figStats }, figIndex });   // 只有本機模擬器測試時才有
 
 window.TeamDashboardLoader = {
   reload: () => manualRefresh(),
